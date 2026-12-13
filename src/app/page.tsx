@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CreditCard,
   Lock,
@@ -18,11 +18,58 @@ const CATEGORIES = [
   "Spice Powders",
 ] as const;
 
+const QUALITY_HIGHLIGHTS = [
+  {
+    id: "fresh",
+    label: "🌿 Fresh",
+    message: "Freshly ground & packed in small batches in Hyderabad",
+    pillClass: "text-emerald-700 border-emerald-200 ring-emerald-400",
+    glowClass: "from-emerald-200/70 via-teal-100/60 to-sky-200/60",
+    posClass: "left-0 top-1 sm:top-2 animate-sparkle-1",
+  },
+  {
+    id: "chemicals",
+    label: "✓ No Chemicals",
+    message: "100% pure ingredients — zero artificial preservatives",
+    pillClass: "text-blue-700 border-blue-200 ring-blue-400",
+    glowClass: "from-sky-200/70 via-blue-100/60 to-indigo-200/60",
+    posClass: "right-0 top-8 sm:top-10 animate-sparkle-2",
+  },
+  {
+    id: "homemade",
+    label: "✨ Homemade",
+    message: "Authentic traditional family recipes made with care",
+    pillClass: "text-amber-700 border-amber-200 ring-amber-400",
+    glowClass: "from-amber-200/70 via-yellow-100/60 to-emerald-200/60",
+    posClass: "left-0 bottom-9 sm:bottom-11 animate-sparkle-2",
+  },
+  {
+    id: "colours",
+    label: "✓ No Colours",
+    message: "Natural vibrant colour from pure spices — zero dyes",
+    pillClass: "text-rose-700 border-rose-200 ring-rose-400",
+    glowClass: "from-rose-200/60 via-amber-100/60 to-emerald-200/60",
+    posClass: "right-0 bottom-1.5 sm:bottom-3 animate-sparkle-1",
+  },
+] as const;
+
 export default function HomePage() {
   const { addItem } = useCart();
   const [selectedCategory, setSelectedCategory] =
     useState<(typeof CATEGORIES)[number]>("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeHighlightIdx, setActiveHighlightIdx] = useState(0);
+  const [userInteracted, setUserInteracted] = useState(false);
+
+  useEffect(() => {
+    if (userInteracted) return;
+    const timer = setInterval(() => {
+      setActiveHighlightIdx((prev) => (prev + 1) % QUALITY_HIGHLIGHTS.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [userInteracted]);
+
+  const activeHighlight = QUALITY_HIGHLIGHTS[activeHighlightIdx];
 
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
@@ -78,52 +125,59 @@ export default function HomePage() {
             </div>
 
             {/* Founder / Homemade Kitchen Hero Image on Right */}
-            <div className="col-span-5 sm:col-span-4 flex items-end justify-end">
-              <div className="relative flex items-end justify-center pt-3 sm:pt-4">
-                {/* Soft glowing aura */}
+            <div className="col-span-5 sm:col-span-4 flex flex-col items-end justify-end">
+              <div className="relative flex items-end justify-center pt-4 w-full max-w-[230px] sm:max-w-[260px]">
+                {/* Dynamic glowing aura */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-2 bottom-2 top-4 rounded-full bg-gradient-to-tr from-emerald-200/60 via-amber-100/60 to-sky-200/60 blur-xl"
+                  className={`pointer-events-none absolute inset-x-2 bottom-2 top-4 rounded-full bg-gradient-to-tr ${activeHighlight.glowClass} blur-xl transition-all duration-500`}
                 />
 
                 {/* Slow rotating dashed ring */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-3 h-32 w-32 sm:h-44 sm:w-44 lg:h-52 lg:w-52 rounded-full border-2 border-dashed border-emerald-400/50 animate-orbit-slow"
+                  className="pointer-events-none absolute bottom-3 h-32 w-32 sm:h-44 sm:w-44 lg:h-48 lg:w-48 rounded-full border-2 border-dashed border-emerald-400/50 animate-orbit-slow"
                 />
 
-                {/* Floating spice/freshness accents */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-1 sm:top-2 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-emerald-700 shadow-sm border border-emerald-200 animate-sparkle-1"
-                >
-                  🌿 Fresh
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 top-1 sm:top-2 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-blue-700 shadow-sm border border-blue-200 animate-sparkle-2"
-                >
-                  ✓ No Chemicals
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 bottom-2 sm:bottom-4 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-amber-700 shadow-sm border border-amber-200 animate-sparkle-2"
-                >
-                  ✨ Homemade
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 bottom-2 sm:bottom-4 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-rose-700 shadow-sm border border-rose-200 animate-sparkle-1"
-                >
-                  ✓ No Colours
-                </span>
+                {/* Interactive staggered floating badges (zero overlap on mobile) */}
+                {QUALITY_HIGHLIGHTS.map((item, idx) => {
+                  const isActive = idx === activeHighlightIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setUserInteracted(true);
+                        setActiveHighlightIdx(idx);
+                      }}
+                      className={`absolute z-20 rounded-full bg-white/95 px-2 py-0.5 text-[9px] sm:text-xs font-semibold shadow-sm border transition-all cursor-pointer active:scale-95 ${
+                        item.posClass
+                      } ${item.pillClass} ${
+                        isActive ? "ring-2 scale-105 shadow-md" : "opacity-90 hover:opacity-100"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
 
                 <img
                   src="/hero-rajitha.png"
                   alt="Rajitha's Kitchen - Homemade Podi & Pastes"
-                  className="relative z-10 h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom drop-shadow-lg animate-hero-float"
+                  onClick={() => {
+                    setUserInteracted(true);
+                    setActiveHighlightIdx(
+                      (prev) => (prev + 1) % QUALITY_HIGHLIGHTS.length
+                    );
+                  }}
+                  className="relative z-10 h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom drop-shadow-lg animate-hero-float cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-95"
                 />
               </div>
+
+              {/* Interactive promise caption */}
+              <p className="mt-1 mb-2 w-full max-w-[230px] sm:max-w-[260px] text-center text-[10px] sm:text-xs font-medium text-slate-600 min-h-[28px] transition-all">
+                {activeHighlight.message}
+              </p>
             </div>
           </div>
         </div>
