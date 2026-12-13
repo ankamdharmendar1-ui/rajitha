@@ -193,6 +193,23 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 91,
   },
+  {
+    id: "rk_demo_chocolate",
+    sku: "RK-TEST-01",
+    name: "Demo Chocolate (₹1 Payment Test)",
+    category: "Spice Powders",
+    priceInr: 1,
+    weightGrams: 50,
+    dimensionsCm: { length: 19, width: 14, height: 9 },
+    imageUrl: "/products/karvepaaku-podi.jpg",
+    description:
+      "Temporary ₹1 demo item for testing live Razorpay payment verification and order processing.",
+    badge: "Free Delivery",
+    accentColor: "#7c2d12",
+    inStock: true,
+    rating: 5,
+    reviewsCount: 1,
+  },
 ];
 
 export function getProductById(id: string): Product | undefined {
