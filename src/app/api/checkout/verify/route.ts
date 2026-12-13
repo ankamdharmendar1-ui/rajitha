@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
-import { getOrderById, updateOrder } from "@/lib/orders";
+import {
+  getOrderById,
+  saveOrder,
+  updateOrder,
+  type OrderRecord,
+} from "@/lib/orders";
 import { verifyRazorpayPaymentSignature } from "@/lib/razorpay";
-import { checkRateLimit, VerifyPaymentSchema } from "@/lib/security";
+import {
+  checkRateLimit,
+  VerifyPaymentSchema,
+  verifyOrderToken,
+} from "@/lib/security";
 
 export async function POST(req: NextRequest) {
   const rateLimited = checkRateLimit(req, "checkout_verify", 20, 60_000);
@@ -23,9 +32,17 @@ export async function POST(req: NextRequest) {
       razorpay_order_id,
       razorpay_payment_id,
       razorpay_signature,
+      orderToken,
     } = parsed.data;
 
-    const existing = await getOrderById(orderId);
+    let existing = await getOrderById(orderId);
+    if (!existing && orderToken) {
+      const recovered = verifyOrderToken<OrderRecord>(orderToken);
+      if (recovered && recovered.orderId === orderId) {
+        existing = recovered;
+        await saveOrder(existing);
+      }
+    }
     if (!existing) {
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
     }

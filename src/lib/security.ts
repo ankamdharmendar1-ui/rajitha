@@ -107,4 +107,42 @@ export const VerifyPaymentSchema = z.object({
   razorpay_order_id: z.string().trim().min(1).max(100),
   razorpay_payment_id: z.string().trim().min(1).max(100),
   razorpay_signature: z.string().trim().min(1).max(200),
+  orderToken: z.string().trim().optional(),
 });
+
+/**
+ * Stateless HMAC-SHA256 signed order token so serverless isolates (Cloudflare Workers)
+ * can securely recover a pending order during payment verification without tampering.
+ */
+function getOrderTokenSecret(): string {
+  return (
+    process.env.RAZORPAY_KEY_SECRET?.trim() ||
+    process.env.DELHIVERY_API_TOKEN?.trim() ||
+    "local-dev-order-token-secret"
+  );
+}
+
+export function signOrderToken(order: object): string {
+  const payload = Buffer.from(JSON.stringify(order), "utf8").toString(
+    "base64url"
+  );
+  const sig = crypto
+    .createHmac("sha256", getOrderTokenSecret())
+    .update(payload)
+    .digest("hex");
+  return `${payload}.${sig}`;
+}
+
+export function verifyOrderToken<T>(token: string | undefined): T | null {
+  if (!token) return null;
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  if (!verifyHmacSha256(payload, sig, getOrderTokenSecret())) return null;
+  try {
+    const json = Buffer.from(payload, "base64url").toString("utf8");
+    return JSON.parse(json) as T;
+  } catch {
+    return null;
+  }
+}

@@ -8,7 +8,11 @@ import {
 import { checkPincodeServiceability } from "@/lib/delhivery";
 import { saveOrder, type OrderItem, type OrderRecord } from "@/lib/orders";
 import { createRazorpayOrder } from "@/lib/razorpay";
-import { checkRateLimit, CreateOrderSchema } from "@/lib/security";
+import {
+  checkRateLimit,
+  CreateOrderSchema,
+  signOrderToken,
+} from "@/lib/security";
 
 export async function POST(req: NextRequest) {
   const rateLimited = checkRateLimit(req, "checkout_create", 20, 60_000);
@@ -106,6 +110,7 @@ export async function POST(req: NextRequest) {
     };
 
     await saveOrder(pendingOrder);
+    const orderToken = signOrderToken(pendingOrder);
 
     return NextResponse.json({
       orderId,
@@ -118,6 +123,7 @@ export async function POST(req: NextRequest) {
       subtotalInr,
       shippingInr,
       totalInr,
+      orderToken,
     });
   } catch (err: unknown) {
     console.error("create-order error:", err);
