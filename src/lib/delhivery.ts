@@ -1,0 +1,349 @@
+import crypto from "node:crypto";
+import type { OrderRecord, ShipmentInfo, TrackingScan } from "./orders";
+
+const DELHIVERY_BASE_URL =
+  process.env.DELHIVERY_BASE_URL?.trim() || "https://track.delhivery.com";
+const DELHIVERY_ORIGIN_PIN = process.env.DELHIVERY_ORIGIN_PIN?.trim() || "";
+const DELHIVERY_PICKUP_LOCATION =
+  process.env.DELHIVERY_PICKUP_LOCATION?.trim() || "";
+
+export function isDelhiveryLiveConfigured(): boolean {
+  return Boolean(process.env.DELHIVERY_API_TOKEN?.trim());
+}
+
+export interface ServiceabilityResult {
+  pincode: string;
+  serviceable: boolean;
+  codAvailable: boolean;
+  prepaidAvailable: boolean;
+  estimatedDays: number;
+  city?: string;
+  state?: string;
+  mode: "live" | "demo";
+  message: string;
+}
+
+function estimateDaysFromPin(pincode: string): number {
+  const firstDigit = Number(pincode[0]);
+  if (firstDigit === 1 || firstDigit === 2) return 2;
+  if (firstDigit === 3 || firstDigit === 4) return 3;
+  if (firstDigit === 5 || firstDigit === 6) return 4;
+  return 5;
+}
+
+function computeEstimatedDate(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toLocaleDateString("en-IN", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+/**
+ * Checks Delhivery One PIN code serviceability.
+ */
+export async function checkPincodeServiceability(
+  pincode: string
+): Promise<ServiceabilityResult> {
+  if (!isDelhiveryLiveConfigured()) {
+    const days = estimateDaysFromPin(pincode);
+    return {
+      pincode,
+      serviceable: true,
+      codAvailable: true,
+      prepaidAvailable: true,
+      estimatedDays: days,
+      mode: "demo",
+      message: `Delhivery One Express serviceable (Est. ${days}-${days + 1} business days)`,
+    };
+  }
+
+  const token = process.env.DELHIVERY_API_TOKEN!.trim();
+  const url = `${DELHIVERY_BASE_URL}/c/api/pin-codes/json/?filter_codes=${encodeURIComponent(
+    pincode
+  )}`;
+
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      Authorization: `Token ${token}`,
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    throw new Error(`Delhivery serviceability check failed (${res.status})`);
+  }
+
+  const data = (await res.json()) as {
+    delivery_codes?: Array<{
+      postal_code?: {
+        pin?: number;
+        city?: string;
+        state_code?: string;
+        cod?: string;
+        pre_paid?: string;
+        pickup?: string;
+        remarks?: string;
+      };
+    }>;
+  };
+
+  const postal = data.delivery_codes?.[0]?.postal_code;
+  if (!postal) {
+    return {
+      pincode,
+      serviceable: false,
+      codAvailable: false,
+      prepaidAvailable: false,
+      estimatedDays: 0,
+      mode: "live",
+      message: "PIN code is currently not serviceable.",
+    };
+  }
+
+  const codAvailable = postal.cod === "Y";
+  const prepaidAvailable = postal.pre_paid === "Y";
+  const serviceable = codAvailable || prepaidAvailable;
+  const days = estimateDaysFromPin(pincode);
+
+  return {
+    pincode,
+    serviceable,
+    codAvailable,
+    prepaidAvailable,
+    estimatedDays: days,
+    city: postal.city,
+    state: postal.state_code,
+    mode: "live",
+    message: serviceable
+      ? `Delivery available (${postal.city ?? pincode}) • Est. ${days}-${days + 1} days`
+      : "PIN code is temporarily non-serviceable.",
+  };
+}
+
+/**
+ * Manifests a shipment in Delhivery One and returns an AWB Waybill.
+ */
+export async function createDelhiveryShipment(
+  order: OrderRecord
+): Promise<ShipmentInfo> {
+  const days = estimateDaysFromPin(order.customer.pincode);
+  const estimatedDelivery = computeEstimatedDate(days);
+  const nowIso = new Date().toISOString();
+
+  if (!isDelhiveryLiveConfigured()) {
+    const waybill = `DLV${Date.now().toString().slice(-6)}${crypto
+      .randomInt(1000, 9999)
+      .toString()}`;
+
+    const initialScans: TrackingScan[] = [
+      {
+        status: "Manifested",
+        location: `${DELHIVERY_PICKUP_LOCATION} (${DELHIVERY_ORIGIN_PIN})`,
+        timestamp: nowIso,
+        instructions:
+          "Shipment manifested with Delhivery One. Awaiting courier pickup.",
+      },
+    ];
+
+    return {
+      provider: "Delhivery One",
+      mode: "demo",
+      waybill,
+      status: "Manifested",
+      estimatedDelivery,
+      originPin: DELHIVERY_ORIGIN_PIN,
+      destinationPin: order.customer.pincode,
+      trackingUrl: `https://www.delhivery.com/track/package/${waybill}`,
+      scans: initialScans,
+    };
+  }
+
+  const token = process.env.DELHIVERY_API_TOKEN!.trim();
+  const dims = order.dimensionsCm ?? { length: 16, width: 12, height: 6 };
+  const shipmentPayload: Record<string, string | number> = {
+    name: order.customer.name,
+    add: `${order.customer.addressLine1} ${order.customer.addressLine2}`.trim(),
+    pin: order.customer.pincode,
+    city: order.customer.city,
+    state: order.customer.state,
+    country: "India",
+    phone: order.customer.phone,
+    order: order.orderId,
+    payment_mode: order.paymentMethod === "cod" ? "COD" : "Prepaid",
+    products_desc: order.items
+      .map((i) => `${i.name} x${i.quantity}`)
+      .join(", ")
+      .slice(0, 200),
+    cod_amount: order.paymentMethod === "cod" ? String(order.totalInr) : "0",
+    total_amount: String(order.totalInr),
+    quantity: String(
+      order.items.reduce((acc, item) => acc + item.quantity, 0)
+    ),
+    pieces: 1,
+    weight: Math.max(100, order.totalWeightGrams),
+    shipment_length: dims.length,
+    shipment_width: dims.width,
+    shipment_height: dims.height,
+    shipping_mode: "Express",
+  };
+
+  if (DELHIVERY_ORIGIN_PIN) {
+    shipmentPayload.return_pin = DELHIVERY_ORIGIN_PIN;
+  }
+
+  const payload: Record<string, unknown> = {
+    shipments: [shipmentPayload],
+  };
+
+  if (DELHIVERY_PICKUP_LOCATION) {
+    payload.pickup_location = {
+      name: DELHIVERY_PICKUP_LOCATION,
+    };
+  }
+
+  const formBody = new URLSearchParams({
+    format: "json",
+    data: JSON.stringify(payload),
+  });
+
+  const res = await fetch(`${DELHIVERY_BASE_URL}/api/cmu/create.json`, {
+    method: "POST",
+    headers: {
+      Authorization: `Token ${token}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+      Accept: "application/json",
+    },
+    body: formBody.toString(),
+  });
+
+  const result = (await res.json()) as {
+    success?: boolean;
+    packages?: Array<{
+      waybill?: string;
+      status?: string;
+      remarks?: string[];
+    }>;
+    rmk?: string;
+  };
+
+  const pkg = result.packages?.[0];
+  if (!res.ok || !result.success || !pkg?.waybill) {
+    throw new Error(
+      result.rmk ||
+        pkg?.remarks?.join(", ") ||
+        "Delhivery One shipment creation failed"
+    );
+  }
+
+  return {
+    provider: "Delhivery One",
+    mode: "live",
+    waybill: pkg.waybill,
+    status: "Manifested",
+    estimatedDelivery,
+    originPin: DELHIVERY_ORIGIN_PIN,
+    destinationPin: order.customer.pincode,
+    trackingUrl: `https://www.delhivery.com/track/package/${pkg.waybill}`,
+    scans: [
+      {
+        status: pkg.status || "Manifested",
+        location: `${DELHIVERY_PICKUP_LOCATION} (${DELHIVERY_ORIGIN_PIN})`,
+        timestamp: nowIso,
+        instructions: "Order manifested on Delhivery One.",
+      },
+    ],
+  };
+}
+
+/**
+ * Tracks a shipment on Delhivery One by Waybill (AWB).
+ */
+export async function trackDelhiveryShipment(
+  waybill: string,
+  storedShipment?: ShipmentInfo
+): Promise<ShipmentInfo | null> {
+  if (!isDelhiveryLiveConfigured() || waybill.startsWith("DLV")) {
+    if (!storedShipment) return null;
+    return storedShipment;
+  }
+
+  const token = process.env.DELHIVERY_API_TOKEN!.trim();
+  const url = `${DELHIVERY_BASE_URL}/api/v1/packages/json/?waybill=${encodeURIComponent(
+    waybill
+  )}`;
+
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      Authorization: `Token ${token}`,
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    return storedShipment ?? null;
+  }
+
+  const data = (await res.json()) as {
+    ShipmentData?: Array<{
+      Shipment?: {
+        Status?: {
+          Status?: string;
+          StatusLocation?: string;
+          StatusDateTime?: string;
+          Instructions?: string;
+        };
+        Scans?: Array<{
+          ScanDetail?: {
+            Scan?: string;
+            ScannedLocation?: string;
+            ScanDateTime?: string;
+            Instructions?: string;
+          };
+        }>;
+      };
+    }>;
+  };
+
+  const shipment = data.ShipmentData?.[0]?.Shipment;
+  if (!shipment) {
+    return storedShipment ?? null;
+  }
+
+  const scans: TrackingScan[] =
+    shipment.Scans?.map((entry) => ({
+      status: entry.ScanDetail?.Scan || "Update",
+      location: entry.ScanDetail?.ScannedLocation || "Hub",
+      timestamp: entry.ScanDetail?.ScanDateTime || new Date().toISOString(),
+      instructions: entry.ScanDetail?.Instructions || "",
+    })) ?? storedShipment?.scans ?? [];
+
+  const liveStatus = shipment.Status?.Status || "In Transit";
+  const normalizedStatus: ShipmentInfo["status"] =
+    liveStatus.toLowerCase().includes("delivered")
+      ? "Delivered"
+      : liveStatus.toLowerCase().includes("out for delivery")
+        ? "Out for Delivery"
+        : liveStatus.toLowerCase().includes("manifest")
+          ? "Manifested"
+          : "In Transit";
+
+  return {
+    provider: "Delhivery One",
+    mode: "live",
+    waybill,
+    status: normalizedStatus,
+    estimatedDelivery: storedShipment?.estimatedDelivery || "In Transit",
+    originPin: storedShipment?.originPin || DELHIVERY_ORIGIN_PIN,
+    destinationPin: storedShipment?.destinationPin || "",
+    trackingUrl: `https://www.delhivery.com/track/package/${waybill}`,
+    scans,
+  };
+}
