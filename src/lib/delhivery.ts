@@ -3,9 +3,19 @@ import type { OrderRecord, ShipmentInfo, TrackingScan } from "./orders";
 
 const DELHIVERY_BASE_URL =
   process.env.DELHIVERY_BASE_URL?.trim() || "https://track.delhivery.com";
-const DELHIVERY_ORIGIN_PIN = process.env.DELHIVERY_ORIGIN_PIN?.trim() || "";
+const DELHIVERY_ORIGIN_PIN =
+  process.env.DELHIVERY_ORIGIN_PIN?.trim() || "500092";
 const DELHIVERY_PICKUP_LOCATION =
-  process.env.DELHIVERY_PICKUP_LOCATION?.trim() || "";
+  process.env.DELHIVERY_PICKUP_LOCATION?.trim() || "RAJITHA VEGETABLES B2C";
+const DELHIVERY_PICKUP_ADD =
+  process.env.DELHIVERY_PICKUP_ADD?.trim() ||
+  "H No 7-1-117C, Arvinda Enclave Street No. 6, Rajitha Vegetables, Chengicherla";
+const DELHIVERY_PICKUP_CITY =
+  process.env.DELHIVERY_PICKUP_CITY?.trim() || "Hyderabad";
+const DELHIVERY_PICKUP_STATE =
+  process.env.DELHIVERY_PICKUP_STATE?.trim() || "Telangana";
+const DELHIVERY_PICKUP_PHONE =
+  process.env.DELHIVERY_PICKUP_PHONE?.trim() || "9121560613";
 
 export function isDelhiveryLiveConfigured(): boolean {
   return Boolean(process.env.DELHIVERY_API_TOKEN?.trim());
@@ -191,21 +201,26 @@ export async function createDelhiveryShipment(
     shipment_width: dims.width,
     shipment_height: dims.height,
     shipping_mode: "Surface",
+    return_pin: DELHIVERY_ORIGIN_PIN,
+    return_city: DELHIVERY_PICKUP_CITY,
+    return_state: DELHIVERY_PICKUP_STATE,
+    return_country: "India",
+    return_add: DELHIVERY_PICKUP_ADD,
+    return_phone: DELHIVERY_PICKUP_PHONE,
   };
-
-  if (DELHIVERY_ORIGIN_PIN) {
-    shipmentPayload.return_pin = DELHIVERY_ORIGIN_PIN;
-  }
 
   const payload: Record<string, unknown> = {
     shipments: [shipmentPayload],
-  };
-
-  if (DELHIVERY_PICKUP_LOCATION) {
-    payload.pickup_location = {
+    pickup_location: {
       name: DELHIVERY_PICKUP_LOCATION,
-    };
-  }
+      add: DELHIVERY_PICKUP_ADD,
+      city: DELHIVERY_PICKUP_CITY,
+      state: DELHIVERY_PICKUP_STATE,
+      pin: DELHIVERY_ORIGIN_PIN,
+      country: "India",
+      phone: DELHIVERY_PICKUP_PHONE,
+    },
+  };
 
   const formBody = new URLSearchParams({
     format: "json",
