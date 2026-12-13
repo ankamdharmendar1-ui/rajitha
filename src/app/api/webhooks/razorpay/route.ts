@@ -46,7 +46,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    if (event.event === "payment.captured" && order.paymentStatus !== "paid") {
+    if (
+      (event.event === "payment.captured" || event.event === "order.paid") &&
+      order.paymentStatus !== "paid"
+    ) {
       const shipment =
         order.shipment ?? (await createDelhiveryShipment(order));
       await updateOrder(order.orderId, (current) => ({

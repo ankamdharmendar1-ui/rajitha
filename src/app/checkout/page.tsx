@@ -205,9 +205,9 @@ export default function CheckoutPage() {
         prefill: {
           name: form.name,
           email: form.email,
-          contact: form.phone,
+          contact: `+91${form.phone}`,
         },
-        theme: { color: "#0f172a" },
+        theme: { color: "#2563eb" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -226,6 +226,20 @@ export default function CheckoutPage() {
             setErrorMsg("Payment window was closed before completion.");
           },
         },
+      }) as {
+        open: () => void;
+        on?: (
+          event: string,
+          cb: (res: { error?: { description?: string } }) => void
+        ) => void;
+      };
+
+      rzp.on?.("payment.failed", (response) => {
+        setSubmitting(false);
+        setErrorMsg(
+          response.error?.description ||
+            "Payment failed. Please try again with another method."
+        );
       });
 
       rzp.open();
