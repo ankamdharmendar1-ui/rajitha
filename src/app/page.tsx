@@ -187,7 +187,11 @@ function ProductCard({
           <span className="font-medium text-emerald-700 truncate">
             {product.category}
           </span>
-          <span className="shrink-0 ml-1">{product.weightGrams}g</span>
+          <span className="shrink-0 ml-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-xs sm:text-sm font-bold text-slate-900">
+            {product.weightGrams >= 1000
+              ? `${product.weightGrams / 1000} kg`
+              : `${product.weightGrams}g`}
+          </span>
         </div>
 
         <h2 className="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-slate-900 line-clamp-2 sm:line-clamp-1">
