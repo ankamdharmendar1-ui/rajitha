@@ -61,6 +61,9 @@ export default function HomePage() {
                   <CreditCard className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                   Free Prepaid Delivery
                 </span>
+                <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs font-medium text-slate-700">
+                  FSSAI: 23626010000212
+                </span>
                 <span className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs">
                   <Truck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                   Dispatched from Hyderabad

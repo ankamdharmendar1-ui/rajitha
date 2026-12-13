@@ -61,6 +61,10 @@ export default function ContactPage() {
             H No 7-1-117C, Arvinda Enclave, Street No. 6,
             <br />
             Chengicherla, Hyderabad, Telangana – 500092, India
+            <br />
+            <span className="mt-1 inline-block font-medium text-slate-800">
+              FSSAI Lic. No.: 23626010000212
+            </span>
           </p>
         </div>
       </div>

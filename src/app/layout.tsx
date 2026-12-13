@@ -77,8 +77,8 @@ export default function RootLayout({
                   Vegetables). Payments secured by Razorpay • Pan-India Express
                   Delivery.
                 </p>
-                <p className="text-slate-400">
-                  Chengicherla, Hyderabad – 500092
+                <p className="text-slate-500 font-medium">
+                  FSSAI Lic. No.: 23626010000212 • Hyderabad – 500092
                 </p>
               </div>
             </div>
