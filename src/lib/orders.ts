@@ -64,20 +64,29 @@ export interface OrderRecord {
 const DATA_DIR = path.join(process.cwd(), "data");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 
+// In-memory fallback for stateless/edge runtimes (e.g. Cloudflare Workers)
+const memoryOrders: Record<string, OrderRecord> = {};
+
 async function readAllOrders(): Promise<Record<string, OrderRecord>> {
   try {
     const raw = await fs.readFile(ORDERS_FILE, "utf8");
-    return JSON.parse(raw) as Record<string, OrderRecord>;
+    const parsed = JSON.parse(raw) as Record<string, OrderRecord>;
+    return { ...memoryOrders, ...parsed };
   } catch {
-    return {};
+    return { ...memoryOrders };
   }
 }
 
 async function writeAllOrders(orders: Record<string, OrderRecord>): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tmpFile = `${ORDERS_FILE}.tmp`;
-  await fs.writeFile(tmpFile, JSON.stringify(orders, null, 2), "utf8");
-  await fs.rename(tmpFile, ORDERS_FILE);
+  Object.assign(memoryOrders, orders);
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    const tmpFile = `${ORDERS_FILE}.tmp`;
+    await fs.writeFile(tmpFile, JSON.stringify(orders, null, 2), "utf8");
+    await fs.rename(tmpFile, ORDERS_FILE);
+  } catch {
+    // Filesystem is read-only on Cloudflare Workers; memoryOrders already updated
+  }
 }
 
 export async function saveOrder(order: OrderRecord): Promise<OrderRecord> {
