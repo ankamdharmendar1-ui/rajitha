@@ -190,7 +190,7 @@ export async function createDelhiveryShipment(
     shipment_length: dims.length,
     shipment_width: dims.width,
     shipment_height: dims.height,
-    shipping_mode: "Express",
+    shipping_mode: "Surface",
   };
 
   if (DELHIVERY_ORIGIN_PIN) {
