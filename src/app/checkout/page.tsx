@@ -463,6 +463,45 @@ export default function CheckoutPage() {
             </div>
           </div>
 
+          {/* Mobile Order Summary (shown above Pay button) */}
+          <div className="lg:hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
+            <ul className="mt-4 divide-y divide-slate-100">
+              {items.map(({ product, quantity }) => (
+                <li
+                  key={product.id}
+                  className="flex items-center justify-between py-3 text-sm"
+                >
+                  <div>
+                    <p className="font-medium text-slate-900">{product.name}</p>
+                    <p className="text-xs text-slate-500">
+                      Qty {quantity} • {product.weightGrams * quantity}g
+                    </p>
+                  </div>
+                  <span className="font-semibold text-slate-900">
+                    ₹{(product.priceInr * quantity).toLocaleString("en-IN")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
+              <div className="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span>₹{subtotalInr.toLocaleString("en-IN")}</span>
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>Shipping ({totalWeightGrams}g)</span>
+                <span className="font-medium text-emerald-700">
+                  {shippingInr === 0 ? "FREE" : `₹${shippingInr}`}
+                </span>
+              </div>
+              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
+                <span>Total Payable</span>
+                <span>₹{totalInr.toLocaleString("en-IN")}</span>
+              </div>
+            </div>
+          </div>
+
           {errorMsg && (
             <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -478,12 +517,12 @@ export default function CheckoutPage() {
             <Lock className="h-4 w-4" />
             {submitting
               ? "Processing..."
-              : `Pay ₹${totalInr.toLocaleString("en-IN")} Securely with Razorpay`}
+              : `Pay ₹${totalInr.toLocaleString("en-IN")} Securely`}
           </button>
         </form>
 
-        {/* Right: Order Summary */}
-        <div className="lg:col-span-5">
+        {/* Right: Desktop Order Summary */}
+        <div className="hidden lg:block lg:col-span-5">
           <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
             <ul className="mt-4 divide-y divide-slate-100">
