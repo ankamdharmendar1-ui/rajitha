@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
-import { sendOrderConfirmationEmail } from "@/lib/email";
-import { sendOrderConfirmationSms } from "@/lib/sms";
 import { getOrderById, updateOrder } from "@/lib/orders";
 import { verifyRazorpayPaymentSignature } from "@/lib/razorpay";
 
@@ -71,21 +69,12 @@ export async function POST(req: NextRequest) {
     }
 
     const shipment = await createDelhiveryShipment(order);
-    const updated = await updateOrder(order.orderId, (current) => ({
+    await updateOrder(order.orderId, (current) => ({
       ...current,
       paymentStatus: "paid",
       razorpayPaymentId: razorpay_payment_id,
       shipment,
     }));
-
-    try {
-      await Promise.all([
-        sendOrderConfirmationEmail(updated ?? order, shipment),
-        sendOrderConfirmationSms(updated ?? order, shipment),
-      ]);
-    } catch (notifyErr) {
-      console.error("Confirmation notification error:", notifyErr);
-    }
 
     return NextResponse.redirect(
       `${origin}/track?orderId=${encodeURIComponent(
