@@ -133,6 +133,29 @@ export default function CheckoutPage() {
         return;
       }
 
+      try {
+        const key = "rajitha_recent_orders_v1";
+        const prev = JSON.parse(localStorage.getItem(key) || "[]");
+        const next = [
+          {
+            orderId: data.orderId,
+            waybill: data.waybill,
+            totalInr,
+            createdAt: new Date().toISOString(),
+            items: items.map((i) => ({
+              productId: i.product.id,
+              name: i.product.name,
+              priceInr: i.product.priceInr,
+              quantity: i.quantity,
+            })),
+          },
+          ...(Array.isArray(prev) ? prev : []),
+        ].slice(0, 10);
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+
       clearCart();
       router.push(
         `/track?orderId=${encodeURIComponent(data.orderId)}&waybill=${encodeURIComponent(

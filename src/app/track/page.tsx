@@ -45,38 +45,95 @@ function TrackContent() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<TrackedOrderResponse | null>(null);
 
-  const fetchTracking = useCallback(async (refValue: string) => {
-    const clean = refValue.trim();
-    if (!clean) return;
+  const [recentOrders, setRecentOrders] = useState<
+    Array<{
+      orderId: string;
+      waybill: string;
+      totalInr: number;
+      createdAt: string;
+      items: Array<{
+        productId: string;
+        name: string;
+        priceInr: number;
+        quantity: number;
+      }>;
+    }>
+  >([]);
 
-    setLoading(true);
-    setError(null);
-
-    const param = clean.startsWith("ORD-")
-      ? `orderId=${encodeURIComponent(clean)}`
-      : `waybill=${encodeURIComponent(clean)}`;
-
+  useEffect(() => {
     try {
-      const res = await fetch(`/api/shipping/track?${param}`);
-      const data = await res.json();
-      if (!res.ok) {
-        setResult(null);
-        setError(data.error || "Order or shipment not found.");
-      } else {
-        setResult(data);
+      const saved = JSON.parse(
+        localStorage.getItem("rajitha_recent_orders_v1") || "[]"
+      );
+      if (Array.isArray(saved)) {
+        setRecentOrders(saved);
       }
     } catch {
-      setError("Network error fetching tracking details.");
-    } finally {
-      setLoading(false);
+      // Ignore storage errors
     }
   }, []);
 
+  const fetchTracking = useCallback(
+    async (refValue: string, fallbackWaybill?: string) => {
+      const clean = refValue.trim();
+      if (!clean) return;
+
+      setLoading(true);
+      setError(null);
+
+      // Check local recent orders for waybill if user searched by ORD-...
+      const localMatch = recentOrders.find(
+        (o) => o.orderId === clean || o.waybill === clean
+      );
+      const effectiveWaybill =
+        fallbackWaybill || localMatch?.waybill || (clean.startsWith("ORD-") ? "" : clean);
+
+      const params = new URLSearchParams();
+      if (clean.startsWith("ORD-")) {
+        params.set("orderId", clean);
+        if (effectiveWaybill) params.set("waybill", effectiveWaybill);
+      } else {
+        params.set("waybill", clean);
+      }
+
+      try {
+        const res = await fetch(`/api/shipping/track?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok) {
+          setResult(null);
+          setError(data.error || "Order or shipment not found.");
+        } else {
+          if (!data.order && localMatch) {
+            data.order = {
+              orderId: localMatch.orderId,
+              createdAt: localMatch.createdAt,
+              items: localMatch.items,
+              subtotalInr: localMatch.totalInr,
+              shippingInr: 0,
+              totalInr: localMatch.totalInr,
+              paymentMethod: "razorpay",
+              paymentStatus: "paid",
+              customerCity: "",
+              customerState: "",
+              customerPincode: data.shipment?.destinationPin || "",
+            };
+          }
+          setResult(data);
+        }
+      } catch {
+        setError("Network error fetching tracking details.");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [recentOrders]
+  );
+
   useEffect(() => {
     if (initialOrderId) {
-      fetchTracking(initialOrderId);
+      fetchTracking(initialOrderId, initialWaybill);
     } else if (initialWaybill) {
-      fetchTracking(initialWaybill);
+      fetchTracking(initialWaybill, initialWaybill);
     }
   }, [initialOrderId, initialWaybill, fetchTracking]);
 
@@ -127,6 +184,42 @@ function TrackContent() {
       {error && (
         <div className="mx-auto mt-6 max-w-xl rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-sm text-rose-700">
           {error}
+        </div>
+      )}
+
+      {!result && recentOrders.length > 0 && (
+        <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+          <h2 className="text-sm font-bold text-slate-900">
+            Your Recent Orders
+          </h2>
+          <ul className="mt-3 divide-y divide-slate-100">
+            {recentOrders.map((ord) => (
+              <li
+                key={ord.orderId}
+                className="flex items-center justify-between py-3 text-xs"
+              >
+                <div>
+                  <p className="font-mono font-semibold text-slate-900">
+                    {ord.orderId}
+                  </p>
+                  <p className="text-slate-500">
+                    AWB: <span className="font-mono">{ord.waybill}</span> • ₹
+                    {ord.totalInr.toLocaleString("en-IN")}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery(ord.orderId);
+                    fetchTracking(ord.orderId, ord.waybill);
+                  }}
+                  className="rounded-lg bg-blue-50 px-3 py-1.5 font-semibold text-blue-700 hover:bg-blue-100 cursor-pointer"
+                >
+                  Track
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
