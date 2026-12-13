@@ -28,9 +28,9 @@ const QUALITY_HIGHLIGHTS = [
     posClass: "left-0 top-1 sm:top-2 animate-sparkle-1",
   },
   {
-    id: "chemicals",
-    label: "✓ No Chemicals",
-    message: "100% pure ingredients — zero artificial preservatives",
+    id: "natural",
+    label: "✓ Pure Natural",
+    message: "100% pure natural ingredients — zero artificial preservatives",
     pillClass: "text-blue-700 border-blue-200 ring-blue-400",
     glowClass: "from-sky-200/70 via-blue-100/60 to-indigo-200/60",
     posClass: "right-0 top-8 sm:top-10 animate-sparkle-2",
