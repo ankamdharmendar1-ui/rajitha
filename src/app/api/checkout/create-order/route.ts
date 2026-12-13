@@ -119,11 +119,23 @@ export async function POST(req: NextRequest) {
       shippingInr,
       totalInr,
     });
-  } catch (err) {
+  } catch (err: unknown) {
     console.error("create-order error:", err);
+    const statusCode =
+      typeof err === "object" &&
+      err !== null &&
+      "statusCode" in err &&
+      (err as { statusCode?: number }).statusCode === 401
+        ? 401
+        : 500;
     return NextResponse.json(
-      { error: "Unable to initiate checkout. Please try again." },
-      { status: 500 }
+      {
+        error:
+          statusCode === 401
+            ? "Razorpay authentication failed. Check API keys."
+            : "Unable to initiate checkout. Please try again.",
+      },
+      { status: statusCode }
     );
   }
 }

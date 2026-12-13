@@ -29,6 +29,9 @@ export async function createRazorpayOrder(params: {
   keyId: string;
 }> {
   const amountPaise = Math.round(params.amountInr * 100);
+  if (!Number.isFinite(amountPaise) || amountPaise < 100) {
+    throw new Error("Order amount must be at least 100 paise (₹1.00).");
+  }
 
   if (!isRazorpayLiveConfigured()) {
     const demoId = `order_demo_${crypto.randomBytes(6).toString("hex")}`;
