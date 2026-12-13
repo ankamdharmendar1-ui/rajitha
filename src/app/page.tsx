@@ -73,11 +73,39 @@ export default function HomePage() {
 
             {/* Founder / Homemade Kitchen Hero Image on Right */}
             <div className="col-span-5 sm:col-span-4 flex items-end justify-end">
-              <img
-                src="/hero-rajitha.png"
-                alt="Rajitha's Kitchen - Homemade Podi & Pastes"
-                className="h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom drop-shadow-lg"
-              />
+              <div className="relative flex items-end justify-center pt-3 sm:pt-4">
+                {/* Soft glowing aura */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-2 bottom-2 top-4 rounded-full bg-gradient-to-tr from-emerald-200/60 via-amber-100/60 to-sky-200/60 blur-xl"
+                />
+
+                {/* Slow rotating dashed ring */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-3 h-32 w-32 sm:h-44 sm:w-44 lg:h-52 lg:w-52 rounded-full border-2 border-dashed border-emerald-400/50 animate-orbit-slow"
+                />
+
+                {/* Floating spice/freshness accents */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 top-4 sm:top-6 z-20 rounded-full bg-white/90 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-700 shadow-sm border border-emerald-200 animate-sparkle-1"
+                >
+                  🌿 Fresh
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 top-10 sm:top-12 z-20 rounded-full bg-white/90 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-amber-700 shadow-sm border border-amber-200 animate-sparkle-2"
+                >
+                  ✨ Homemade
+                </span>
+
+                <img
+                  src="/hero-rajitha.png"
+                  alt="Rajitha's Kitchen - Homemade Podi & Pastes"
+                  className="relative z-10 h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom drop-shadow-lg animate-hero-float"
+                />
+              </div>
             </div>
           </div>
         </div>
