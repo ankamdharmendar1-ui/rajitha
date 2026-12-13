@@ -57,6 +57,12 @@ export default function HomePage() {
                   <Lock className="h-3 w-3 shrink-0" />
                   100% Homemade
                 </span>
+                <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 border border-emerald-200 font-medium text-emerald-700">
+                  No Chemicals
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 border border-emerald-200 font-medium text-emerald-700">
+                  No Added Colours
+                </span>
                 <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs">
                   <CreditCard className="h-3.5 w-3.5 text-blue-600 shrink-0" />
                   Free Prepaid Delivery
@@ -89,15 +95,27 @@ export default function HomePage() {
                 {/* Floating spice/freshness accents */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-4 sm:top-6 z-20 rounded-full bg-white/90 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-700 shadow-sm border border-emerald-200 animate-sparkle-1"
+                  className="pointer-events-none absolute left-0 top-1 sm:top-2 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-emerald-700 shadow-sm border border-emerald-200 animate-sparkle-1"
                 >
                   🌿 Fresh
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-0 top-10 sm:top-12 z-20 rounded-full bg-white/90 px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-amber-700 shadow-sm border border-amber-200 animate-sparkle-2"
+                  className="pointer-events-none absolute right-0 top-1 sm:top-2 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-blue-700 shadow-sm border border-blue-200 animate-sparkle-2"
+                >
+                  ✓ No Chemicals
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 bottom-2 sm:bottom-4 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-amber-700 shadow-sm border border-amber-200 animate-sparkle-2"
                 >
                   ✨ Homemade
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 bottom-2 sm:bottom-4 z-20 rounded-full bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-xs font-semibold text-rose-700 shadow-sm border border-rose-200 animate-sparkle-1"
+                >
+                  ✓ No Colours
                 </span>
 
                 <img
