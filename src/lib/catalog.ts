@@ -195,15 +195,15 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_demo_chocolate",
-    sku: "RK-TEST-01",
-    name: "Demo Chocolate (₹1 Payment Test)",
+    sku: "RK-CHOC-50",
+    name: "Homemade Chocolate Treat - 50g",
     category: "Spice Powders",
     priceInr: 1,
     weightGrams: 50,
     dimensionsCm: { length: 19, width: 14, height: 9 },
     imageUrl: "/products/karvepaaku-podi.jpg",
     description:
-      "Temporary ₹1 demo item for testing live Razorpay payment verification and order processing.",
+      "Bite-sized homemade chocolate treat crafted in small batches at Rajitha's Kitchen. Freshly packed and delivered across India.",
     badge: "Free Delivery",
     accentColor: "#7c2d12",
     inStock: true,
