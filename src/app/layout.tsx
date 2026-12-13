@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import { CartDrawer } from "@/components/CartDrawer";
 import { CartProvider } from "@/components/CartProvider";
@@ -37,15 +38,49 @@ export default function RootLayout({
           <Navbar />
           <CartDrawer />
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p>
-                © {new Date().getFullYear()} Rajitha&apos;s Kitchen (Rajitha
-                Vegetables). Payments secured by Razorpay • Pan-India Express Delivery.
-              </p>
-              <p className="text-slate-400">
-                HMAC-SHA256 Verified • Server-Computed Totals • Strict CSP
-              </p>
+          <footer className="border-t border-slate-200 bg-slate-50/70 py-8 text-xs text-slate-600">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
+              <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2">
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-slate-700">
+                  <Link href="/terms" className="hover:text-blue-600">
+                    Terms and Conditions
+                  </Link>
+                  <Link href="/privacy-policy" className="hover:text-blue-600">
+                    Privacy Policy
+                  </Link>
+                  <Link
+                    href="/cancellation-refund"
+                    className="hover:text-blue-600"
+                  >
+                    Cancellation and Refund
+                  </Link>
+                  <Link
+                    href="/shipping-exchange"
+                    className="hover:text-blue-600"
+                  >
+                    Shipping and Exchange
+                  </Link>
+                  <Link href="/contact" className="hover:text-blue-600">
+                    Contact Us
+                  </Link>
+                </div>
+                <a
+                  href="mailto:contact@rajithakitchen.store"
+                  className="font-medium text-blue-600 hover:underline"
+                >
+                  contact@rajithakitchen.store
+                </a>
+              </div>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/80 pt-4 text-slate-500">
+                <p>
+                  © {new Date().getFullYear()} Rajitha&apos;s Kitchen (Rajitha
+                  Vegetables). Payments secured by Razorpay • Pan-India Express
+                  Delivery.
+                </p>
+                <p className="text-slate-400">
+                  Chengicherla, Hyderabad – 500092
+                </p>
+              </div>
             </div>
           </footer>
         </CartProvider>

@@ -4,24 +4,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "https://rajithakitchen.store";
   const now = new Date();
-  return [
+  const routes = [
+    { path: "/", changeFrequency: "weekly" as const, priority: 1 },
+    { path: "/checkout", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/track", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/terms", changeFrequency: "yearly" as const, priority: 0.5 },
+    { path: "/privacy-policy", changeFrequency: "yearly" as const, priority: 0.5 },
     {
-      url: `${baseUrl}/`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
+      path: "/cancellation-refund",
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
     },
     {
-      url: `${baseUrl}/checkout`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
+      path: "/shipping-exchange",
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
     },
-    {
-      url: `${baseUrl}/track`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    { path: "/contact", changeFrequency: "yearly" as const, priority: 0.6 },
   ];
+
+  return routes.map((r) => ({
+    url: `${baseUrl}${r.path}`,
+    lastModified: now,
+    changeFrequency: r.changeFrequency,
+    priority: r.priority,
+  }));
 }
