@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
+import { sendOrderConfirmationEmail } from "@/lib/email";
 import {
   getOrderById,
   saveOrder,
@@ -91,6 +92,12 @@ export async function POST(req: NextRequest) {
       razorpayPaymentId: razorpay_payment_id,
       shipment,
     }));
+
+    try {
+      await sendOrderConfirmationEmail(updated ?? existing, shipment);
+    } catch (emailErr) {
+      console.error("Confirmation email error:", emailErr);
+    }
 
     return NextResponse.json({
       verified: true,
