@@ -23,7 +23,7 @@ export default function ShippingExchangePage() {
           </h2>
           <p className="mt-2">
             All orders are freshly packed and dispatched from our facility in{" "}
-            <strong>Chengicherla, Hyderabad, Telangana (500092)</strong> within{" "}
+            <strong>Hyderabad, Telangana (500092)</strong> within{" "}
             <strong>1–2 business days</strong>. Estimated pan-India delivery
             time is <strong>2–6 business days</strong> depending on your PIN
             code.
