@@ -39,10 +39,10 @@ export default function HomePage() {
   return (
     <div>
       {/* Compact Hero Banner */}
-      <section className="border-b border-slate-100 bg-gradient-to-br from-white via-sky-50/70 to-indigo-50/50 text-slate-900">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-          <div className="grid grid-cols-12 items-center gap-3 sm:gap-6">
-            <div className="col-span-7 sm:col-span-8">
+      <section className="border-b border-slate-100 bg-gradient-to-br from-white via-sky-50/70 to-indigo-50/50 text-slate-900 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 pt-4 pb-0 sm:px-6 sm:py-6 lg:px-8">
+          <div className="grid grid-cols-12 items-stretch gap-2 sm:gap-6">
+            <div className="col-span-7 sm:col-span-8 pb-4 sm:pb-0 flex flex-col justify-center">
               <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
                 Rajitha&apos;s Kitchen — Homemade Podi &amp; Pastes
               </h1>
@@ -69,11 +69,11 @@ export default function HomePage() {
             </div>
 
             {/* Founder / Homemade Kitchen Hero Image on Right */}
-            <div className="col-span-5 sm:col-span-4 flex justify-end">
+            <div className="col-span-5 sm:col-span-4 flex items-end justify-end">
               <img
                 src="/hero-rajitha.png"
                 alt="Rajitha's Kitchen - Homemade Podi & Pastes"
-                className="max-h-36 sm:max-h-48 lg:max-h-56 w-auto object-contain drop-shadow-lg"
+                className="h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom drop-shadow-lg"
               />
             </div>
           </div>
