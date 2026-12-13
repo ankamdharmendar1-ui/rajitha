@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import { sendOrderConfirmationEmail } from "@/lib/email";
+import { sendOrderConfirmationSms } from "@/lib/sms";
 import {
   getOrderById,
   saveOrder,
@@ -94,9 +95,12 @@ export async function POST(req: NextRequest) {
     }));
 
     try {
-      await sendOrderConfirmationEmail(updated ?? existing, shipment);
-    } catch (emailErr) {
-      console.error("Confirmation email error:", emailErr);
+      await Promise.all([
+        sendOrderConfirmationEmail(updated ?? existing, shipment),
+        sendOrderConfirmationSms(updated ?? existing, shipment),
+      ]);
+    } catch (notifyErr) {
+      console.error("Confirmation notification error:", notifyErr);
     }
 
     return NextResponse.json({

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import { sendOrderConfirmationEmail } from "@/lib/email";
+import { sendOrderConfirmationSms } from "@/lib/sms";
 import { getOrderById, updateOrder } from "@/lib/orders";
 import { verifyRazorpayPaymentSignature } from "@/lib/razorpay";
 
@@ -78,9 +79,12 @@ export async function POST(req: NextRequest) {
     }));
 
     try {
-      await sendOrderConfirmationEmail(updated ?? order, shipment);
-    } catch (emailErr) {
-      console.error("Confirmation email error:", emailErr);
+      await Promise.all([
+        sendOrderConfirmationEmail(updated ?? order, shipment),
+        sendOrderConfirmationSms(updated ?? order, shipment),
+      ]);
+    } catch (notifyErr) {
+      console.error("Confirmation notification error:", notifyErr);
     }
 
     return NextResponse.redirect(
