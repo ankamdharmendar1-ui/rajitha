@@ -207,6 +207,8 @@ export async function createDelhiveryShipment(
     return_country: "India",
     return_add: DELHIVERY_PICKUP_ADD,
     return_phone: DELHIVERY_PICKUP_PHONE,
+    seller_name: "Rajitha's Kitchen",
+    seller_add: `${DELHIVERY_PICKUP_ADD}, ${DELHIVERY_PICKUP_CITY}, ${DELHIVERY_PICKUP_STATE}, India ${DELHIVERY_ORIGIN_PIN}`,
   };
 
   const payload: Record<string, unknown> = {
