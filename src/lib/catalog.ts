@@ -216,17 +216,24 @@ export function getProductById(id: string): Product | undefined {
   return PRODUCTS.find((p) => p.id === id);
 }
 
+const PAID_DELIVERY_PRODUCT_IDS = new Set([
+  "rk_dhaniya_250",
+  "rk_turmeric_100",
+]);
+
 /**
  * Server-side shipping fee calculation.
- * Free delivery on all prepaid orders (matching Rajitha's Kitchen catalog);
- * optional ₹49 COD handling fee for Cash on Delivery.
+ * Dhaniya Powder - 250g and Pure Homemade Turmeric Powder - 100g carry a ₹45
+ * delivery charge unless combined with any Free Delivery item.
  */
 export function calculateShippingInr(
-  _totalWeightGrams: number,
-  _subtotalInr: number,
-  paymentMethod: "razorpay" | "cod"
+  items: Array<{ productId: string }>
 ): number {
-  return paymentMethod === "cod" ? 49 : 0;
+  if (items.length === 0) return 0;
+  const allPaidDeliveryOnly = items.every((item) =>
+    PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
+  );
+  return allPaidDeliveryOnly ? 45 : 0;
 }
 
 /**

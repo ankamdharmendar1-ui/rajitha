@@ -18,10 +18,9 @@ export function CartDrawer() {
 
   if (!isCartOpen) return null;
 
-  const estimatedPrepaidShipping =
-    items.length > 0
-      ? calculateShippingInr(totalWeightGrams, subtotalInr, "razorpay")
-      : 0;
+  const estimatedPrepaidShipping = calculateShippingInr(
+    items.map((i) => ({ productId: i.product.id }))
+  );
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
@@ -129,12 +128,24 @@ export function CartDrawer() {
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Delivery (Prepaid)</span>
-                <span className="font-medium text-emerald-700">
+                <span
+                  className={`font-medium ${
+                    estimatedPrepaidShipping === 0
+                      ? "text-emerald-700"
+                      : "text-slate-900"
+                  }`}
+                >
                   {estimatedPrepaidShipping === 0
                     ? "FREE"
                     : `₹${estimatedPrepaidShipping}`}
                 </span>
               </div>
+              {estimatedPrepaidShipping > 0 && (
+                <p className="text-xs text-slate-500">
+                  Add any Free Delivery item (e.g. Karam Podi or Ginger Garlic
+                  Paste) to waive the ₹45 delivery charge.
+                </p>
+              )}
             </div>
 
             <Link

@@ -60,10 +60,9 @@ export default function CheckoutPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [demoModal, setDemoModal] = useState<DemoPaymentModalData | null>(null);
 
-  const shippingInr =
-    items.length > 0
-      ? calculateShippingInr(totalWeightGrams, subtotalInr, "razorpay")
-      : 0;
+  const shippingInr = calculateShippingInr(
+    items.map((i) => ({ productId: i.product.id }))
+  );
   const totalInr = subtotalInr + shippingInr;
 
   // Auto-check Delhivery One serviceability when a valid 6-digit PIN is entered
@@ -481,8 +480,14 @@ export default function CheckoutPage() {
                 <p className="mt-1 text-xs text-slate-600">
                   UPI, Cards, Netbanking &amp; Wallets
                 </p>
-                <span className="mt-2 inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
-                  Free Shipping
+                <span
+                  className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    shippingInr === 0
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  {shippingInr === 0 ? "Free Shipping" : `₹${shippingInr} Delivery Charge`}
                 </span>
               </div>
             </div>
