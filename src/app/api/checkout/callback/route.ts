@@ -69,7 +69,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const shipment = await createDelhiveryShipment(order);
+    let shipment: Awaited<ReturnType<typeof createDelhiveryShipment>>;
+    try {
+      shipment = await createDelhiveryShipment(order);
+    } catch (shipErr) {
+      const msg =
+        shipErr instanceof Error ? shipErr.message : "Delhivery shipment failed";
+      console.error("Callback Delhivery shipment failed:", shipErr);
+      shipment = {
+        provider: "Delhivery One",
+        mode: "live",
+        waybill: `MANUAL_CHECK (${msg.slice(0, 60)})`,
+        status: "Pending",
+        estimatedDelivery: "To be updated",
+        originPin: "500092",
+        destinationPin: order.customer.pincode,
+        trackingUrl: "",
+        scans: [],
+      };
+    }
+
     const updated = await updateOrder(order.orderId, (current) => ({
       ...current,
       paymentStatus: "paid",

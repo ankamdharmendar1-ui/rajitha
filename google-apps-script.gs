@@ -14,6 +14,48 @@
 const NOTIFY_EMAIL = "ankamdharmendar91@gmail.com";
 const SHARED_SECRET = "change-this-to-a-secret-phrase";
 
+function doGet() {
+  return ContentService.createTextOutput(
+    JSON.stringify({
+      ok: true,
+      message: "Rajitha's Kitchen Order Sheet Webhook is active.",
+    })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Run this once inside Apps Script (select testEmailAndSheet -> Run)
+ * to authorize Google Sheets + Gmail and verify you receive an email!
+ */
+function testEmailAndSheet() {
+  const fakeEvent = {
+    postData: {
+      contents: JSON.stringify({
+        secret: SHARED_SECRET,
+        createdAt: new Date().toISOString(),
+        orderId: "ORD-TEST-001",
+        waybill: "TEST-AWB-123456",
+        razorpayPaymentId: "pay_test_123456",
+        paymentStatus: "paid",
+        customerName: "Test Customer",
+        customerEmail: NOTIFY_EMAIL,
+        customerPhone: "9121560613",
+        address: "Test Address Line 1, Test Landmark",
+        city: "Hyderabad",
+        state: "Telangana",
+        pincode: "500092",
+        items: "Demo Chocolate x1 (₹1)",
+        totalWeightGrams: 50,
+        subtotalInr: 1,
+        shippingInr: 0,
+        totalInr: 1,
+      }),
+    },
+  };
+  const res = doPost(fakeEvent);
+  Logger.log(res.getContent());
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
