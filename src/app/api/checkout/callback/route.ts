@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import { getOrderById, updateOrder } from "@/lib/orders";
 import { verifyRazorpayPaymentSignature } from "@/lib/razorpay";
+import { sendOrderToGoogleSheet } from "@/lib/sheet-webhook";
 
 /**
  * Handles Razorpay synchronous POST callback_url (for WebView or redirect flows).
@@ -69,12 +70,18 @@ export async function POST(req: NextRequest) {
     }
 
     const shipment = await createDelhiveryShipment(order);
-    await updateOrder(order.orderId, (current) => ({
+    const updated = await updateOrder(order.orderId, (current) => ({
       ...current,
       paymentStatus: "paid",
       razorpayPaymentId: razorpay_payment_id,
       shipment,
     }));
+
+    try {
+      await sendOrderToGoogleSheet(updated ?? order, shipment);
+    } catch (sheetErr) {
+      console.error("Google Sheet webhook error:", sheetErr);
+    }
 
     return NextResponse.redirect(
       `${origin}/track?orderId=${encodeURIComponent(

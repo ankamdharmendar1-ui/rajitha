@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
+import { sendOrderToGoogleSheet } from "@/lib/sheet-webhook";
 import {
   getOrderById,
   saveOrder,
@@ -91,6 +92,12 @@ export async function POST(req: NextRequest) {
       razorpayPaymentId: razorpay_payment_id,
       shipment,
     }));
+
+    try {
+      await sendOrderToGoogleSheet(updated ?? existing, shipment);
+    } catch (sheetErr) {
+      console.error("Google Sheet webhook error:", sheetErr);
+    }
 
     return NextResponse.json({
       verified: true,
