@@ -84,7 +84,26 @@ export async function POST(req: NextRequest) {
     }
 
     // Manifest shipment on Delhivery One after verified payment
-    const shipment = await createDelhiveryShipment(existing);
+    let shipment: Awaited<ReturnType<typeof createDelhiveryShipment>>;
+    let delhiveryError: string | null = null;
+    try {
+      shipment = await createDelhiveryShipment(existing);
+    } catch (shipErr) {
+      delhiveryError =
+        shipErr instanceof Error ? shipErr.message : "Delhivery shipment failed";
+      console.error("Delhivery shipment creation failed after payment:", shipErr);
+      shipment = {
+        provider: "Delhivery One",
+        mode: "live",
+        waybill: `MANUAL_CHECK (${delhiveryError.slice(0, 60)})`,
+        status: "Pending",
+        estimatedDelivery: "To be updated",
+        originPin: "500092",
+        destinationPin: existing.customer.pincode,
+        trackingUrl: "",
+        scans: [],
+      };
+    }
 
     const updated = await updateOrder(orderId, (current) => ({
       ...current,

@@ -46,14 +46,17 @@ export async function sendOrderToGoogleSheet(
 
   const res = await fetch(webhookUrl, {
     method: "POST",
+    redirect: "follow",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });
 
+  const responseText = await res.text();
   if (!res.ok) {
-    const errText = await res.text();
-    console.error("Google Sheet webhook failed:", res.status, errText);
+    console.error("Google Sheet webhook failed:", res.status, responseText);
+  } else {
+    console.log("Google Sheet webhook response:", res.status, responseText);
   }
 }

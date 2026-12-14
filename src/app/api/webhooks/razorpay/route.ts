@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import { getOrderByRazorpayOrderId, updateOrder } from "@/lib/orders";
 import { verifyHmacSha256 } from "@/lib/security";
+import { sendOrderToGoogleSheet } from "@/lib/sheet-webhook";
 
 export async function POST(req: NextRequest) {
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET?.trim();
@@ -50,14 +51,40 @@ export async function POST(req: NextRequest) {
       (event.event === "payment.captured" || event.event === "order.paid") &&
       order.paymentStatus !== "paid"
     ) {
-      const shipment =
-        order.shipment ?? (await createDelhiveryShipment(order));
-      await updateOrder(order.orderId, (current) => ({
+      let shipment = order.shipment;
+      if (!shipment) {
+        try {
+          shipment = await createDelhiveryShipment(order);
+        } catch (shipErr) {
+          const msg =
+            shipErr instanceof Error ? shipErr.message : "Delhivery shipment failed";
+          console.error("Webhook Delhivery shipment failed:", shipErr);
+          shipment = {
+            provider: "Delhivery One",
+            mode: "live",
+            waybill: `MANUAL_CHECK (${msg.slice(0, 60)})`,
+            status: "Pending",
+            estimatedDelivery: "To be updated",
+            originPin: "500092",
+            destinationPin: order.customer.pincode,
+            trackingUrl: "",
+            scans: [],
+          };
+        }
+      }
+      const updated = await updateOrder(order.orderId, (current) => ({
         ...current,
         paymentStatus: "paid",
         razorpayPaymentId: razorpayPaymentId ?? current.razorpayPaymentId,
         shipment,
       }));
+      if (shipment) {
+        try {
+          await sendOrderToGoogleSheet(updated ?? order, shipment);
+        } catch (sheetErr) {
+          console.error("Webhook Google Sheet error:", sheetErr);
+        }
+      }
     } else if (
       event.event === "payment.failed" &&
       order.paymentStatus === "pending"
