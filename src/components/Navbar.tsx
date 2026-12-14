@@ -12,9 +12,11 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
-              <ShoppingBag className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="Rajitha's Kitchen Logo"
+              className="h-10 w-10 rounded-xl object-cover object-top border border-amber-200 shadow-xs"
+            />
             <div>
               <span className="text-lg font-bold tracking-tight text-slate-900">
                 Rajitha&apos;s Kitchen
