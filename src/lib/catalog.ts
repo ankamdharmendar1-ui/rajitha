@@ -193,23 +193,6 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 91,
   },
-  {
-    id: "rk_demo_chocolate",
-    sku: "RK-CHOC-50",
-    name: "Homemade Chocolate Treat - 50g",
-    category: "Spice Powders",
-    priceInr: 1,
-    weightGrams: 50,
-    dimensionsCm: { length: 19, width: 14, height: 9 },
-    imageUrl: "/products/karvepaaku-podi.jpg",
-    description:
-      "Bite-sized homemade chocolate treat crafted in small batches at Rajitha's Kitchen. Freshly packed and delivered across India.",
-    badge: "Free Delivery",
-    accentColor: "#7c2d12",
-    inStock: true,
-    rating: 5,
-    reviewsCount: 1,
-  },
 ];
 
 export function getProductById(id: string): Product | undefined {
