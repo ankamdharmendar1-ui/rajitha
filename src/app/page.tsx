@@ -164,7 +164,7 @@ export default function HomePage() {
                       (prev) => (prev + 1) % QUALITY_HIGHLIGHTS.length
                     );
                   }}
-                  className="relative z-10 h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom drop-shadow-lg animate-hero-float cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-95"
+                  className="relative z-10 h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom scale-[1.2] origin-bottom sm:scale-100 drop-shadow-lg animate-hero-float cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-95"
                 />
               </div>
 
