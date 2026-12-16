@@ -14,7 +14,10 @@ import {
 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
 import { calculateShippingInr, getShippingZoneNote } from "@/lib/catalog";
-import { getCitySuggestions, getStateSuggestions } from "@/lib/india-locations";
+import {
+  ALL_INDIA_STATES,
+  getCitySuggestions,
+} from "@/lib/india-locations";
 
 declare global {
   interface Window {
@@ -60,10 +63,9 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [demoModal, setDemoModal] = useState<DemoPaymentModalData | null>(null);
-  const [stateOpen, setStateOpen] = useState(false);
   const [cityOpen, setCityOpen] = useState(false);
 
-  const stateSuggestions = getStateSuggestions(form.state);
+  const sortedStates = [...ALL_INDIA_STATES].sort((a, b) => a.localeCompare(b));
   const citySuggestions = getCitySuggestions(form.city, form.state);
 
   const shippingLocation = {
@@ -406,43 +408,23 @@ export default function CheckoutPage() {
                 />
               </div>
 
-              <div className="relative">
+              <div>
                 <label className="block text-xs font-medium text-slate-700">
                   State
                 </label>
-                <input
+                <select
                   required
-                  type="text"
-                  autoComplete="off"
                   value={form.state}
-                  onFocus={() => setStateOpen(true)}
-                  onBlur={() => setTimeout(() => setStateOpen(false), 150)}
-                  onChange={(e) => {
-                    setForm({ ...form, state: e.target.value });
-                    setStateOpen(true);
-                  }}
-                  placeholder="Telangana"
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
-                />
-                {stateOpen && stateSuggestions.length > 0 && (
-                  <ul className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
-                    {stateSuggestions.map((stateName) => (
-                      <li key={stateName}>
-                        <button
-                          type="button"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            setForm((prev) => ({ ...prev, state: stateName }));
-                            setStateOpen(false);
-                          }}
-                          className="w-full px-3.5 py-2 text-left text-sm text-slate-800 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
-                        >
-                          {stateName}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  onChange={(e) => setForm({ ...form, state: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-slate-900 focus:outline-none cursor-pointer"
+                >
+                  <option value="">Select State</option>
+                  {sortedStates.map((stateName) => (
+                    <option key={stateName} value={stateName}>
+                      {stateName}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="relative">
