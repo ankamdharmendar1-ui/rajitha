@@ -210,7 +210,7 @@ export default function HomePage() {
         </div>
 
         {/* Product Grid */}
-        <div className="mt-5 sm:mt-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -243,31 +243,46 @@ function ProductCard({
   product: Product;
   onAdd: () => void;
 }) {
-  const discountPct = product.compareAtInr
-    ? Math.round(
-        ((product.compareAtInr - product.priceInr) / product.compareAtInr) * 100
-      )
-    : null;
+  const [justAdded, setJustAdded] = useState(false);
+  const isFreeDelivery = product.badge === "Free Delivery";
+  const savingsInr = product.compareAtInr
+    ? product.compareAtInr - product.priceInr
+    : 0;
+  const discountPct =
+    product.compareAtInr && savingsInr > 0
+      ? Math.round((savingsInr / product.compareAtInr) * 100)
+      : null;
+
+  function handleAddClick() {
+    onAdd();
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1200);
+  }
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-white border-b border-slate-100">
         {product.badge && (
           <span
-            className={`absolute left-2 top-2 sm:left-3 sm:top-3 z-10 rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold shadow-sm ${
-              product.badge === "Free Delivery"
-                ? "bg-red-600 text-white border border-red-600"
-                : "bg-white/95 text-slate-800 border border-slate-200"
+            className={`absolute left-1.5 top-1.5 sm:left-2.5 sm:top-2.5 z-10 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wide shadow-sm ${
+              isFreeDelivery
+                ? "bg-red-600 text-white"
+                : "bg-emerald-700 text-white"
             }`}
           >
+            {isFreeDelivery && <Truck className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />}
             {product.badge}
           </span>
         )}
-        {discountPct && (
-          <span className="absolute right-2 top-2 sm:right-3 sm:top-3 z-10 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-700 border border-emerald-200 shadow-sm">
-            {discountPct}% OFF
-          </span>
-        )}
+
+        {/* Standard Indian 100% Veg Mark */}
+        <span
+          title="100% Vegetarian"
+          className="absolute right-1.5 top-1.5 sm:right-2.5 sm:top-2.5 z-10 flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-xs border-2 border-emerald-700 bg-white/95 shadow-xs"
+        >
+          <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-700" />
+        </span>
+
         <img
           src={product.imageUrl}
           alt={product.name}
@@ -276,43 +291,86 @@ function ProductCard({
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
-        <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500">
-          <span className="font-medium text-emerald-700 truncate">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+        {/* Category + Bold Weight Pill */}
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-[10px] sm:text-xs font-semibold text-emerald-700 truncate">
             {product.category}
           </span>
-          <span className="shrink-0 ml-1 rounded-md bg-red-600 px-2 py-0.5 text-xs sm:text-sm font-bold text-white shadow-xs">
+          <span className="shrink-0 rounded-md bg-red-600 px-1.5 py-0.5 sm:px-2 text-[11px] sm:text-xs font-bold text-white shadow-xs">
             {product.weightGrams >= 1000
               ? `${product.weightGrams / 1000} kg`
               : `${product.weightGrams}g`}
           </span>
         </div>
 
-        <h2 className="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-slate-900 line-clamp-2 sm:line-clamp-1">
+        {/* Star Rating & Social Proof */}
+        <div className="mt-1 flex items-center gap-1 text-[10px] sm:text-xs text-slate-600">
+          <span className="text-amber-500 font-bold">★</span>
+          <span className="font-bold text-slate-900">{product.rating}</span>
+          <span className="text-slate-400">({product.reviewsCount} reviews)</span>
+        </div>
+
+        {/* Product Title */}
+        <h2 className="mt-1 text-xs sm:text-[15px] font-bold leading-snug text-slate-900 line-clamp-2">
           {product.name}
         </h2>
-        <p className="mt-1 sm:mt-1.5 flex-1 text-[11px] sm:text-xs leading-relaxed text-slate-600 line-clamp-2 sm:line-clamp-3">
-          {product.description}
-        </p>
 
-        <div className="mt-3 sm:mt-4 flex items-baseline gap-1.5 sm:gap-2">
-          <span className="text-base sm:text-lg font-bold text-slate-900">
+        {/* Short Homemade Trust Chips */}
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-medium text-emerald-800">
+            ✓ 100% Homemade
+          </span>
+          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-medium text-emerald-800">
+            ✓ No Preservatives
+          </span>
+        </div>
+
+        {/* Delivery Highlight Strip */}
+        <div className="mt-2 rounded-lg bg-amber-50/90 border border-amber-200/80 px-2 py-1 text-[9px] sm:text-[11px] font-medium text-amber-950 flex items-center gap-1">
+          <Truck className="h-3 w-3 text-amber-700 shrink-0" />
+          <span className="truncate">
+            {isFreeDelivery
+              ? "Free Delivery • No Minimum"
+              : "₹45 Delivery (Free with Podi/Paste)"}
+          </span>
+        </div>
+
+        {/* Price + MRP + Save */}
+        <div className="mt-auto pt-2.5 flex flex-wrap items-baseline gap-1 sm:gap-1.5">
+          <span className="text-base sm:text-xl font-extrabold text-slate-900">
             ₹{product.priceInr.toLocaleString("en-IN")}
           </span>
           {product.compareAtInr && (
-            <span className="text-[11px] sm:text-xs text-slate-400 line-through">
+            <span className="text-[10px] sm:text-xs text-slate-400 line-through">
               ₹{product.compareAtInr.toLocaleString("en-IN")}
+            </span>
+          )}
+          {discountPct && savingsInr > 0 && (
+            <span className="text-[10px] sm:text-xs font-bold text-red-700">
+              Save ₹{savingsInr} ({discountPct}% OFF)
             </span>
           )}
         </div>
 
+        {/* High-Converting CTA */}
         <button
           type="button"
-          onClick={onAdd}
-          className="mt-3 sm:mt-4 flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-xl bg-blue-600 px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 transition-colors cursor-pointer"
+          onClick={handleAddClick}
+          className={`mt-2 sm:mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer active:scale-[0.98] ${
+            justAdded
+              ? "bg-emerald-600 hover:bg-emerald-700"
+              : "bg-blue-600 hover:bg-blue-700"
+          }`}
         >
-          <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          Add to Cart
+          <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+          <span className="truncate">
+            {justAdded
+              ? "Added to Cart ✓"
+              : isFreeDelivery
+              ? "Add to Cart • Free Delivery"
+              : "Add to Cart"}
+          </span>
         </button>
       </div>
     </div>
