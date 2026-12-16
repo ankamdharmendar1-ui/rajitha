@@ -88,7 +88,11 @@ export default function CheckoutPage() {
     }
 
     let cancelled = false;
-    setServiceability({ loading: true, checkedPin: pin });
+    queueMicrotask(() => {
+      if (!cancelled) {
+        setServiceability({ loading: true, checkedPin: pin });
+      }
+    });
 
     fetch(`/api/shipping/serviceability?pincode=${encodeURIComponent(pin)}`)
       .then((res) => res.json().then((data) => ({ ok: res.ok, data })))

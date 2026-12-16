@@ -107,7 +107,7 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs">
                   <CreditCard className="h-3.5 w-3.5 text-blue-600 shrink-0" />
-                  Free Prepaid Delivery
+                  Free Delivery (TS &amp; AP)
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs font-medium text-slate-700">
                   FSSAI: 23626010000212
@@ -342,8 +342,8 @@ function ProductCard({
           <Truck className="h-3 w-3 text-amber-700 shrink-0" />
           <span className="truncate">
             {isFreeDelivery
-              ? "Free Delivery • No Minimum"
-              : "₹45 Delivery (Free with Podi/Paste)"}
+              ? "Free in TS & AP • ₹50 KA/TN"
+              : "₹45 Delivery in TS & AP"}
           </span>
         </div>
 

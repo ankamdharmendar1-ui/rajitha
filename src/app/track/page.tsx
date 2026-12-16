@@ -61,16 +61,18 @@ function TrackContent() {
   >([]);
 
   useEffect(() => {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem("rajitha_recent_orders_v1") || "[]"
-      );
-      if (Array.isArray(saved)) {
-        setRecentOrders(saved);
+    queueMicrotask(() => {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("rajitha_recent_orders_v1") || "[]"
+        );
+        if (Array.isArray(saved)) {
+          setRecentOrders(saved);
+        }
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage errors
-    }
+    });
   }, []);
 
   const fetchTracking = useCallback(
@@ -130,11 +132,13 @@ function TrackContent() {
   );
 
   useEffect(() => {
-    if (initialOrderId) {
-      fetchTracking(initialOrderId, initialWaybill);
-    } else if (initialWaybill) {
-      fetchTracking(initialWaybill, initialWaybill);
-    }
+    queueMicrotask(() => {
+      if (initialOrderId) {
+        fetchTracking(initialOrderId, initialWaybill);
+      } else if (initialWaybill) {
+        fetchTracking(initialWaybill, initialWaybill);
+      }
+    });
   }, [initialOrderId, initialWaybill, fetchTracking]);
 
   function handleSearch(e: React.FormEvent) {

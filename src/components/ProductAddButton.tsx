@@ -20,7 +20,7 @@ export function ProductAddButton({ product }: { product: Product }) {
   }
 
   function handleBuyNow() {
-    addItem(product, 1);
+    addItem(product, 1, false);
     router.push("/checkout");
   }
 

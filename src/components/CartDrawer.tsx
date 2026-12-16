@@ -50,7 +50,7 @@ export function CartDrawer() {
                 Your cart is empty
               </p>
               <p className="mt-1 text-sm text-slate-500">
-                Add products to your cart for free prepaid delivery.
+                Add products to your cart — Free delivery in Telangana &amp; AP.
               </p>
             </div>
           ) : (
@@ -127,7 +127,7 @@ export function CartDrawer() {
                 </span>
               </div>
               <div className="flex justify-between text-slate-600">
-                <span>Delivery (Prepaid)</span>
+                <span>Delivery ({totalWeightGrams}g • TS &amp; AP)</span>
                 <span
                   className={`font-medium ${
                     estimatedPrepaidShipping === 0
@@ -140,10 +140,13 @@ export function CartDrawer() {
                     : `₹${estimatedPrepaidShipping}`}
                 </span>
               </div>
+              <p className="text-[11px] text-slate-500">
+                Free in Telangana &amp; AP • ₹50 Karnataka/TN • ₹100 Rest of India
+              </p>
               {estimatedPrepaidShipping > 0 && (
                 <p className="text-xs text-slate-500">
-                  Add any Free Delivery item (e.g. Karam Podi or Ginger Garlic
-                  Paste) to waive the ₹45 delivery charge.
+                  Add any Podi or Ginger Garlic Paste to waive the ₹45 spice
+                  powder fee in TS &amp; AP.
                 </p>
               )}
             </div>

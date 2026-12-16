@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import type { Product } from "@/lib/catalog";
+import { getProductById, type Product } from "@/lib/catalog";
 
 export interface CartItem {
   product: Product;
@@ -12,7 +12,7 @@ interface CartContextValue {
   items: CartItem[];
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
-  addItem: (product: Product, quantity?: number) => void;
+  addItem: (product: Product, quantity?: number, openDrawer?: boolean) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -30,19 +30,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as CartItem[];
-        if (Array.isArray(parsed)) {
-          setItems(parsed);
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved) as CartItem[];
+          if (Array.isArray(parsed)) {
+            const refreshed = parsed
+              .map((entry) => {
+                const freshProduct = getProductById(entry?.product?.id);
+                if (!freshProduct || !freshProduct.inStock) return null;
+                return {
+                  product: freshProduct,
+                  quantity: Math.min(20, Math.max(1, Number(entry.quantity) || 1)),
+                };
+              })
+              .filter((entry): entry is CartItem => entry !== null);
+            setItems(refreshed);
+          }
         }
+      } catch {
+        // Ignore malformed storage
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore malformed storage
-    } finally {
-      setHydrated(true);
-    }
+    });
   }, []);
 
   useEffect(() => {
@@ -54,7 +66,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [items, hydrated]);
 
-  const addItem = (product: Product, quantity = 1) => {
+  const addItem = (product: Product, quantity = 1, openDrawer = true) => {
     setItems((prev) => {
       const existing = prev.find((i) => i.product.id === product.id);
       if (existing) {
@@ -66,7 +78,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, quantity: Math.min(20, quantity) }];
     });
-    setIsCartOpen(true);
+    if (openDrawer) {
+      setIsCartOpen(true);
+    }
   };
 
   const removeItem = (productId: string) => {

@@ -22,7 +22,7 @@ export async function GET() {
   const itemsXml = PRODUCTS.map((product) => {
     const productUrl = `${SITE_URL}/products/${product.slug}`;
     const imageUrl = `${SITE_URL}${product.imageUrl}`;
-    const shippingPrice = product.badge === "Free Delivery" ? "0.00 INR" : "45.00 INR";
+    const shippingPrice = "100.00 INR";
     const priceBlock = product.compareAtInr
       ? `<g:price>${product.compareAtInr}.00 INR</g:price>
       <g:sale_price>${product.priceInr}.00 INR</g:sale_price>`

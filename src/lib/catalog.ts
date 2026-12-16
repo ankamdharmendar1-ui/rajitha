@@ -260,9 +260,19 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
   const state = (location?.state || "").trim().toLowerCase();
   const city = (location?.city || "").trim().toLowerCase();
   const pin = (location?.pincode || "").trim();
+  const hasValidPin = /^[1-9][0-9]{5}$/.test(pin);
 
-  if (!state && !city && !/^[1-9][0-9]{5}$/.test(pin)) {
+  if (!state && !city && !hasValidPin) {
     return "Free in Telangana & AP • ₹50 Karnataka/TN • ₹100 Rest of India";
+  }
+
+  // If a valid 6-digit PIN is entered, determine zone strictly by PIN prefix
+  // so buyers cannot bypass regional shipping by picking a different state.
+  if (hasValidPin) {
+    if (/^5[0-3]/.test(pin)) return "Telangana & Andhra Pradesh";
+    if (/^5[6-9]/.test(pin)) return "Karnataka";
+    if (/^6[0-4]/.test(pin)) return "Tamil Nadu";
+    return "Rest of India";
   }
 
   const isTsOrApState =
@@ -271,7 +281,7 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
     state === "ts" ||
     state === "tg" ||
     state === "ap";
-  if (isTsOrApState || (!state && /^5[0-3]/.test(pin))) {
+  if (isTsOrApState) {
     return "Telangana & Andhra Pradesh";
   }
 
@@ -279,13 +289,11 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
     state.includes("karnataka") ||
     state === "ka" ||
     city.includes("bengaluru") ||
-    city.includes("bangalore") ||
-    (!state && /^5[6-9]/.test(pin));
+    city.includes("bangalore");
   const isTamilNadu =
     state.includes("tamil nadu") ||
     state.includes("tamilnadu") ||
-    state === "tn" ||
-    (!state && /^6[0-4]/.test(pin));
+    state === "tn";
   if (isKarnataka || isTamilNadu) {
     return isKarnataka ? "Karnataka" : "Tamil Nadu";
   }
@@ -295,8 +303,8 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
 
 /**
  * Server-side & client-side shipping fee calculation:
- * - Telangana & Andhra Pradesh: Free (₹45 only if Dhaniya/Turmeric alone)
- * - Karnataka & Tamil Nadu: ₹50
+ * - Telangana & Andhra Pradesh (PIN 50xxxx–53xxxx): Free (₹45 only if Dhaniya/Turmeric alone)
+ * - Karnataka (PIN 56xxxx–59xxxx) & Tamil Nadu (PIN 60xxxx–64xxxx): ₹50
  * - Rest of India: ₹100
  */
 export function calculateShippingInr(
@@ -308,13 +316,23 @@ export function calculateShippingInr(
   const state = (location?.state || "").trim().toLowerCase();
   const city = (location?.city || "").trim().toLowerCase();
   const pin = (location?.pincode || "").trim();
+  const hasValidPin = /^[1-9][0-9]{5}$/.test(pin);
 
-  const hasLocation = Boolean(state || city || /^[1-9][0-9]{5}$/.test(pin));
-  if (!hasLocation) {
-    const allPaidDeliveryOnly = items.every((item) =>
-      PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
-    );
-    return allPaidDeliveryOnly ? 45 : 0;
+  const paidOnlyFee = items.every((item) =>
+    PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
+  )
+    ? 45
+    : 0;
+
+  if (!state && !city && !hasValidPin) {
+    return paidOnlyFee;
+  }
+
+  // Enforce PIN-first zone matching when a 6-digit PIN is available
+  if (hasValidPin) {
+    if (/^5[0-3]/.test(pin)) return paidOnlyFee;
+    if (/^5[6-9]/.test(pin) || /^6[0-4]/.test(pin)) return 50;
+    return 100;
   }
 
   const isTsOrApState =
@@ -323,24 +341,19 @@ export function calculateShippingInr(
     state === "ts" ||
     state === "tg" ||
     state === "ap";
-  if (isTsOrApState || (!state && /^5[0-3]/.test(pin))) {
-    const allPaidDeliveryOnly = items.every((item) =>
-      PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
-    );
-    return allPaidDeliveryOnly ? 45 : 0;
+  if (isTsOrApState) {
+    return paidOnlyFee;
   }
 
   const isKarnataka =
     state.includes("karnataka") ||
     state === "ka" ||
     city.includes("bengaluru") ||
-    city.includes("bangalore") ||
-    (!state && /^5[6-9]/.test(pin));
+    city.includes("bangalore");
   const isTamilNadu =
     state.includes("tamil nadu") ||
     state.includes("tamilnadu") ||
-    state === "tn" ||
-    (!state && /^6[0-4]/.test(pin));
+    state === "tn";
 
   if (isKarnataka || isTamilNadu) {
     return 50;

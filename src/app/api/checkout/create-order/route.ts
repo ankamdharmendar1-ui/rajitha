@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { items, customer, paymentMethod } = parsed.data;
+    const { items, customer } = parsed.data;
 
     // 1. Resolve products & compute prices strictly on the server
     const orderItems: OrderItem[] = [];
