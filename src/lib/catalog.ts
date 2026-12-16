@@ -262,7 +262,7 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
   const pin = (location?.pincode || "").trim();
 
   if (!state && !city && !/^[1-9][0-9]{5}$/.test(pin)) {
-    return "Free in Telangana & AP • ₹50 Bengaluru/TN • ₹100 Rest of India";
+    return "Free in Telangana & AP • ₹50 Karnataka/TN • ₹100 Rest of India";
   }
 
   const isTsOrApState =
@@ -275,17 +275,19 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
     return "Telangana & Andhra Pradesh";
   }
 
-  const isBengaluru =
+  const isKarnataka =
+    state.includes("karnataka") ||
+    state === "ka" ||
     city.includes("bengaluru") ||
     city.includes("bangalore") ||
-    /^560/.test(pin);
+    (!state && /^5[6-9]/.test(pin));
   const isTamilNadu =
     state.includes("tamil nadu") ||
     state.includes("tamilnadu") ||
     state === "tn" ||
     (!state && /^6[0-4]/.test(pin));
-  if (isBengaluru || isTamilNadu) {
-    return isBengaluru ? "Bengaluru" : "Tamil Nadu";
+  if (isKarnataka || isTamilNadu) {
+    return isKarnataka ? "Karnataka" : "Tamil Nadu";
   }
 
   return "Rest of India";
@@ -294,7 +296,7 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
 /**
  * Server-side & client-side shipping fee calculation:
  * - Telangana & Andhra Pradesh: Free (₹45 only if Dhaniya/Turmeric alone)
- * - Bengaluru & Tamil Nadu: ₹50
+ * - Karnataka & Tamil Nadu: ₹50
  * - Rest of India: ₹100
  */
 export function calculateShippingInr(
@@ -328,17 +330,19 @@ export function calculateShippingInr(
     return allPaidDeliveryOnly ? 45 : 0;
   }
 
-  const isBengaluru =
+  const isKarnataka =
+    state.includes("karnataka") ||
+    state === "ka" ||
     city.includes("bengaluru") ||
     city.includes("bangalore") ||
-    /^560/.test(pin);
+    (!state && /^5[6-9]/.test(pin));
   const isTamilNadu =
     state.includes("tamil nadu") ||
     state.includes("tamilnadu") ||
     state === "tn" ||
     (!state && /^6[0-4]/.test(pin));
 
-  if (isBengaluru || isTamilNadu) {
+  if (isKarnataka || isTamilNadu) {
     return 50;
   }
 

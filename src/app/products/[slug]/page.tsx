@@ -229,8 +229,8 @@ export default async function ProductDetailPage({
             <Truck className="h-4 w-4 text-amber-700 shrink-0" />
             <span>
               {isFreeDelivery
-                ? "Free Delivery to Telangana & Andhra Pradesh (₹50 Bengaluru/TN • ₹100 Rest of India) • Instant Delhivery AWB Tracking"
-                : "₹45 Delivery in Telangana & AP (Free with any Podi/Paste) • ₹50 Bengaluru/TN • ₹100 Rest of India"}
+                ? "Free Delivery to Telangana & Andhra Pradesh • Instant Delhivery AWB Tracking"
+                : "₹45 Delivery in Telangana & Andhra Pradesh (Free with any Podi/Paste)"}
             </span>
           </div>
 
