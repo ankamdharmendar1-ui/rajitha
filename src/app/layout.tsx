@@ -124,11 +124,6 @@ const structuredData = {
               "@type": "Brand",
               name: "Rajitha's Kitchen",
             },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: product.rating,
-              reviewCount: product.reviewsCount,
-            },
             offers: {
               "@type": "Offer",
               url: `${SITE_URL}/products/${product.slug}`,

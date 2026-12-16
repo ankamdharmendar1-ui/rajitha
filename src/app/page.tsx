@@ -310,11 +310,11 @@ function ProductCard({
           </span>
         </div>
 
-        {/* Star Rating & Social Proof */}
+        {/* Truthful FSSAI & Fresh Batch Line */}
         <div className="mt-1 flex items-center gap-1 text-[10px] sm:text-xs text-slate-600">
-          <span className="text-amber-500 font-bold">★</span>
-          <span className="font-bold text-slate-900">{product.rating}</span>
-          <span className="text-slate-400">({product.reviewsCount} reviews)</span>
+          <span className="font-semibold text-emerald-700">✓ FSSAI Certified</span>
+          <span className="text-slate-300">•</span>
+          <span className="truncate text-slate-500">Fresh Hyderabad Batch</span>
         </div>
 
         {/* Product Title */}

@@ -84,11 +84,6 @@ export default async function ProductDetailPage({
           "@type": "Brand",
           name: "Rajitha's Kitchen",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: product.rating,
-          reviewCount: product.reviewsCount,
-        },
         offers: {
           "@type": "Offer",
           url: `${SITE_URL}/products/${product.slug}`,
@@ -182,10 +177,10 @@ export default async function ProductDetailPage({
             {product.name}
           </h1>
 
-          <div className="mt-2 flex items-center gap-1.5 text-sm text-slate-600">
-            <span className="text-amber-500 font-bold">★</span>
-            <span className="font-bold text-slate-900">{product.rating}</span>
-            <span>({product.reviewsCount} verified reviews)</span>
+          <div className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-slate-600">
+            <span className="font-semibold text-emerald-700">
+              ✓ FSSAI Certified (23626010000212)
+            </span>
             <span className="text-slate-300">•</span>
             <span className="text-xs text-slate-500">SKU: {product.sku}</span>
           </div>
