@@ -6,8 +6,10 @@ export interface ProductDimensionsCm {
 
 export interface Product {
   id: string;
+  slug: string;
   sku: string;
   name: string;
+  seoTitle: string;
   category: "Karam Podi" | "Ginger Garlic Paste" | "Spice Powders";
   priceInr: number;
   compareAtInr?: number;
@@ -25,8 +27,11 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: "rk_karvepaaku_250",
+    slug: "karvepaaku-karam-podi-250g",
     sku: "RK-KP-250",
     name: "Karvepaaku Karam Podi - 250g",
+    seoTitle:
+      "Rajitha's Kitchen Karvepaaku Karam Podi (Curry Leaf Powder) - 250g | Homemade Andhra Podi",
     category: "Karam Podi",
     priceInr: 145,
     compareAtInr: 175,
@@ -43,8 +48,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_karvepaaku_500",
+    slug: "karvepaaku-karam-podi-500g",
     sku: "RK-KP-500",
     name: "Karvepaaku Karam Podi - 500g",
+    seoTitle:
+      "Rajitha's Kitchen Karvepaaku Karam Podi (Curry Leaf Powder) - 500g | Homemade Andhra Podi",
     category: "Karam Podi",
     priceInr: 290,
     compareAtInr: 340,
@@ -61,8 +69,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_idli_podi_250",
+    slug: "idli-karam-podi-250g",
     sku: "RK-ID-250",
     name: "Idli Karam Podi - 250g",
+    seoTitle:
+      "Rajitha's Kitchen Idli Karam Podi (Idli Dosa Podi / Milagai Podi) - 250g | Traditional",
     category: "Karam Podi",
     priceInr: 190,
     compareAtInr: 225,
@@ -79,8 +90,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_ggp_250",
+    slug: "ginger-garlic-paste-250g-pouch",
     sku: "RK-GG-250",
     name: "Ginger Garlic Paste - 250g (Pouch)",
+    seoTitle:
+      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 250g Pouch | Zero Preservatives",
     category: "Ginger Garlic Paste",
     priceInr: 100,
     compareAtInr: 120,
@@ -97,8 +111,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_ggp_500_pouch",
+    slug: "ginger-garlic-paste-500g-pouch",
     sku: "RK-GG-500P",
     name: "Ginger Garlic Paste - 500g (Pouch)",
+    seoTitle:
+      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 500g | Zero Preservatives",
     category: "Ginger Garlic Paste",
     priceInr: 180,
     compareAtInr: 215,
@@ -115,8 +132,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_ggp_500_bottle",
+    slug: "ginger-garlic-paste-500g-bottle",
     sku: "RK-GG-500B",
     name: "Ginger Garlic Paste - 500g (Bottle)",
+    seoTitle:
+      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 500g Bottle | Zero Preservatives",
     category: "Ginger Garlic Paste",
     priceInr: 200,
     compareAtInr: 240,
@@ -133,8 +153,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_ggp_1kg_pouch",
+    slug: "ginger-garlic-paste-1kg-pouch",
     sku: "RK-GG-1KGP",
     name: "Ginger Garlic Paste - 1kg (Pouch)",
+    seoTitle:
+      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 1kg Pouch | Zero Preservatives",
     category: "Ginger Garlic Paste",
     priceInr: 340,
     compareAtInr: 400,
@@ -151,8 +174,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_ggp_1kg_bottle",
+    slug: "ginger-garlic-paste-1kg-bottle",
     sku: "RK-GG-1KGB",
     name: "Ginger Garlic Paste - 1kg (Bottle)",
+    seoTitle:
+      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 1kg Bottle | Zero Preservatives",
     category: "Ginger Garlic Paste",
     priceInr: 370,
     compareAtInr: 440,
@@ -169,8 +195,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_dhaniya_250",
+    slug: "dhaniya-powder-250g",
     sku: "RK-DH-250",
     name: "Dhaniya Powder - 250g",
+    seoTitle:
+      "Rajitha's Kitchen Pure Dhaniya Powder (Coriander Powder) - 250g | Freshly Milled",
     category: "Spice Powders",
     priceInr: 60,
     compareAtInr: 75,
@@ -187,8 +216,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: "rk_turmeric_100",
+    slug: "turmeric-powder-100g",
     sku: "RK-TUR-100",
     name: "Pure Homemade Turmeric Powder - 100g",
+    seoTitle:
+      "Rajitha's Kitchen Pure Homemade Turmeric Powder (Haldi Powder) - 100g | 100% Natural",
     category: "Spice Powders",
     priceInr: 50,
     compareAtInr: 65,
@@ -207,6 +239,10 @@ export const PRODUCTS: Product[] = [
 
 export function getProductById(id: string): Product | undefined {
   return PRODUCTS.find((p) => p.id === id);
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
 }
 
 const PAID_DELIVERY_PRODUCT_IDS = new Set([

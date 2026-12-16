@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PRODUCTS } from "@/lib/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
@@ -23,10 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", changeFrequency: "yearly" as const, priority: 0.6 },
   ];
 
-  return routes.map((r) => ({
+  const staticEntries: MetadataRoute.Sitemap = routes.map((r) => ({
     url: `${baseUrl}${r.path}`,
     lastModified: now,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
+
+  const productEntries: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
+    url: `${baseUrl}/products/${product.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.9,
+    images: [`${baseUrl}${product.imageUrl}`],
+  }));
+
+  return [...staticEntries, ...productEntries];
 }

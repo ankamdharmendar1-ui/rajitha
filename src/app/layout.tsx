@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Rajitha's Kitchen (Rajitha Kitchen) | Homemade Podi, Ginger Garlic Paste & Spices",
+      "Rajitha's Kitchen | Buy Homemade Karam Podi, Ginger Garlic Paste & Spices Online",
     template: "%s | Rajitha's Kitchen",
   },
   description:
@@ -112,10 +112,10 @@ const structuredData = {
           price: product.priceInr,
           priceCurrency: "INR",
           availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/#${product.id}`,
+          url: `${SITE_URL}/products/${product.slug}`,
           itemOffered: {
             "@type": "Product",
-            name: product.name,
+            name: product.seoTitle,
             sku: product.sku,
             category: product.category,
             description: product.description,
@@ -124,9 +124,14 @@ const structuredData = {
               "@type": "Brand",
               name: "Rajitha's Kitchen",
             },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: product.rating,
+              reviewCount: product.reviewsCount,
+            },
             offers: {
               "@type": "Offer",
-              url: `${SITE_URL}/#${product.id}`,
+              url: `${SITE_URL}/products/${product.slug}`,
               priceCurrency: "INR",
               price: product.priceInr,
               availability: "https://schema.org/InStock",

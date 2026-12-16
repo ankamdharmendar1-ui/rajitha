@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   CreditCard,
@@ -283,12 +284,17 @@ function ProductCard({
           <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-700" />
         </span>
 
-        <img
-          src={product.imageUrl}
-          alt={product.name}
-          loading="lazy"
-          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-        />
+        <Link
+          href={`/products/${product.slug}`}
+          className="block h-full w-full"
+        >
+          <img
+            src={product.imageUrl}
+            alt={product.seoTitle}
+            loading="lazy"
+            className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          />
+        </Link>
       </div>
 
       <div className="flex flex-1 flex-col p-2.5 sm:p-4">
@@ -313,7 +319,12 @@ function ProductCard({
 
         {/* Product Title */}
         <h2 className="mt-1 text-xs sm:text-[15px] font-bold leading-snug text-slate-900 line-clamp-2">
-          {product.name}
+          <Link
+            href={`/products/${product.slug}`}
+            className="hover:text-blue-700 transition-colors"
+          >
+            {product.name}
+          </Link>
         </h2>
 
         {/* Short Homemade Trust Chips */}
