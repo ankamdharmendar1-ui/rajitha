@@ -33,7 +33,7 @@ const QUALITY_HIGHLIGHTS = [
     message: "100% pure natural ingredients — zero artificial preservatives",
     pillClass: "text-blue-700 border-blue-200 ring-blue-400",
     glowClass: "from-sky-200/70 via-blue-100/60 to-indigo-200/60",
-    posClass: "right-0 top-8 sm:top-10 animate-sparkle-2",
+    posClass: "left-0 top-7 sm:left-auto sm:right-0 sm:top-10 animate-sparkle-2",
   },
   {
     id: "homemade",
