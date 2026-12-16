@@ -100,7 +100,7 @@ export const CustomerSchema = z.object({
     .trim()
     .min(3, "Landmark / Address Line 2 is required")
     .max(200),
-  city: z.string().trim().min(2, "City is required").max(80),
+  city: z.string().trim().min(2, "City / Town / Village is required").max(80),
   state: z.string().trim().min(2, "State is required").max(80),
   pincode: PincodeSchema,
 });

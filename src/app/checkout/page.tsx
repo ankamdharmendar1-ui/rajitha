@@ -447,7 +447,7 @@ export default function CheckoutPage() {
 
               <div className="relative">
                 <label className="block text-xs font-medium text-slate-700">
-                  City
+                  City / Town / Village
                 </label>
                 <input
                   required
