@@ -534,14 +534,22 @@ export default function CheckoutPage() {
                   UPI, Cards, Netbanking &amp; Wallets
                 </p>
                 <span
-                  className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                  className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                     shippingInr === 0
                       ? "bg-emerald-100 text-emerald-800"
                       : "bg-amber-100 text-amber-800"
                   }`}
                 >
-                  {shippingInr === 0 ? "Free Shipping" : `₹${shippingInr} Delivery Charge`}
+                  {shippingInr === 0
+                    ? "✓ Free Delivery (Telangana & Andhra Pradesh)"
+                    : shippingInr === 45
+                    ? "₹45 Delivery Charge (Free with any Podi/Paste)"
+                    : `₹${shippingInr} Delivery Charge (${shippingZoneNote})`}
                 </span>
+                <p className="mt-1.5 text-[11px] text-slate-500">
+                  Free delivery is for Telangana &amp; Andhra Pradesh only • ₹50
+                  Karnataka &amp; Tamil Nadu • ₹100 other states
+                </p>
               </div>
             </div>
           </div>
