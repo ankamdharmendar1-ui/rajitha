@@ -11,8 +11,6 @@ export function ProductAddButton({ product }: { product: Product }) {
   const router = useRouter();
   const [justAdded, setJustAdded] = useState(false);
 
-  const isFreeDelivery = product.badge === "Free Delivery";
-
   function handleAdd() {
     addItem(product, 1);
     setJustAdded(true);
@@ -25,31 +23,29 @@ export function ProductAddButton({ product }: { product: Product }) {
   }
 
   return (
-    <div className="flex flex-col sm:flex-row gap-3">
+    <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:gap-3">
       <button
         type="button"
         onClick={handleAdd}
-        className={`flex-1 flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm sm:text-base font-bold text-white shadow-xs transition-all cursor-pointer active:scale-[0.98] ${
+        className={`flex items-center justify-center gap-1.5 sm:gap-2 sm:flex-1 rounded-xl px-3 py-2.5 sm:px-5 sm:py-3.5 text-xs sm:text-base font-bold text-white shadow-xs transition-all cursor-pointer active:scale-[0.98] ${
           justAdded
             ? "bg-emerald-600 hover:bg-emerald-700"
             : "bg-blue-600 hover:bg-blue-700"
         }`}
       >
-        <ShoppingCart className="h-4 w-4 shrink-0" />
-        {justAdded
-          ? "Added to Cart ✓"
-          : isFreeDelivery
-          ? "Add to Cart • Free in TS & AP"
-          : "Add to Cart"}
+        <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+        <span className="truncate">
+          {justAdded ? "Added to Cart ✓" : "Add to Cart"}
+        </span>
       </button>
 
       <button
         type="button"
         onClick={handleBuyNow}
-        className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 px-5 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm transition-all cursor-pointer active:scale-[0.98]"
+        className="flex items-center justify-center gap-1.5 sm:gap-2 sm:flex-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 px-3 py-2.5 sm:px-5 sm:py-3.5 text-xs sm:text-base font-bold text-white shadow-sm transition-all cursor-pointer active:scale-[0.98]"
       >
-        <Zap className="h-4 w-4 shrink-0 fill-current" />
-        Buy Now — Instant Checkout
+        <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 fill-current" />
+        <span className="truncate">Buy Now</span>
       </button>
     </div>
   );

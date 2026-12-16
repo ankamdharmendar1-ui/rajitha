@@ -118,7 +118,7 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-10 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -132,7 +132,7 @@ export default async function ProductDetailPage({
         Back to all Rajitha&apos;s Kitchen products
       </Link>
 
-      <div className="mt-5 grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div className="mt-2.5 sm:mt-5 grid grid-cols-1 gap-3.5 md:gap-8 md:grid-cols-2">
         {/* Product Image */}
         <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
           {product.badge && (
@@ -156,7 +156,7 @@ export default async function ProductDetailPage({
           <img
             src={product.imageUrl}
             alt={product.seoTitle}
-            className="aspect-[4/5] w-full object-cover object-center"
+            className="h-56 sm:h-72 md:h-auto md:aspect-[4/5] w-full object-contain md:object-cover object-center bg-slate-50/40"
           />
         </div>
 
@@ -173,42 +173,55 @@ export default async function ProductDetailPage({
             </span>
           </div>
 
-          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">
+          <h1 className="mt-1 sm:mt-2 text-xl sm:text-3xl font-bold text-slate-900">
             {product.name}
           </h1>
 
-          <div className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-slate-600">
+          <div className="mt-1 sm:mt-2 flex items-center gap-1.5 text-[11px] sm:text-sm text-slate-600">
             <span className="font-semibold text-emerald-700">
               ✓ FSSAI Certified (23626010000212)
             </span>
             <span className="text-slate-300">•</span>
-            <span className="text-xs text-slate-500">SKU: {product.sku}</span>
+            <span className="text-[11px] sm:text-xs text-slate-500">SKU: {product.sku}</span>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-baseline gap-2.5">
-            <span className="text-3xl font-extrabold text-slate-900">
+          <div className="mt-2 sm:mt-4 flex flex-wrap items-baseline gap-2">
+            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               ₹{product.priceInr.toLocaleString("en-IN")}
             </span>
             {product.compareAtInr && (
-              <span className="text-base text-slate-400 line-through">
+              <span className="text-sm sm:text-base text-slate-400 line-through">
                 MRP ₹{product.compareAtInr.toLocaleString("en-IN")}
               </span>
             )}
             {discountPct && savingsInr > 0 && (
-              <span className="text-sm font-bold text-red-700">
+              <span className="text-xs sm:text-sm font-bold text-red-700">
                 Save ₹{savingsInr} ({discountPct}% OFF)
               </span>
             )}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500">
             Inclusive of all taxes • Dispatched fresh from Hyderabad
           </p>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
+          <div className="mt-3 sm:mt-5">
+            <ProductAddButton product={product} />
+          </div>
+
+          <div className="mt-3 sm:mt-5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium text-amber-950 flex items-center gap-2">
+            <Truck className="h-4 w-4 text-amber-700 shrink-0" />
+            <span>
+              {isFreeDelivery
+                ? "Free Delivery to Telangana & Andhra Pradesh • Instant Delhivery AWB Tracking"
+                : "₹45 Delivery in Telangana & Andhra Pradesh (Free with any Podi/Paste)"}
+            </span>
+          </div>
+
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
             {product.description}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3 sm:mt-4 flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" /> 100% Homemade
             </span>
@@ -218,19 +231,6 @@ export default async function ProductDetailPage({
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" /> FSSAI: 23626010000212
             </span>
-          </div>
-
-          <div className="mt-5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs sm:text-sm font-medium text-amber-950 flex items-center gap-2">
-            <Truck className="h-4 w-4 text-amber-700 shrink-0" />
-            <span>
-              {isFreeDelivery
-                ? "Free Delivery to Telangana & Andhra Pradesh • Instant Delhivery AWB Tracking"
-                : "₹45 Delivery in Telangana & Andhra Pradesh (Free with any Podi/Paste)"}
-            </span>
-          </div>
-
-          <div className="mt-6">
-            <ProductAddButton product={product} />
           </div>
         </div>
       </div>
