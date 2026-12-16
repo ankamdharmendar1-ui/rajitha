@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
     const rzpOrder = await createRazorpayOrder({
       amountInr: totalInr,
       receiptOrderId: orderId,
-      customerEmail: customer.email,
+      customerEmail: customer.email || "Not provided",
     });
 
     const pendingOrder: OrderRecord = {

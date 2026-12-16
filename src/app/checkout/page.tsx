@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
 import { calculateShippingInr, getShippingZoneNote } from "@/lib/catalog";
+import { getCitySuggestions, getStateSuggestions } from "@/lib/india-locations";
 
 declare global {
   interface Window {
@@ -59,6 +60,11 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [demoModal, setDemoModal] = useState<DemoPaymentModalData | null>(null);
+  const [stateOpen, setStateOpen] = useState(false);
+  const [cityOpen, setCityOpen] = useState(false);
+
+  const stateSuggestions = getStateSuggestions(form.state);
+  const citySuggestions = getCitySuggestions(form.city, form.state);
 
   const shippingLocation = {
     state: form.state,
@@ -234,7 +240,7 @@ export default function CheckoutPage() {
         order_id: data.razorpayOrderId,
         prefill: {
           name: form.name,
-          email: form.email,
+          email: form.email.trim() || undefined,
           contact: `+91${form.phone}`,
         },
         theme: { color: "#2563eb" },
@@ -341,14 +347,13 @@ export default function CheckoutPage() {
 
               <div>
                 <label className="block text-xs font-medium text-slate-700">
-                  Email Address
+                  Email Address <span className="text-slate-400 font-normal">(Optional)</span>
                 </label>
                 <input
-                  required
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="aarav@example.com"
+                  placeholder="aarav@example.com (optional)"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -401,32 +406,91 @@ export default function CheckoutPage() {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-700">
-                  City
-                </label>
-                <input
-                  required
-                  type="text"
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="Bengaluru"
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
-                />
-              </div>
-
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-medium text-slate-700">
                   State
                 </label>
                 <input
                   required
                   type="text"
+                  autoComplete="off"
                   value={form.state}
-                  onChange={(e) => setForm({ ...form, state: e.target.value })}
-                  placeholder="Karnataka"
+                  onFocus={() => setStateOpen(true)}
+                  onBlur={() => setTimeout(() => setStateOpen(false), 150)}
+                  onChange={(e) => {
+                    setForm({ ...form, state: e.target.value });
+                    setStateOpen(true);
+                  }}
+                  placeholder="Telangana"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
+                {stateOpen && stateSuggestions.length > 0 && (
+                  <ul className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
+                    {stateSuggestions.map((stateName) => (
+                      <li key={stateName}>
+                        <button
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            setForm((prev) => ({ ...prev, state: stateName }));
+                            setStateOpen(false);
+                          }}
+                          className="w-full px-3.5 py-2 text-left text-sm text-slate-800 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+                        >
+                          {stateName}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="relative">
+                <label className="block text-xs font-medium text-slate-700">
+                  City
+                </label>
+                <input
+                  required
+                  type="text"
+                  autoComplete="off"
+                  value={form.city}
+                  onFocus={() => setCityOpen(true)}
+                  onBlur={() => setTimeout(() => setCityOpen(false), 150)}
+                  onChange={(e) => {
+                    setForm({ ...form, city: e.target.value });
+                    setCityOpen(true);
+                  }}
+                  placeholder="Hyderabad"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
+                />
+                {cityOpen && citySuggestions.length > 0 && (
+                  <ul className="absolute z-30 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
+                    {citySuggestions.map((item) => (
+                      <li key={`${item.state}-${item.city}`}>
+                        <button
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            setForm((prev) => ({
+                              ...prev,
+                              city: item.city,
+                              state: prev.state.trim() || item.state,
+                            }));
+                            setCityOpen(false);
+                          }}
+                          className="flex w-full items-center justify-between px-3.5 py-2 text-left text-sm text-slate-800 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+                        >
+                          <span>{item.city}</span>
+                          {!form.state.trim() && (
+                            <span className="text-xs text-slate-400">
+                              {item.state}
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div className="sm:col-span-2">

@@ -76,7 +76,16 @@ export const CartItemInputSchema = z.object({
 
 export const CustomerSchema = z.object({
   name: z.string().trim().min(2, "Full name is required").max(100),
-  email: z.string().trim().email("Valid email address is required").max(150),
+  email: z
+    .string()
+    .trim()
+    .max(150)
+    .refine(
+      (v) => v === "" || z.string().email().safeParse(v).success,
+      "Valid email address is required"
+    )
+    .optional()
+    .default(""),
   phone: z
     .string()
     .trim()
