@@ -13,7 +13,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
-import { calculateShippingInr } from "@/lib/catalog";
+import { calculateShippingInr, getShippingZoneNote } from "@/lib/catalog";
 
 declare global {
   interface Window {
@@ -60,9 +60,16 @@ export default function CheckoutPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [demoModal, setDemoModal] = useState<DemoPaymentModalData | null>(null);
 
+  const shippingLocation = {
+    state: form.state,
+    city: form.city,
+    pincode: form.pincode,
+  };
   const shippingInr = calculateShippingInr(
-    items.map((i) => ({ productId: i.product.id }))
+    items.map((i) => ({ productId: i.product.id })),
+    shippingLocation
   );
+  const shippingZoneNote = getShippingZoneNote(shippingLocation);
   const totalInr = subtotalInr + shippingInr;
 
   // Auto-check Delhivery One serviceability when a valid 6-digit PIN is entered
@@ -521,10 +528,15 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Shipping ({totalWeightGrams}g)</span>
-                <span className="font-medium text-emerald-700">
+                <span
+                  className={`font-semibold ${
+                    shippingInr === 0 ? "text-emerald-700" : "text-slate-900"
+                  }`}
+                >
                   {shippingInr === 0 ? "FREE" : `₹${shippingInr}`}
                 </span>
               </div>
+              <p className="text-[11px] text-slate-500">{shippingZoneNote}</p>
               <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
                 <span>Total Payable</span>
                 <span>₹{totalInr.toLocaleString("en-IN")}</span>
@@ -581,10 +593,15 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Shipping ({totalWeightGrams}g)</span>
-                <span className="font-medium text-emerald-700">
+                <span
+                  className={`font-semibold ${
+                    shippingInr === 0 ? "text-emerald-700" : "text-slate-900"
+                  }`}
+                >
                   {shippingInr === 0 ? "FREE" : `₹${shippingInr}`}
                 </span>
               </div>
+              <p className="text-[11px] text-slate-500">{shippingZoneNote}</p>
               <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
                 <span>Total Payable</span>
                 <span>₹{totalInr.toLocaleString("en-IN")}</span>

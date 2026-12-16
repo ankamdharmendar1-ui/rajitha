@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Server-side shipping & total calculation
-    const shippingInr = calculateShippingInr(orderItems);
+    const shippingInr = calculateShippingInr(orderItems, customer);
     const totalInr = subtotalInr + shippingInr;
     const orderId = `ORD-${Date.now().toString().slice(-6)}-${crypto
       .randomBytes(2)

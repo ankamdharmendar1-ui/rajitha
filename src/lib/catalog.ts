@@ -250,19 +250,99 @@ const PAID_DELIVERY_PRODUCT_IDS = new Set([
   "rk_turmeric_100",
 ]);
 
+export interface ShippingLocation {
+  state?: string;
+  city?: string;
+  pincode?: string;
+}
+
+export function getShippingZoneNote(location?: ShippingLocation): string {
+  const state = (location?.state || "").trim().toLowerCase();
+  const city = (location?.city || "").trim().toLowerCase();
+  const pin = (location?.pincode || "").trim();
+
+  if (!state && !city && !/^[1-9][0-9]{5}$/.test(pin)) {
+    return "Free in Telangana & AP • ₹50 Bengaluru/TN • ₹100 Rest of India";
+  }
+
+  const isTsOrApState =
+    state.includes("telangana") ||
+    state.includes("andhra") ||
+    state === "ts" ||
+    state === "tg" ||
+    state === "ap";
+  if (isTsOrApState || (!state && /^5[0-3]/.test(pin))) {
+    return "Telangana & Andhra Pradesh";
+  }
+
+  const isBengaluru =
+    city.includes("bengaluru") ||
+    city.includes("bangalore") ||
+    /^560/.test(pin);
+  const isTamilNadu =
+    state.includes("tamil nadu") ||
+    state.includes("tamilnadu") ||
+    state === "tn" ||
+    (!state && /^6[0-4]/.test(pin));
+  if (isBengaluru || isTamilNadu) {
+    return isBengaluru ? "Bengaluru" : "Tamil Nadu";
+  }
+
+  return "Rest of India";
+}
+
 /**
- * Server-side shipping fee calculation.
- * Dhaniya Powder - 250g and Pure Homemade Turmeric Powder - 100g carry a ₹45
- * delivery charge unless combined with any Free Delivery item.
+ * Server-side & client-side shipping fee calculation:
+ * - Telangana & Andhra Pradesh: Free (₹45 only if Dhaniya/Turmeric alone)
+ * - Bengaluru & Tamil Nadu: ₹50
+ * - Rest of India: ₹100
  */
 export function calculateShippingInr(
-  items: Array<{ productId: string }>
+  items: Array<{ productId: string }>,
+  location?: ShippingLocation
 ): number {
   if (items.length === 0) return 0;
-  const allPaidDeliveryOnly = items.every((item) =>
-    PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
-  );
-  return allPaidDeliveryOnly ? 45 : 0;
+
+  const state = (location?.state || "").trim().toLowerCase();
+  const city = (location?.city || "").trim().toLowerCase();
+  const pin = (location?.pincode || "").trim();
+
+  const hasLocation = Boolean(state || city || /^[1-9][0-9]{5}$/.test(pin));
+  if (!hasLocation) {
+    const allPaidDeliveryOnly = items.every((item) =>
+      PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
+    );
+    return allPaidDeliveryOnly ? 45 : 0;
+  }
+
+  const isTsOrApState =
+    state.includes("telangana") ||
+    state.includes("andhra") ||
+    state === "ts" ||
+    state === "tg" ||
+    state === "ap";
+  if (isTsOrApState || (!state && /^5[0-3]/.test(pin))) {
+    const allPaidDeliveryOnly = items.every((item) =>
+      PAID_DELIVERY_PRODUCT_IDS.has(item.productId)
+    );
+    return allPaidDeliveryOnly ? 45 : 0;
+  }
+
+  const isBengaluru =
+    city.includes("bengaluru") ||
+    city.includes("bangalore") ||
+    /^560/.test(pin);
+  const isTamilNadu =
+    state.includes("tamil nadu") ||
+    state.includes("tamilnadu") ||
+    state === "tn" ||
+    (!state && /^6[0-4]/.test(pin));
+
+  if (isBengaluru || isTamilNadu) {
+    return 50;
+  }
+
+  return 100;
 }
 
 /**
