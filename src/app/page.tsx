@@ -261,7 +261,7 @@ function ProductCard({
   }
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-white border-b border-slate-100">
         {product.badge && (
           <span
