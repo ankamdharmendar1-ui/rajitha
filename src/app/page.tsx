@@ -327,23 +327,10 @@ function ProductCard({
           </Link>
         </h2>
 
-        {/* Short Homemade Trust Chips */}
-        <div className="mt-1.5 flex flex-wrap gap-1">
-          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-medium text-emerald-800">
-            ✓ 100% Homemade
-          </span>
-          <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[9px] sm:text-[11px] font-medium text-emerald-800">
-            ✓ No Preservatives
-          </span>
-        </div>
-
-        {/* Delivery Highlight Strip */}
-        <div className="mt-2 rounded-lg bg-amber-50/90 border border-amber-200/80 px-2 py-1 text-[9px] sm:text-[11px] font-medium text-amber-950 flex items-center gap-1">
-          <Truck className="h-3 w-3 text-amber-700 shrink-0" />
-          <span className="truncate">
-            {isFreeDelivery
-              ? "Free in TS & AP • ₹50 KA/TN"
-              : "₹45 Delivery in TS & AP"}
+        {/* Single-Line Homemade Trust Pill */}
+        <div className="mt-1.5">
+          <span className="inline-flex max-w-full items-center rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[9px] sm:text-[11px] font-medium text-emerald-800 whitespace-nowrap truncate">
+            ✓ 100% Homemade • No Preservatives
           </span>
         </div>
 
