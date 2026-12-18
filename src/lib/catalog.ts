@@ -33,8 +33,8 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Karvepaaku Karam Podi (Curry Leaf Powder) - 250g | Homemade Andhra Podi",
     category: "Karam Podi",
-    priceInr: 145,
-    compareAtInr: 175,
+    priceInr: 180,
+    compareAtInr: 215,
     weightGrams: 250,
     dimensionsCm: { length: 16, width: 11, height: 4 },
     imageUrl: "/products/karvepaaku-podi.jpg",
@@ -54,8 +54,8 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Karvepaaku Karam Podi (Curry Leaf Powder) - 500g | Homemade Andhra Podi",
     category: "Karam Podi",
-    priceInr: 290,
-    compareAtInr: 340,
+    priceInr: 360,
+    compareAtInr: 420,
     weightGrams: 500,
     dimensionsCm: { length: 20, width: 14, height: 6 },
     imageUrl: "/products/karvepaaku-podi.jpg",
@@ -96,8 +96,8 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Munagaku Karam Podi (Murungaaku / Moringa Leaf Powder) - 250g | Homemade Andhra Podi",
     category: "Karam Podi",
-    priceInr: 165,
-    compareAtInr: 175,
+    priceInr: 180,
+    compareAtInr: 215,
     weightGrams: 250,
     dimensionsCm: { length: 16, width: 11, height: 4 },
     imageUrl: "/products/munagaku-podi.jpg",
@@ -117,8 +117,8 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Avisala Karam Podi (Flaxseed / Avisaginjala Spice Powder) - 250g | Homemade Andhra Podi",
     category: "Karam Podi",
-    priceInr: 145,
-    compareAtInr: 175,
+    priceInr: 180,
+    compareAtInr: 215,
     weightGrams: 250,
     dimensionsCm: { length: 16, width: 11, height: 4 },
     imageUrl: "/products/avisala-podi.jpg",
