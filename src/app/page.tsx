@@ -11,13 +11,11 @@ import {
 import { useCart } from "@/components/CartProvider";
 import { PRODUCTS, type Product } from "@/lib/catalog";
 
-const CATEGORIES = [
-  "All",
-  "Ginger Garlic Paste",
-  "Karam Podi",
-  "Millet Laddus",
-  "Spice Powders",
-] as const;
+type SelectedCollection =
+  | "All"
+  | "Ginger Garlic Paste"
+  | "Karam Podi"
+  | "Millet Laddus";
 
 const FEATURED_COLLECTIONS = [
   {
@@ -61,7 +59,7 @@ const CUSTOMER_REVIEW_IMAGES = [
 export default function HomePage() {
   const { addItem } = useCart();
   const [selectedCategory, setSelectedCategory] =
-    useState<(typeof CATEGORIES)[number]>("All");
+    useState<SelectedCollection>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredProducts = PRODUCTS.filter((product) => {
@@ -79,13 +77,13 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Three Featured Collection Sections with Logos */}
-      <section className="border-b border-neutral-200 bg-neutral-50/70">
-        <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+      {/* Three Round Collection Logos */}
+      <section className="border-b border-neutral-200 bg-white">
+        <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6 sm:py-6">
           <h1 className="sr-only">
             Rajitha&apos;s Kitchen — Homemade Ginger Garlic Paste, Karam Podi &amp; Millet Laddus
           </h1>
-          <div className="grid grid-cols-3 gap-2 sm:gap-5">
+          <div className="grid grid-cols-3 gap-3 sm:gap-8">
             {FEATURED_COLLECTIONS.map((col) => {
               const isSelected = selectedCategory === col.category;
               return (
@@ -95,18 +93,14 @@ export default function HomePage() {
                   onClick={() =>
                     setSelectedCategory(isSelected ? "All" : col.category)
                   }
-                  className={`group flex flex-col items-center text-center rounded-2xl border p-2.5 sm:p-5 transition-all cursor-pointer ${
-                    isSelected
-                      ? "border-neutral-950 bg-neutral-950 text-white shadow-md"
-                      : "border-neutral-200 bg-white text-neutral-950 hover:border-neutral-900 hover:shadow-sm"
-                  }`}
+                  className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
                 >
                   <div
-                    className={`relative h-14 w-14 sm:h-20 sm:w-20 overflow-hidden rounded-full border-2 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
+                    className={`relative h-20 w-20 sm:h-28 sm:w-28 overflow-hidden rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ${
                       isSelected
-                        ? "border-white/80 bg-neutral-900"
-                        : "border-emerald-200 bg-amber-50"
-                    }`}
+                        ? "ring-4 ring-neutral-950 ring-offset-2 shadow-md"
+                        : "ring-2 ring-emerald-200 hover:ring-neutral-400 shadow-xs"
+                    } ${col.logoSrc ? "bg-white" : "bg-amber-50"}`}
                   >
                     {col.logoSrc ? (
                       <img
@@ -115,32 +109,24 @@ export default function HomePage() {
                         className="h-full w-full object-cover object-center"
                       />
                     ) : (
-                      <Sparkles
-                        className={`h-7 w-7 sm:h-9 sm:w-9 ${
-                          isSelected ? "text-amber-300" : "text-amber-600"
-                        }`}
-                      />
+                      <Sparkles className="h-8 w-8 sm:h-11 sm:w-11 text-amber-600" />
                     )}
                   </div>
 
                   <span
                     className={`mt-2 rounded-full px-2 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider ${
                       isSelected
-                        ? "bg-white/15 text-amber-200"
+                        ? "bg-neutral-950 text-white"
                         : "bg-emerald-50 text-emerald-800 border border-emerald-200"
                     }`}
                   >
                     {col.badge}
                   </span>
 
-                  <h2 className="mt-1.5 text-[11px] sm:text-base font-extrabold tracking-tight leading-tight">
+                  <h2 className="mt-1 text-[11px] sm:text-sm font-extrabold tracking-tight text-neutral-950 leading-tight">
                     {col.title}
                   </h2>
-                  <p
-                    className={`mt-0.5 text-[9px] sm:text-xs line-clamp-1 ${
-                      isSelected ? "text-neutral-300" : "text-neutral-500"
-                    }`}
-                  >
+                  <p className="mt-0.5 text-[9px] sm:text-xs text-neutral-500 line-clamp-1">
                     {col.subtitle}
                   </p>
                 </button>
@@ -150,27 +136,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Catalog Controls */}
-      <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-lg px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors cursor-pointer ${
-                  selectedCategory === category
-                    ? "bg-neutral-950 text-white shadow-xs"
-                    : "bg-white text-neutral-700 border border-neutral-300 hover:border-neutral-900"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden sm:block relative w-72">
+      {/* Products Section */}
+      <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-7 lg:px-8">
+        <div className="hidden sm:flex justify-end mb-4">
+          <div className="relative w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
             <input
               type="text"
@@ -183,7 +152,7 @@ export default function HomePage() {
         </div>
 
         {/* Product Grid */}
-        <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
