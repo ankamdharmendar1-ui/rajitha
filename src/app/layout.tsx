@@ -205,6 +205,17 @@ export default function RootLayout({
           </footer>
         </CartProvider>
         <Script
+          src="https://www.googletagmanager.com/gtm.js?id=G-6LB35ZLS47"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+        <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="lazyOnload"
         />
