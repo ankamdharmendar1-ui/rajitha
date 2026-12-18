@@ -135,24 +135,6 @@ export default async function ProductDetailPage({
       <div className="mt-2.5 sm:mt-5 grid grid-cols-1 gap-3.5 md:gap-8 md:grid-cols-2">
         {/* Product Image */}
         <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          {product.badge && (
-            <span
-              className={`absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wide shadow-sm ${
-                isFreeDelivery
-                  ? "bg-red-600 text-white"
-                  : "bg-emerald-700 text-white"
-              }`}
-            >
-              {isFreeDelivery && <Truck className="h-3.5 w-3.5" />}
-              {product.badge}
-            </span>
-          )}
-          <span
-            title="100% Vegetarian"
-            className="absolute right-3 top-3 z-10 flex h-5 w-5 items-center justify-center rounded-xs border-2 border-emerald-700 bg-white/95"
-          >
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-700" />
-          </span>
           <img
             src={product.imageUrl}
             alt={product.seoTitle}
@@ -166,7 +148,7 @@ export default async function ProductDetailPage({
             <span className="text-xs font-semibold text-emerald-700">
               {product.category} • 100% Homemade
             </span>
-            <span className="rounded-md bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-md bg-white px-2.5 py-0.5 text-xs font-extrabold text-black border border-neutral-300 shadow-2xs">
               {product.weightGrams >= 1000
                 ? `${product.weightGrams / 1000} kg`
                 : `${product.weightGrams}g`}

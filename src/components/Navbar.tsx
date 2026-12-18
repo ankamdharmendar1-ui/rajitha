@@ -10,7 +10,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-emerald-100 bg-white/95 backdrop-blur-md">
       <div className="bg-emerald-950 px-3 py-1.5 text-center text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-emerald-50">
-        Free Delivery in Telangana &amp; AP • 100% Homemade • FSSAI 23626010000212
+        Free Shipping in Telangana &amp; AP • 100% Homemade • FSSAI 23626010000212
       </div>
 
       <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -22,7 +22,7 @@ export function Navbar() {
               className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover object-top border border-emerald-200"
             />
             <div className="flex items-center gap-2">
-              <span className="text-base sm:text-lg font-bold tracking-tight text-emerald-950 uppercase">
+              <span className="text-base sm:text-lg font-black tracking-tight text-emerald-950 uppercase">
                 Rajitha&apos;s Kitchen
               </span>
               <span className="hidden sm:inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-emerald-800 border border-emerald-200">

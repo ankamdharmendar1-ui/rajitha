@@ -23,7 +23,7 @@ const FEATURED_COLLECTIONS = [
     category: "Ginger Garlic Paste" as const,
     title: "Ginger Garlic Paste",
     subtitle: "Fresh Pouch & Jars",
-    logoSrc: "/products/ggp-pouch.jpg",
+    logoSrc: "/products/ggp-500g-bottle.jpg",
     badge: "Bestseller",
   },
   {
@@ -272,19 +272,6 @@ function ProductCard({
   return (
     <div className="group flex flex-col overflow-hidden rounded-xl border border-emerald-200 bg-white transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-emerald-50/30 border-b border-emerald-100">
-        {product.badge && (
-          <span
-            className={`absolute left-1.5 top-1.5 sm:left-2.5 sm:top-2.5 z-10 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wide shadow-sm ${
-              isFreeDelivery
-                ? "bg-red-600 text-white"
-                : "bg-emerald-700 text-white"
-            }`}
-          >
-            {isFreeDelivery && <Truck className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0" />}
-            {product.badge}
-          </span>
-        )}
-
         {/* Standard Indian 100% Veg Mark */}
         <span
           title="100% Vegetarian"
@@ -312,7 +299,7 @@ function ProductCard({
           <span className="text-[10px] sm:text-xs font-semibold text-emerald-700 truncate">
             {product.category}
           </span>
-          <span className="shrink-0 rounded-md bg-red-600 px-1.5 py-0.5 sm:px-2 text-[11px] sm:text-xs font-bold text-white shadow-xs">
+          <span className="shrink-0 rounded-md bg-white px-1.5 py-0.5 sm:px-2 text-[11px] sm:text-xs font-extrabold text-black border border-neutral-300 shadow-2xs">
             {product.weightGrams >= 1000
               ? `${product.weightGrams / 1000} kg`
               : `${product.weightGrams}g`}
@@ -343,21 +330,29 @@ function ProductCard({
           </span>
         </div>
 
-        {/* Price + MRP + Save */}
-        <div className="mt-auto pt-2.5 flex flex-wrap items-baseline gap-1 sm:gap-1.5">
-          <span className="text-base sm:text-xl font-extrabold text-slate-900">
-            ₹{product.priceInr.toLocaleString("en-IN")}
-          </span>
-          {product.compareAtInr && (
-            <span className="text-[10px] sm:text-xs text-slate-400 line-through">
-              ₹{product.compareAtInr.toLocaleString("en-IN")}
-            </span>
+        {/* Free Shipping line above Price + Price + MRP + Save */}
+        <div className="mt-auto pt-2.5">
+          {isFreeDelivery && (
+            <p className="mb-1 inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-emerald-700">
+              <Truck className="h-3 w-3 shrink-0" />
+              Free Shipping
+            </p>
           )}
-          {discountPct && savingsInr > 0 && (
-            <span className="text-[10px] sm:text-xs font-bold text-red-700">
-              Save ₹{savingsInr} ({discountPct}% OFF)
+          <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5">
+            <span className="text-base sm:text-xl font-extrabold text-slate-900">
+              ₹{product.priceInr.toLocaleString("en-IN")}
             </span>
-          )}
+            {product.compareAtInr && (
+              <span className="text-[10px] sm:text-xs text-slate-400 line-through">
+                ₹{product.compareAtInr.toLocaleString("en-IN")}
+              </span>
+            )}
+            {discountPct && savingsInr > 0 && (
+              <span className="text-[10px] sm:text-xs font-bold text-red-700">
+                Save ₹{savingsInr} ({discountPct}% OFF)
+              </span>
+            )}
+          </div>
         </div>
 
         {/* High-Converting CTA */}
@@ -372,11 +367,7 @@ function ProductCard({
         >
           <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
           <span className="truncate">
-            {justAdded
-              ? "Added to Cart ✓"
-              : isFreeDelivery
-              ? "Add to Cart • Free Delivery"
-              : "Add to Cart"}
+            {justAdded ? "Added to Cart ✓" : "Add to Cart"}
           </span>
         </button>
       </div>
