@@ -96,7 +96,7 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Munagaku Karam Podi (Murungaaku / Moringa Leaf Powder) - 250g | Homemade Andhra Podi",
     category: "Karam Podi",
-    priceInr: 145,
+    priceInr: 165,
     compareAtInr: 175,
     weightGrams: 250,
     dimensionsCm: { length: 16, width: 11, height: 4 },
