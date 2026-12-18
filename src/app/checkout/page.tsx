@@ -612,7 +612,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting || serviceability.serviceable === false}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
           >
             <Lock className="h-4 w-4" />
             {submitting

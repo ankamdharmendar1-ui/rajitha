@@ -78,7 +78,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Three Round Collection Logos */}
-      <section className="border-b border-neutral-200 bg-white">
+      <section className="border-b border-emerald-100 bg-gradient-to-b from-emerald-50/60 to-white">
         <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6 sm:py-6">
           <h1 className="sr-only">
             Rajitha&apos;s Kitchen — Homemade Ginger Garlic Paste, Karam Podi &amp; Millet Laddus
@@ -98,9 +98,9 @@ export default function HomePage() {
                   <div
                     className={`relative h-20 w-20 sm:h-28 sm:w-28 overflow-hidden rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ${
                       isSelected
-                        ? "ring-4 ring-neutral-950 ring-offset-2 shadow-md"
-                        : "ring-2 ring-emerald-200 hover:ring-neutral-400 shadow-xs"
-                    } ${col.logoSrc ? "bg-white" : "bg-amber-50"}`}
+                        ? "ring-4 ring-emerald-700 ring-offset-2 shadow-md"
+                        : "ring-2 ring-emerald-200 hover:ring-emerald-500 shadow-xs"
+                    } ${col.logoSrc ? "bg-white" : "bg-emerald-50"}`}
                   >
                     {col.logoSrc ? (
                       <img
@@ -109,24 +109,24 @@ export default function HomePage() {
                         className="h-full w-full object-cover object-center"
                       />
                     ) : (
-                      <Sparkles className="h-8 w-8 sm:h-11 sm:w-11 text-amber-600" />
+                      <Sparkles className="h-8 w-8 sm:h-11 sm:w-11 text-emerald-700" />
                     )}
                   </div>
 
                   <span
                     className={`mt-2 rounded-full px-2 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider ${
                       isSelected
-                        ? "bg-neutral-950 text-white"
+                        ? "bg-emerald-800 text-white"
                         : "bg-emerald-50 text-emerald-800 border border-emerald-200"
                     }`}
                   >
                     {col.badge}
                   </span>
 
-                  <h2 className="mt-1 text-[11px] sm:text-sm font-extrabold tracking-tight text-neutral-950 leading-tight">
+                  <h2 className="mt-1 text-[11px] sm:text-sm font-extrabold tracking-tight text-emerald-950 leading-tight">
                     {col.title}
                   </h2>
-                  <p className="mt-0.5 text-[9px] sm:text-xs text-neutral-500 line-clamp-1">
+                  <p className="mt-0.5 text-[9px] sm:text-xs text-emerald-800/70 line-clamp-1">
                     {col.subtitle}
                   </p>
                 </button>
@@ -140,13 +140,13 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-7 lg:px-8">
         <div className="hidden sm:flex justify-end mb-4">
           <div className="relative w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600/70" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search podis, pastes, spices..."
-              className="w-full rounded-lg border border-neutral-300 bg-white py-2 pl-9 pr-4 text-sm text-neutral-950 placeholder:text-neutral-400 focus:border-neutral-950 focus:outline-none"
+              className="w-full rounded-lg border border-emerald-200 bg-white py-2 pl-9 pr-4 text-sm text-emerald-950 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none"
             />
           </div>
         </div>
@@ -206,18 +206,18 @@ export default function HomePage() {
       {/* Customer Reviews — Left-to-Right Horizontal Scroll */}
       <section
         aria-label="Real customer reviews"
-        className="border-t border-neutral-200 bg-neutral-50 py-8 sm:py-10 overflow-hidden"
+        className="border-t border-emerald-100 bg-emerald-50/40 py-8 sm:py-10 overflow-hidden"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
           <div>
             <span className="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-emerald-700">
               Verified Customer Love
             </span>
-            <h2 className="mt-1 text-lg sm:text-2xl font-extrabold tracking-tight text-neutral-950">
+            <h2 className="mt-1 text-lg sm:text-2xl font-extrabold tracking-tight text-emerald-950">
               Real WhatsApp Reviews from Our Customers
             </h2>
           </div>
-          <span className="text-[11px] sm:text-xs font-medium text-neutral-500">
+          <span className="text-[11px] sm:text-xs font-medium text-emerald-800/70">
             Hover or swipe to pause &amp; read
           </span>
         </div>
@@ -270,8 +270,8 @@ function ProductCard({
   }
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-emerald-200 bg-white transition-all hover:-translate-y-0.5 hover:border-neutral-900 hover:shadow-md">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-50 border-b border-neutral-100">
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-emerald-200 bg-white transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-emerald-50/30 border-b border-emerald-100">
         {product.badge && (
           <span
             className={`absolute left-1.5 top-1.5 sm:left-2.5 sm:top-2.5 z-10 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wide shadow-sm ${
@@ -367,7 +367,7 @@ function ProductCard({
           className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg px-2.5 py-2.5 sm:px-3 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white transition-colors cursor-pointer active:scale-[0.98] ${
             justAdded
               ? "bg-emerald-600 hover:bg-emerald-700"
-              : "bg-neutral-950 hover:bg-neutral-800"
+              : "bg-emerald-700 hover:bg-emerald-800"
           }`}
         >
           <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />

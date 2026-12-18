@@ -30,7 +30,7 @@ export function ProductAddButton({ product }: { product: Product }) {
         className={`flex items-center justify-center gap-1.5 sm:gap-2 sm:flex-1 rounded-lg px-3 py-2.5 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-bold tracking-wider uppercase text-white shadow-xs transition-all cursor-pointer active:scale-[0.98] ${
           justAdded
             ? "bg-emerald-600 hover:bg-emerald-700"
-            : "bg-neutral-950 hover:bg-neutral-800"
+            : "bg-emerald-700 hover:bg-emerald-800"
         }`}
       >
         <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />

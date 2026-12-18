@@ -159,10 +159,10 @@ export default function RootLayout({
           <Navbar />
           <CartDrawer />
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-neutral-800 bg-neutral-950 py-10 text-xs text-neutral-400">
+          <footer className="border-t border-emerald-900 bg-emerald-950 py-10 text-xs text-emerald-100/80">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
               <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-3">
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium tracking-wide uppercase text-[11px] text-neutral-300">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium tracking-wide uppercase text-[11px] text-emerald-100">
                   <Link href="/terms" className="hover:text-white transition-colors">
                     Terms &amp; Conditions
                   </Link>
@@ -187,17 +187,17 @@ export default function RootLayout({
                 </div>
                 <a
                   href="mailto:contact@rajithakitchen.store"
-                  className="font-medium text-white hover:underline"
+                  className="font-medium text-emerald-200 hover:text-white hover:underline"
                 >
                   contact@rajithakitchen.store
                 </a>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-neutral-800 pt-5 text-neutral-400">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-emerald-900 pt-5 text-emerald-200/80">
                 <p>
                   © {new Date().getFullYear()} Rajitha&apos;s Kitchen. Payments
                   secured by Razorpay • Delhivery Surface Shipping.
                 </p>
-                <p className="text-neutral-300 font-medium">
+                <p className="text-emerald-100 font-medium">
                   FSSAI Lic. No.: 23626010000212 • Hyderabad – 500092
                 </p>
               </div>
