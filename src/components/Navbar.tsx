@@ -8,54 +8,58 @@ export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
+      <div className="bg-neutral-950 px-3 py-1.5 text-center text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-white">
+        Free Delivery in Telangana &amp; AP • 100% Homemade • FSSAI 23626010000212
+      </div>
+
+      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-7">
           <Link href="/" className="flex items-center gap-2.5">
             <img
               src="/logo.jpg"
               alt="Rajitha's Kitchen Logo"
-              className="h-10 w-10 rounded-xl object-cover object-top border border-amber-200 shadow-xs"
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover object-top border border-neutral-200"
             />
-            <div>
-              <span className="text-lg font-bold tracking-tight text-slate-900">
+            <div className="flex items-center gap-2">
+              <span className="text-base sm:text-lg font-bold tracking-tight text-neutral-950 uppercase">
                 Rajitha&apos;s Kitchen
               </span>
-              <span className="hidden sm:inline-block ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 border border-emerald-200">
-                Rajitha Vegetables
+              <span className="hidden sm:inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-neutral-700 border border-neutral-200">
+                Est. Hyderabad
               </span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
-            <Link href="/" className="hover:text-slate-900 transition-colors">
-              Products
+          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold tracking-[0.12em] uppercase text-neutral-600">
+            <Link href="/" className="hover:text-neutral-950 transition-colors">
+              Shop All
             </Link>
             <Link
               href="/track"
-              className="flex items-center gap-1.5 hover:text-slate-900 transition-colors"
+              className="flex items-center gap-1.5 hover:text-neutral-950 transition-colors"
             >
-              <PackageCheck className="h-4 w-4 text-slate-500" />
+              <PackageCheck className="h-4 w-4 text-neutral-500" />
               Track Order
             </Link>
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden lg:flex items-center gap-4 text-xs text-slate-500 mr-2">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="hidden lg:flex items-center gap-4 text-[11px] font-medium text-neutral-500 mr-2">
             <span className="flex items-center gap-1">
-              <ShieldCheck className="h-4 w-4 text-blue-600" />
+              <ShieldCheck className="h-3.5 w-3.5 text-neutral-800" />
               Razorpay Secured
             </span>
             <span className="flex items-center gap-1">
-              <Truck className="h-4 w-4 text-rose-600" />
-              Express Delivery
+              <Truck className="h-3.5 w-3.5 text-neutral-800" />
+              Delhivery Surface
             </span>
           </div>
 
           <Link
             href="/track"
-            className="md:hidden rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="md:hidden rounded-lg border border-neutral-300 px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-800 hover:bg-neutral-50"
           >
             Track
           </Link>
@@ -63,12 +67,12 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="relative inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
+            className="relative inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-neutral-800 transition-colors cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4" />
-            <span>Cart</span>
+            <span className="uppercase tracking-wider text-xs">Cart</span>
             {totalItems > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-xs font-bold text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-bold text-neutral-950">
                 {totalItems}
               </span>
             )}

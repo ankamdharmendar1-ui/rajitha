@@ -56,11 +56,34 @@ body {
   animation: sparkle-pulse 3.8s ease-in-out 0.9s infinite;
 }
 
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 40s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-float,
   .animate-orbit-slow,
   .animate-sparkle-1,
-  .animate-sparkle-2 {
+  .animate-sparkle-2,
+  .animate-marquee-ltr {
     animation: none;
   }
 }

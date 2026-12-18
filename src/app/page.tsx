@@ -86,34 +86,37 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Compact Hero Banner */}
-      <section className="border-b border-slate-100 bg-gradient-to-br from-white via-sky-50/70 to-indigo-50/50 text-slate-900 overflow-hidden">
+      {/* Compact Editorial Hero Banner */}
+      <section className="border-b border-neutral-200 bg-gradient-to-br from-neutral-50 via-white to-stone-100/70 text-neutral-950 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 pt-4 pb-0 sm:px-6 sm:py-6 lg:px-8">
           <div className="grid grid-cols-12 items-stretch gap-2 sm:gap-6">
             <div className="col-span-7 sm:col-span-8 pb-4 sm:pb-0 flex flex-col justify-center">
-              <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+              <span className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-emerald-700 mb-1">
+                Authentic Andhra Homemade Kitchen
+              </span>
+              <h1 className="text-lg font-extrabold tracking-tight text-neutral-950 sm:text-3xl lg:text-4xl">
                 Rajitha&apos;s Kitchen — Homemade Podi &amp; Pastes
               </h1>
-              <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs text-slate-600 sm:text-sm">
-                Authentic Karvepaaku Karam Podi, Idli Karam Podi, pure Ginger
-                Garlic Paste &amp; fresh Spice Powders. Pay securely with{" "}
-                <span className="font-semibold text-slate-900">Razorpay</span>.
+              <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs text-neutral-600 sm:text-sm">
+                Authentic Karvepaaku, Munagaku &amp; Avisala Karam Podi, pure
+                Ginger Garlic Paste &amp; fresh Spice Powders. Pay securely with{" "}
+                <span className="font-semibold text-neutral-950">Razorpay</span>.
               </p>
 
-              <div className="mt-2.5 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs text-slate-700">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 border border-emerald-200 font-medium text-emerald-700">
+              <div className="mt-2.5 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs text-neutral-800">
+                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 border border-emerald-200 font-semibold text-emerald-800">
                   <Lock className="h-3 w-3 shrink-0" />
                   100% Homemade
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs">
-                  <CreditCard className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 border border-neutral-200 font-medium">
+                  <CreditCard className="h-3.5 w-3.5 text-neutral-900 shrink-0" />
                   Free Delivery (TS &amp; AP)
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs font-medium text-slate-700">
+                <span className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 border border-neutral-200 font-medium text-neutral-700">
                   FSSAI: 23626010000212
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 border border-slate-200 shadow-2xs">
-                  <Truck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 border border-neutral-200 font-medium">
+                  <Truck className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                   Dispatched from Hyderabad
                 </span>
               </div>
@@ -178,8 +181,63 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Horizontal Left-to-Right Product Showcase Strip */}
+      <section
+        aria-label="Featured products showcase"
+        className="border-b border-neutral-200 bg-white py-4 sm:py-5 overflow-hidden"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between">
+          <span className="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-neutral-900">
+            Fresh Batches • Explore All Products
+          </span>
+          <span className="text-[10px] sm:text-xs font-medium text-neutral-500">
+            Tap any pack to view details
+          </span>
+        </div>
+
+        <div className="relative w-full overflow-x-auto no-scrollbar">
+          <div className="flex w-max gap-3 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+            {[...PRODUCTS, ...PRODUCTS].map((product, idx) => (
+              <Link
+                key={`${product.id}-marquee-${idx}`}
+                href={`/products/${product.slug}`}
+                className="group/slide flex w-36 sm:w-44 shrink-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all hover:border-neutral-900 hover:shadow-sm"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-50">
+                  <img
+                    src={product.imageUrl}
+                    alt={product.seoTitle}
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover/slide:scale-105"
+                  />
+                  <span className="absolute right-1.5 bottom-1.5 rounded bg-neutral-950/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    {product.weightGrams >= 1000
+                      ? `${product.weightGrams / 1000} kg`
+                      : `${product.weightGrams}g`}
+                  </span>
+                </div>
+                <div className="p-2 sm:p-2.5">
+                  <p className="text-[11px] sm:text-xs font-semibold text-neutral-900 truncate">
+                    {product.name}
+                  </p>
+                  <div className="mt-0.5 flex items-baseline gap-1.5">
+                    <span className="text-xs sm:text-sm font-bold text-neutral-950">
+                      ₹{product.priceInr}
+                    </span>
+                    {product.compareAtInr && (
+                      <span className="text-[10px] text-neutral-400 line-through">
+                        ₹{product.compareAtInr}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Catalog Controls */}
-      <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((category) => (
@@ -187,10 +245,10 @@ export default function HomePage() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                className={`rounded-lg px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide transition-colors cursor-pointer ${
                   selectedCategory === category
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100"
+                    ? "bg-neutral-950 text-white shadow-xs"
+                    : "bg-white text-neutral-700 border border-neutral-300 hover:border-neutral-900"
                 }`}
               >
                 {category}
@@ -199,13 +257,13 @@ export default function HomePage() {
           </div>
 
           <div className="hidden sm:block relative w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products..."
-              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
+              placeholder="Search podis, pastes, spices..."
+              className="w-full rounded-lg border border-neutral-300 bg-white py-2 pl-9 pr-4 text-sm text-neutral-950 placeholder:text-neutral-400 focus:border-neutral-950 focus:outline-none"
             />
           </div>
         </div>
@@ -261,8 +319,8 @@ function ProductCard({
   }
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-white border-b border-slate-100">
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-emerald-200 bg-white transition-all hover:-translate-y-0.5 hover:border-neutral-900 hover:shadow-md">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-50 border-b border-neutral-100">
         {product.badge && (
           <span
             className={`absolute left-1.5 top-1.5 sm:left-2.5 sm:top-2.5 z-10 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 sm:px-2 sm:py-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wide shadow-sm ${
@@ -355,10 +413,10 @@ function ProductCard({
         <button
           type="button"
           onClick={handleAddClick}
-          className={`mt-2 sm:mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white shadow-xs transition-colors cursor-pointer active:scale-[0.98] ${
+          className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg px-2.5 py-2.5 sm:px-3 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white transition-colors cursor-pointer active:scale-[0.98] ${
             justAdded
               ? "bg-emerald-600 hover:bg-emerald-700"
-              : "bg-blue-600 hover:bg-blue-700"
+              : "bg-neutral-950 hover:bg-neutral-800"
           }`}
         >
           <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />

@@ -159,46 +159,45 @@ export default function RootLayout({
           <Navbar />
           <CartDrawer />
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-slate-200 bg-slate-50/70 py-8 text-xs text-slate-600">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
-              <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2">
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium text-slate-700">
-                  <Link href="/terms" className="hover:text-blue-600">
-                    Terms and Conditions
+          <footer className="border-t border-neutral-800 bg-neutral-950 py-10 text-xs text-neutral-400">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+              <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-3">
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium tracking-wide uppercase text-[11px] text-neutral-300">
+                  <Link href="/terms" className="hover:text-white transition-colors">
+                    Terms &amp; Conditions
                   </Link>
-                  <Link href="/privacy-policy" className="hover:text-blue-600">
+                  <Link href="/privacy-policy" className="hover:text-white transition-colors">
                     Privacy Policy
                   </Link>
                   <Link
                     href="/cancellation-refund"
-                    className="hover:text-blue-600"
+                    className="hover:text-white transition-colors"
                   >
-                    Cancellation and Refund
+                    Cancellation &amp; Refund
                   </Link>
                   <Link
                     href="/shipping-exchange"
-                    className="hover:text-blue-600"
+                    className="hover:text-white transition-colors"
                   >
-                    Shipping and Exchange
+                    Shipping &amp; Exchange
                   </Link>
-                  <Link href="/contact" className="hover:text-blue-600">
+                  <Link href="/contact" className="hover:text-white transition-colors">
                     Contact Us
                   </Link>
                 </div>
                 <a
                   href="mailto:contact@rajithakitchen.store"
-                  className="font-medium text-blue-600 hover:underline"
+                  className="font-medium text-white hover:underline"
                 >
                   contact@rajithakitchen.store
                 </a>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/80 pt-4 text-slate-500">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-neutral-800 pt-5 text-neutral-400">
                 <p>
-                  © {new Date().getFullYear()} Rajitha&apos;s Kitchen (Rajitha
-                  Vegetables). Payments secured by Razorpay • Pan-India Express
-                  Delivery.
+                  © {new Date().getFullYear()} Rajitha&apos;s Kitchen. Payments
+                  secured by Razorpay • Delhivery Surface Shipping.
                 </p>
-                <p className="text-slate-500 font-medium">
+                <p className="text-neutral-300 font-medium">
                   FSSAI Lic. No.: 23626010000212 • Hyderabad – 500092
                 </p>
               </div>
