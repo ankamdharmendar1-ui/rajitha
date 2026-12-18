@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-  CreditCard,
-  Lock,
   Search,
   ShoppingCart,
+  Sparkles,
   Truck,
 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
@@ -14,43 +13,36 @@ import { PRODUCTS, type Product } from "@/lib/catalog";
 
 const CATEGORIES = [
   "All",
-  "Karam Podi",
   "Ginger Garlic Paste",
+  "Karam Podi",
+  "Millet Laddus",
   "Spice Powders",
 ] as const;
 
-const QUALITY_HIGHLIGHTS = [
+const FEATURED_COLLECTIONS = [
   {
-    id: "fresh",
-    label: "🌿 Fresh",
-    message: "Freshly ground & packed in small batches in Hyderabad",
-    pillClass: "text-emerald-700 border-emerald-200 ring-emerald-400",
-    glowClass: "from-emerald-200/70 via-teal-100/60 to-sky-200/60",
-    posClass: "left-0 top-1 sm:top-2 animate-sparkle-1",
+    id: "ggp",
+    category: "Ginger Garlic Paste" as const,
+    title: "Ginger Garlic Paste",
+    subtitle: "Fresh Pouch & Jars",
+    logoSrc: "/products/ggp-pouch.jpg",
+    badge: "Bestseller",
   },
   {
-    id: "natural",
-    label: "✓ Pure Natural",
-    message: "100% pure natural ingredients — zero artificial preservatives",
-    pillClass: "text-blue-700 border-blue-200 ring-blue-400",
-    glowClass: "from-sky-200/70 via-blue-100/60 to-indigo-200/60",
-    posClass: "left-0 top-7 sm:left-auto sm:right-0 sm:top-10 animate-sparkle-2",
+    id: "podi",
+    category: "Karam Podi" as const,
+    title: "Karam Podi",
+    subtitle: "Authentic Andhra Spice",
+    logoSrc: "/products/karvepaaku-podi.jpg",
+    badge: "Free Delivery TS/AP",
   },
   {
-    id: "homemade",
-    label: "✨ Homemade",
-    message: "Authentic traditional family recipes made with care",
-    pillClass: "text-amber-700 border-amber-200 ring-amber-400",
-    glowClass: "from-amber-200/70 via-yellow-100/60 to-emerald-200/60",
-    posClass: "left-0 bottom-9 sm:bottom-11 animate-sparkle-2",
-  },
-  {
-    id: "colours",
-    label: "✓ No Colours",
-    message: "Natural vibrant colour from pure spices — zero dyes",
-    pillClass: "text-rose-700 border-rose-200 ring-rose-400",
-    glowClass: "from-rose-200/60 via-amber-100/60 to-emerald-200/60",
-    posClass: "right-0 bottom-1.5 sm:bottom-3 animate-sparkle-1",
+    id: "laddu",
+    category: "Millet Laddus" as const,
+    title: "Millet Laddus",
+    subtitle: "Healthy Homemade",
+    logoSrc: null,
+    badge: "Launching Soon",
   },
 ] as const;
 
@@ -71,22 +63,11 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] =
     useState<(typeof CATEGORIES)[number]>("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeHighlightIdx, setActiveHighlightIdx] = useState(0);
-  const [userInteracted, setUserInteracted] = useState(false);
-
-  useEffect(() => {
-    if (userInteracted) return;
-    const timer = setInterval(() => {
-      setActiveHighlightIdx((prev) => (prev + 1) % QUALITY_HIGHLIGHTS.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [userInteracted]);
-
-  const activeHighlight = QUALITY_HIGHLIGHTS[activeHighlightIdx];
 
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
-      selectedCategory === "All" || product.category === selectedCategory;
+      selectedCategory === "All" ||
+      (product.category as string) === selectedCategory;
     const query = searchQuery.trim().toLowerCase();
     const matchesQuery =
       !query ||
@@ -98,97 +79,73 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Compact Editorial Hero Banner */}
-      <section className="border-b border-neutral-200 bg-gradient-to-br from-neutral-50 via-white to-stone-100/70 text-neutral-950 overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 pt-4 pb-0 sm:px-6 sm:py-6 lg:px-8">
-          <div className="grid grid-cols-12 items-stretch gap-2 sm:gap-6">
-            <div className="col-span-7 sm:col-span-8 pb-4 sm:pb-0 flex flex-col justify-center">
-              <span className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-emerald-700 mb-1">
-                Authentic Andhra Homemade Kitchen
-              </span>
-              <h1 className="text-lg font-extrabold tracking-tight text-neutral-950 sm:text-3xl lg:text-4xl">
-                Rajitha&apos;s Kitchen — Homemade Podi &amp; Pastes
-              </h1>
-              <p className="mt-1.5 sm:mt-2 max-w-2xl text-xs text-neutral-600 sm:text-sm">
-                Authentic Karvepaaku, Munagaku &amp; Avisala Karam Podi, pure
-                Ginger Garlic Paste &amp; fresh Spice Powders. Pay securely with{" "}
-                <span className="font-semibold text-neutral-950">Razorpay</span>.
-              </p>
+      {/* Three Featured Collection Sections with Logos */}
+      <section className="border-b border-neutral-200 bg-neutral-50/70">
+        <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+          <h1 className="sr-only">
+            Rajitha&apos;s Kitchen — Homemade Ginger Garlic Paste, Karam Podi &amp; Millet Laddus
+          </h1>
+          <div className="grid grid-cols-3 gap-2 sm:gap-5">
+            {FEATURED_COLLECTIONS.map((col) => {
+              const isSelected = selectedCategory === col.category;
+              return (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() =>
+                    setSelectedCategory(isSelected ? "All" : col.category)
+                  }
+                  className={`group flex flex-col items-center text-center rounded-2xl border p-2.5 sm:p-5 transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-neutral-950 bg-neutral-950 text-white shadow-md"
+                      : "border-neutral-200 bg-white text-neutral-950 hover:border-neutral-900 hover:shadow-sm"
+                  }`}
+                >
+                  <div
+                    className={`relative h-14 w-14 sm:h-20 sm:w-20 overflow-hidden rounded-full border-2 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
+                      isSelected
+                        ? "border-white/80 bg-neutral-900"
+                        : "border-emerald-200 bg-amber-50"
+                    }`}
+                  >
+                    {col.logoSrc ? (
+                      <img
+                        src={col.logoSrc}
+                        alt={col.title}
+                        className="h-full w-full object-cover object-center"
+                      />
+                    ) : (
+                      <Sparkles
+                        className={`h-7 w-7 sm:h-9 sm:w-9 ${
+                          isSelected ? "text-amber-300" : "text-amber-600"
+                        }`}
+                      />
+                    )}
+                  </div>
 
-              <div className="mt-2.5 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs text-neutral-800">
-                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 border border-emerald-200 font-semibold text-emerald-800">
-                  <Lock className="h-3 w-3 shrink-0" />
-                  100% Homemade
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 border border-neutral-200 font-medium">
-                  <CreditCard className="h-3.5 w-3.5 text-neutral-900 shrink-0" />
-                  Free Delivery (TS &amp; AP)
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 border border-neutral-200 font-medium text-neutral-700">
-                  FSSAI: 23626010000212
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 border border-neutral-200 font-medium">
-                  <Truck className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
-                  Dispatched from Hyderabad
-                </span>
-              </div>
-            </div>
+                  <span
+                    className={`mt-2 rounded-full px-2 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider ${
+                      isSelected
+                        ? "bg-white/15 text-amber-200"
+                        : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                    }`}
+                  >
+                    {col.badge}
+                  </span>
 
-            {/* Founder / Homemade Kitchen Hero Image on Right */}
-            <div className="col-span-5 sm:col-span-4 flex flex-col items-end justify-end">
-              <div className="relative flex items-end justify-center pt-4 w-full max-w-[230px] sm:max-w-[260px]">
-                {/* Dynamic glowing aura */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-2 bottom-2 top-4 rounded-full bg-gradient-to-tr ${activeHighlight.glowClass} blur-xl transition-all duration-500`}
-                />
-
-                {/* Slow rotating dashed ring */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-3 h-32 w-32 sm:h-44 sm:w-44 lg:h-48 lg:w-48 rounded-full border-2 border-dashed border-emerald-400/50 animate-orbit-slow"
-                />
-
-                {/* Interactive staggered floating badges (zero overlap on mobile) */}
-                {QUALITY_HIGHLIGHTS.map((item, idx) => {
-                  const isActive = idx === activeHighlightIdx;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setUserInteracted(true);
-                        setActiveHighlightIdx(idx);
-                      }}
-                      className={`absolute z-20 rounded-full bg-white/95 px-2 py-0.5 text-[9px] sm:text-xs font-semibold shadow-sm border transition-all cursor-pointer active:scale-95 ${
-                        item.posClass
-                      } ${item.pillClass} ${
-                        isActive ? "ring-2 scale-105 shadow-md" : "opacity-90 hover:opacity-100"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-
-                <img
-                  src="/hero-rajitha.png"
-                  alt="Rajitha's Kitchen - Homemade Podi & Pastes"
-                  onClick={() => {
-                    setUserInteracted(true);
-                    setActiveHighlightIdx(
-                      (prev) => (prev + 1) % QUALITY_HIGHLIGHTS.length
-                    );
-                  }}
-                  className="relative z-10 h-full max-h-56 sm:max-h-52 lg:max-h-60 w-full object-contain object-bottom scale-[1.2] origin-bottom sm:scale-100 drop-shadow-lg animate-hero-float cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-95"
-                />
-              </div>
-
-              {/* Interactive promise caption */}
-              <p className="mt-1 mb-2 w-full max-w-[230px] sm:max-w-[260px] text-center text-[10px] sm:text-xs font-medium text-slate-600 min-h-[28px] transition-all">
-                {activeHighlight.message}
-              </p>
-            </div>
+                  <h2 className="mt-1.5 text-[11px] sm:text-base font-extrabold tracking-tight leading-tight">
+                    {col.title}
+                  </h2>
+                  <p
+                    className={`mt-0.5 text-[9px] sm:text-xs line-clamp-1 ${
+                      isSelected ? "text-neutral-300" : "text-neutral-500"
+                    }`}
+                  >
+                    {col.subtitle}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -237,14 +194,42 @@ export default function HomePage() {
         </div>
 
         {filteredProducts.length === 0 && (
-          <div className="mt-12 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-            <p className="text-base font-medium text-slate-900">
-              No products match your filter
-            </p>
-            <p className="mt-1 text-sm text-slate-500">
-              Try clearing your search or selecting &ldquo;All&rdquo;
-              categories.
-            </p>
+          <div className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 p-8 sm:p-12 text-center">
+            {selectedCategory === "Millet Laddus" ? (
+              <>
+                <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
+                  Launching Soon
+                </span>
+                <p className="mt-3 text-base sm:text-lg font-bold text-neutral-950">
+                  Homemade Millet Laddus — Fresh Batch Coming Soon!
+                </p>
+                <p className="mt-1.5 text-xs sm:text-sm text-neutral-600">
+                  Crafted with pure millets, jaggery &amp; desi ghee. For
+                  advance orders, call/WhatsApp{" "}
+                  <span className="font-semibold text-neutral-950">
+                    +91 9121560613
+                  </span>
+                  .
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("All")}
+                  className="mt-4 rounded-lg bg-neutral-950 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-neutral-800 cursor-pointer"
+                >
+                  View All Available Products
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="text-base font-medium text-slate-900">
+                  No products match your filter
+                </p>
+                <p className="mt-1 text-sm text-slate-500">
+                  Try clearing your search or selecting &ldquo;All&rdquo;
+                  categories.
+                </p>
+              </>
+            )}
           </div>
         )}
       </section>
