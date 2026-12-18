@@ -54,6 +54,18 @@ const QUALITY_HIGHLIGHTS = [
   },
 ] as const;
 
+const CUSTOMER_REVIEW_IMAGES = [
+  { src: "/reviews/review-1.jpg", alt: "Customer WhatsApp feedback confirming delivery" },
+  { src: "/reviews/review-2.jpg", alt: "Customer WhatsApp review praising product quality" },
+  { src: "/reviews/review-3.jpg", alt: "Customer photo review of Rajitha's Kitchen Ginger Garlic Paste jar" },
+  { src: "/reviews/review-4.jpg", alt: "Customer review praising fresh homemade Ginger Garlic Paste" },
+  { src: "/reviews/review-5.jpg", alt: "Customer feedback praising packing and aroma of Allam Vellulli paste" },
+  { src: "/reviews/review-6.jpg", alt: "Repeat customer praising fresh Ginger Garlic Paste" },
+  { src: "/reviews/review-7.jpg", alt: "Telugu customer WhatsApp review praising Ginger Garlic Paste" },
+  { src: "/reviews/review-8.jpg", alt: "Customer review for Rajitha's Kitchen Ginger Garlic Paste" },
+  { src: "/reviews/review-9.jpg", alt: "Repeat customer ordering 1kg Ginger Garlic Paste again" },
+] as const;
+
 export default function HomePage() {
   const { addItem } = useCart();
   const [selectedCategory, setSelectedCategory] =
@@ -181,61 +193,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Horizontal Left-to-Right Product Showcase Strip */}
-      <section
-        aria-label="Featured products showcase"
-        className="border-b border-neutral-200 bg-white py-4 sm:py-5 overflow-hidden"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-3 flex items-center justify-between">
-          <span className="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-neutral-900">
-            Fresh Batches • Explore All Products
-          </span>
-          <span className="text-[10px] sm:text-xs font-medium text-neutral-500">
-            Tap any pack to view details
-          </span>
-        </div>
-
-        <div className="relative w-full overflow-x-auto no-scrollbar">
-          <div className="flex w-max gap-3 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
-            {[...PRODUCTS, ...PRODUCTS].map((product, idx) => (
-              <Link
-                key={`${product.id}-marquee-${idx}`}
-                href={`/products/${product.slug}`}
-                className="group/slide flex w-36 sm:w-44 shrink-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all hover:border-neutral-900 hover:shadow-sm"
-              >
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-50">
-                  <img
-                    src={product.imageUrl}
-                    alt={product.seoTitle}
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover/slide:scale-105"
-                  />
-                  <span className="absolute right-1.5 bottom-1.5 rounded bg-neutral-950/90 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                    {product.weightGrams >= 1000
-                      ? `${product.weightGrams / 1000} kg`
-                      : `${product.weightGrams}g`}
-                  </span>
-                </div>
-                <div className="p-2 sm:p-2.5">
-                  <p className="text-[11px] sm:text-xs font-semibold text-neutral-900 truncate">
-                    {product.name}
-                  </p>
-                  <div className="mt-0.5 flex items-baseline gap-1.5">
-                    <span className="text-xs sm:text-sm font-bold text-neutral-950">
-                      ₹{product.priceInr}
-                    </span>
-                    {product.compareAtInr && (
-                      <span className="text-[10px] text-neutral-400 line-through">
-                        ₹{product.compareAtInr}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Catalog Controls */}
       <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -290,6 +247,46 @@ export default function HomePage() {
             </p>
           </div>
         )}
+      </section>
+
+      {/* Customer Reviews — Left-to-Right Horizontal Scroll */}
+      <section
+        aria-label="Real customer reviews"
+        className="border-t border-neutral-200 bg-neutral-50 py-8 sm:py-10 overflow-hidden"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
+          <div>
+            <span className="text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-emerald-700">
+              Verified Customer Love
+            </span>
+            <h2 className="mt-1 text-lg sm:text-2xl font-extrabold tracking-tight text-neutral-950">
+              Real WhatsApp Reviews from Our Customers
+            </h2>
+          </div>
+          <span className="text-[11px] sm:text-xs font-medium text-neutral-500">
+            Hover or swipe to pause &amp; read
+          </span>
+        </div>
+
+        <div className="relative w-full overflow-x-auto no-scrollbar">
+          <div className="flex w-max items-center gap-3 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+            {[...CUSTOMER_REVIEW_IMAGES, ...CUSTOMER_REVIEW_IMAGES].map(
+              (review, idx) => (
+                <div
+                  key={`review-${idx}`}
+                  className="shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-[#0b141a] shadow-xs"
+                >
+                  <img
+                    src={review.src}
+                    alt={review.alt}
+                    loading="lazy"
+                    className="h-60 sm:h-72 w-auto max-w-[280px] sm:max-w-[340px] object-contain"
+                  />
+                </div>
+              )
+            )}
+          </div>
+        </div>
       </section>
     </div>
   );
