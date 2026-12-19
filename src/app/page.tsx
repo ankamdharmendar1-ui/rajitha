@@ -56,6 +56,15 @@ const CUSTOMER_REVIEW_IMAGES = [
   { src: "/reviews/review-9.jpg", alt: "Repeat customer ordering 1kg Ginger Garlic Paste again" },
 ] as const;
 
+const KITCHEN_VIDEOS = [
+  { src: "/videos/video-1.mp4", label: "Fresh Batch" },
+  { src: "/videos/video-2.mp4", label: "Homemade Prep" },
+  { src: "/videos/video-3.mp4", label: "Pure Spices" },
+  { src: "/videos/video-4.mp4", label: "Small Batch" },
+  { src: "/videos/video-5.mp4", label: "Hygienic Packing" },
+  { src: "/videos/video-6.mp4", label: "Rajitha's Kitchen" },
+] as const;
+
 export default function HomePage() {
   const { addItem } = useCart();
   const [selectedCategory, setSelectedCategory] =
@@ -132,6 +141,34 @@ export default function HomePage() {
                 </button>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Small Horizontal Left-to-Right Kitchen Videos */}
+      <section
+        aria-label="Rajitha's Kitchen preparation videos"
+        className="border-b border-emerald-100 bg-white py-3 sm:py-4 overflow-hidden"
+      >
+        <div className="relative w-full overflow-x-auto no-scrollbar">
+          <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+            {[...KITCHEN_VIDEOS, ...KITCHEN_VIDEOS].map((video, idx) => (
+              <div
+                key={`kitchen-video-${idx}`}
+                className="relative w-24 sm:w-32 shrink-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16]"
+              >
+                <video
+                  src={video.src}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={video.label}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -340,16 +377,16 @@ function ProductCard({
           )}
           <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5">
             <span className="text-base sm:text-xl font-extrabold text-slate-900">
-              ₹{product.priceInr.toLocaleString("en-IN")}
+              {product.priceInr.toLocaleString("en-IN")}
             </span>
             {product.compareAtInr && (
               <span className="text-[10px] sm:text-xs text-slate-400 line-through">
-                ₹{product.compareAtInr.toLocaleString("en-IN")}
+                {product.compareAtInr.toLocaleString("en-IN")}
               </span>
             )}
             {discountPct && savingsInr > 0 && (
               <span className="text-[10px] sm:text-xs font-bold text-red-700">
-                Save ₹{savingsInr} ({discountPct}% OFF)
+                Save {savingsInr} ({discountPct}% OFF)
               </span>
             )}
           </div>

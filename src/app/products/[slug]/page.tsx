@@ -169,16 +169,16 @@ export default async function ProductDetailPage({
 
           <div className="mt-2 sm:mt-4 flex flex-wrap items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              ₹{product.priceInr.toLocaleString("en-IN")}
+              {product.priceInr.toLocaleString("en-IN")}
             </span>
             {product.compareAtInr && (
               <span className="text-sm sm:text-base text-slate-400 line-through">
-                MRP ₹{product.compareAtInr.toLocaleString("en-IN")}
+                MRP {product.compareAtInr.toLocaleString("en-IN")}
               </span>
             )}
             {discountPct && savingsInr > 0 && (
               <span className="text-xs sm:text-sm font-bold text-red-700">
-                Save ₹{savingsInr} ({discountPct}% OFF)
+                Save {savingsInr} ({discountPct}% OFF)
               </span>
             )}
           </div>
@@ -238,7 +238,7 @@ export default async function ProductDetailPage({
                 {item.name}
               </p>
               <p className="mt-1 text-sm font-bold text-slate-900">
-                ₹{item.priceInr}
+                {item.priceInr}
               </p>
             </Link>
           ))}
