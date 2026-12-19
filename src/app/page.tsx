@@ -291,6 +291,7 @@ function KitchenVideoCard({ src, label }: { src: string; label: string }) {
     el.setAttribute("muted", "");
     el.setAttribute("playsinline", "");
     el.setAttribute("webkit-playsinline", "");
+    el.play().catch(() => {});
 
     const observer = new IntersectionObserver(
       (entries) => {
