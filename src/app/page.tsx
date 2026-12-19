@@ -63,6 +63,10 @@ const KITCHEN_VIDEOS = [
   { src: "/videos/video-4.mp4", label: "Small Batch" },
   { src: "/videos/video-5.mp4", label: "Hygienic Packing" },
   { src: "/videos/video-6.mp4", label: "Rajitha's Kitchen" },
+  { src: "/videos/video-7.mp4", label: "Kitchen Craft" },
+  { src: "/videos/video-8.mp4", label: "Pure Ingredients" },
+  { src: "/videos/video-9.mp4", label: "Fresh Grinding" },
+  { src: "/videos/video-10.mp4", label: "Authentic Taste" },
 ] as const;
 
 export default function HomePage() {
