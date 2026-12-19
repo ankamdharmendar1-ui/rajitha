@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Search,
   ShoppingCart,
@@ -157,21 +157,11 @@ export default function HomePage() {
         <div className="relative w-full overflow-x-auto no-scrollbar">
           <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
             {[...KITCHEN_VIDEOS, ...KITCHEN_VIDEOS].map((video, idx) => (
-              <div
+              <KitchenVideoCard
                 key={`kitchen-video-${idx}`}
-                className="relative w-24 sm:w-32 shrink-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16]"
-              >
-                <video
-                  src={video.src}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={video.label}
-                  className="h-full w-full object-cover"
-                />
-              </div>
+                src={video.src}
+                label={video.label}
+              />
             ))}
           </div>
         </div>
@@ -283,6 +273,67 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+function KitchenVideoCard({ src, label }: { src: string; label: string }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    // Ensure muted/playsInline attributes & properties are set for iOS/Android autoplay
+    el.defaultMuted = true;
+    el.muted = true;
+    el.playsInline = true;
+    el.setAttribute("muted", "");
+    el.setAttribute("playsinline", "");
+    el.setAttribute("webkit-playsinline", "");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      onClick={() => {
+        const el = videoRef.current;
+        if (!el) return;
+        if (el.paused) {
+          el.muted = true;
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      }}
+      className="relative w-24 sm:w-32 shrink-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16] cursor-pointer"
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-label={label}
+        className="h-full w-full object-cover"
+      />
     </div>
   );
 }
