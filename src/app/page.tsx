@@ -347,13 +347,6 @@ function ProductCard({
           </span>
         </div>
 
-        {/* Truthful FSSAI & Fresh Batch Line */}
-        <div className="mt-1 flex items-center gap-1 text-[10px] sm:text-xs text-slate-600">
-          <span className="font-semibold text-emerald-700">✓ FSSAI Certified</span>
-          <span className="text-slate-300">•</span>
-          <span className="truncate text-slate-500">Fresh Hyderabad Batch</span>
-        </div>
-
         {/* Product Title */}
         <h2 className="mt-1 text-xs sm:text-[15px] font-bold leading-snug text-slate-900 line-clamp-2">
           <Link

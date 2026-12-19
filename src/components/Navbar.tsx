@@ -9,8 +9,15 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-emerald-100 bg-white/95 backdrop-blur-md">
-      <div className="bg-emerald-950 px-3 py-1.5 text-center text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-emerald-50">
-        Free Shipping in Telangana &amp; AP • 100% Homemade • FSSAI 23626010000212
+      <div className="bg-emerald-950 py-1.5 overflow-hidden text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-emerald-50">
+        <div className="flex w-max whitespace-nowrap animate-marquee-ltr">
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i} className="mx-6">
+              Free Shipping in Telangana &amp; AP • 100% Homemade • FSSAI
+              23626010000212
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
