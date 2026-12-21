@@ -26,6 +26,27 @@ export interface Product {
 
 export const PRODUCTS: Product[] = [
   {
+    id: "rk_ggp_1kg_pouch",
+    slug: "ginger-garlic-paste-1kg-pouch",
+    sku: "RK-GG-1KGP",
+    name: "Ginger Garlic Paste - 1kg (Pouch)",
+    seoTitle:
+      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 1kg Pouch | Zero Preservatives",
+    category: "Ginger Garlic Paste",
+    priceInr: 340,
+    compareAtInr: 400,
+    weightGrams: 1000,
+    dimensionsCm: { length: 24, width: 17, height: 8 },
+    imageUrl: "/products/ggp-pouch.jpg",
+    description:
+      "1kg value pouch of pure homemade ginger garlic paste for large families and regular cooking.",
+    badge: "Free Delivery",
+    accentColor: "#92400e",
+    inStock: true,
+    rating: 4.9,
+    reviewsCount: 87,
+  },
+  {
     id: "rk_karvepaaku_250",
     slug: "karvepaaku-karam-podi-250g",
     sku: "RK-KP-250",
@@ -192,27 +213,6 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     rating: 4.9,
     reviewsCount: 129,
-  },
-  {
-    id: "rk_ggp_1kg_pouch",
-    slug: "ginger-garlic-paste-1kg-pouch",
-    sku: "RK-GG-1KGP",
-    name: "Ginger Garlic Paste - 1kg (Pouch)",
-    seoTitle:
-      "Rajitha's Kitchen Homemade Ginger Garlic Paste (Adrak Lehsun Paste) - 1kg Pouch | Zero Preservatives",
-    category: "Ginger Garlic Paste",
-    priceInr: 340,
-    compareAtInr: 400,
-    weightGrams: 1000,
-    dimensionsCm: { length: 24, width: 17, height: 8 },
-    imageUrl: "/products/ggp-pouch.jpg",
-    description:
-      "1kg value pouch of pure homemade ginger garlic paste for large families and regular cooking.",
-    badge: "Free Delivery",
-    accentColor: "#92400e",
-    inStock: true,
-    rating: 4.9,
-    reviewsCount: 87,
   },
   {
     id: "rk_ggp_1kg_bottle",
