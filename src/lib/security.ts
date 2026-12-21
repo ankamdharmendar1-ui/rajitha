@@ -64,10 +64,21 @@ export function verifyHmacSha256(
 /**
  * Strict validation schemas for e-commerce checkout & shipping inputs.
  */
-export const PincodeSchema = z
-  .string()
-  .trim()
-  .regex(/^[1-9][0-9]{5}$/, "Enter a valid 6-digit Indian PIN code");
+export function normalizeIndianPhone(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  return digits;
+}
+
+export function normalizeIndianPincode(raw: string): string {
+  return raw.replace(/\s+/g, "").trim();
+}
+
+export const PincodeSchema = z.preprocess(
+  (v) => (typeof v === "string" ? normalizeIndianPincode(v) : v),
+  z.string().regex(/^[1-9][0-9]{5}$/, "Enter a valid 6-digit Indian PIN code")
+);
 
 export const CartItemInputSchema = z.object({
   productId: z.string().trim().min(1).max(64),
@@ -86,10 +97,12 @@ export const CustomerSchema = z.object({
     )
     .optional()
     .default(""),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[6-9][0-9]{9}$/, "Enter a valid 10-digit Indian mobile number"),
+  phone: z.preprocess(
+    (v) => (typeof v === "string" ? normalizeIndianPhone(v) : v),
+    z
+      .string()
+      .regex(/^[6-9][0-9]{9}$/, "Enter a valid 10-digit Indian mobile number")
+  ),
   addressLine1: z
     .string()
     .trim()

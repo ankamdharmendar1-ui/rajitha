@@ -62,13 +62,17 @@ export async function POST(req: NextRequest) {
 
     const dimensionsCm = calculateParcelDimensionsCm(totalWeightGrams);
 
-    // 2. Verify Delhivery One pincode serviceability
-    const serviceability = await checkPincodeServiceability(customer.pincode);
-    if (!serviceability.serviceable) {
-      return NextResponse.json(
-        { error: serviceability.message },
-        { status: 400 }
-      );
+    // 2. Verify Delhivery One pincode serviceability (non-blocking if lookup API is slow/down)
+    try {
+      const serviceability = await checkPincodeServiceability(customer.pincode);
+      if (!serviceability.serviceable) {
+        return NextResponse.json(
+          { error: serviceability.message },
+          { status: 400 }
+        );
+      }
+    } catch (svcErr) {
+      console.warn("Serviceability check timed out/failed, proceeding:", svcErr);
     }
 
     // 3. Server-side shipping & total calculation
@@ -81,9 +85,9 @@ export async function POST(req: NextRequest) {
 
     const now = new Date().toISOString();
 
-    // 4. Create Razorpay Order (include compact backup in notes for webhook recovery)
+    // 4. Create Razorpay Order (include compact backup in notes using short SKUs)
     const itemsCompact = orderItems
-      .map((i) => `${i.productId}:${i.quantity}`)
+      .map((i) => `${i.sku}:${i.quantity}`)
       .join(",")
       .slice(0, 250);
 

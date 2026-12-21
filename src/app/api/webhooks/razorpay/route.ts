@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { calculateParcelDimensionsCm, getProductById } from "@/lib/catalog";
+import { calculateParcelDimensionsCm, PRODUCTS } from "@/lib/catalog";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import {
   getOrderByRazorpayOrderId,
@@ -8,13 +8,16 @@ import {
   type OrderItem,
   type OrderRecord,
 } from "@/lib/orders";
-import { fetchRazorpayOrderNotes } from "@/lib/razorpay";
+import {
+  fetchRazorpayOrderNotes,
+  markRazorpayOrderFulfilled,
+} from "@/lib/razorpay";
 import { verifyHmacSha256 } from "@/lib/security";
 import { sendOrderToGoogleSheet } from "@/lib/sheet-webhook";
 
 async function recoverOrderFromRazorpay(
   razorpayOrderId: string
-): Promise<OrderRecord | null> {
+): Promise<{ order: OrderRecord; alreadyFulfilled: boolean } | null> {
   const notes = await fetchRazorpayOrderNotes(razorpayOrderId);
   if (!notes?.storeOrderId || !notes.customerName || !notes.pincode) {
     return null;
@@ -22,8 +25,10 @@ async function recoverOrderFromRazorpay(
 
   const orderItems: OrderItem[] = [];
   for (const part of (notes.itemsCompact || "").split(",")) {
-    const [productId, qtyStr] = part.split(":");
-    const product = productId ? getProductById(productId) : undefined;
+    const [key, qtyStr] = part.split(":");
+    const product = key
+      ? PRODUCTS.find((p) => p.id === key || p.sku === key)
+      : undefined;
     const quantity = Math.max(1, Number(qtyStr) || 1);
     if (product) {
       orderItems.push({
@@ -79,7 +84,10 @@ async function recoverOrderFromRazorpay(
   };
 
   await saveOrder(recovered);
-  return recovered;
+  return {
+    order: recovered,
+    alreadyFulfilled: notes.fulfilled === "true",
+  };
 }
 
 export async function POST(req: NextRequest) {
@@ -120,16 +128,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    const order =
-      (await getOrderByRazorpayOrderId(razorpayOrderId)) ??
-      (await recoverOrderFromRazorpay(razorpayOrderId));
+    let order = await getOrderByRazorpayOrderId(razorpayOrderId);
+    let alreadyFulfilled = order?.paymentStatus === "paid";
+    if (!order) {
+      const recoveredResult = await recoverOrderFromRazorpay(razorpayOrderId);
+      if (recoveredResult) {
+        order = recoveredResult.order;
+        alreadyFulfilled = recoveredResult.alreadyFulfilled;
+      }
+    }
     if (!order) {
       return NextResponse.json({ received: true });
     }
 
     if (
       (event.event === "payment.captured" || event.event === "order.paid") &&
-      order.paymentStatus !== "paid"
+      !alreadyFulfilled
     ) {
       let shipment = order.shipment;
       if (!shipment) {
@@ -164,6 +178,7 @@ export async function POST(req: NextRequest) {
         } catch (sheetErr) {
           console.error("Webhook Google Sheet error:", sheetErr);
         }
+        await markRazorpayOrderFulfilled(razorpayOrderId, shipment.waybill);
       }
     } else if (
       event.event === "payment.failed" &&

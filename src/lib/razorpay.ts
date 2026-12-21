@@ -94,6 +94,38 @@ export async function fetchRazorpayOrderNotes(
   return data.notes ?? null;
 }
 
+export async function markRazorpayOrderFulfilled(
+  razorpayOrderId: string,
+  waybill: string
+): Promise<void> {
+  if (!isRazorpayLiveConfigured() || !razorpayOrderId) return;
+  try {
+    const keyId = process.env.RAZORPAY_KEY_ID!.trim();
+    const keySecret = process.env.RAZORPAY_KEY_SECRET!.trim();
+    const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+
+    await fetch(
+      `https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpayOrderId)}`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Basic ${auth}`,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          notes: {
+            fulfilled: "true",
+            delhiveryWaybill: waybill.slice(0, 200),
+          },
+        }),
+      }
+    );
+  } catch (err) {
+    console.error("Failed to mark Razorpay order fulfilled:", err);
+  }
+}
+
 export function verifyRazorpayPaymentSignature(params: {
   razorpayOrderId: string;
   razorpayPaymentId: string;

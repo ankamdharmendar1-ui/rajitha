@@ -1,6 +1,15 @@
 import crypto from "node:crypto";
 import type { OrderRecord, ShipmentInfo, TrackingScan } from "./orders";
 
+function sanitizeDelhiveryText(value: string, maxLen = 200): string {
+  return value
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/[#&%;<>]/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
 function getDelhiveryConfig() {
   return {
     baseUrl: process.env.DELHIVERY_BASE_URL?.trim() || "https://track.delhivery.com",
@@ -83,6 +92,7 @@ export async function checkPincodeServiceability(
       Accept: "application/json",
     },
     cache: "no-store",
+    signal: AbortSignal.timeout(5000),
   });
 
   if (!res.ok) {
@@ -179,19 +189,22 @@ export async function createDelhiveryShipment(
   const token = process.env.DELHIVERY_API_TOKEN!.trim();
   const dims = order.dimensionsCm ?? { length: 16, width: 12, height: 6 };
   const shipmentPayload: Record<string, string | number> = {
-    name: order.customer.name,
-    add: `${order.customer.addressLine1} ${order.customer.addressLine2}`.trim(),
+    name: sanitizeDelhiveryText(order.customer.name, 80),
+    add: sanitizeDelhiveryText(
+      `${order.customer.addressLine1} ${order.customer.addressLine2}`,
+      220
+    ),
     pin: order.customer.pincode,
-    city: order.customer.city,
-    state: order.customer.state,
+    city: sanitizeDelhiveryText(order.customer.city, 60),
+    state: sanitizeDelhiveryText(order.customer.state, 60),
     country: "India",
     phone: order.customer.phone,
     order: order.orderId,
     payment_mode: order.paymentMethod === "cod" ? "COD" : "Prepaid",
-    products_desc: order.items
-      .map((i) => `${i.name} x${i.quantity}`)
-      .join(", ")
-      .slice(0, 200),
+    products_desc: sanitizeDelhiveryText(
+      order.items.map((i) => `${i.name} x${i.quantity}`).join(", "),
+      200
+    ),
     cod_amount: order.paymentMethod === "cod" ? String(order.totalInr) : "0",
     total_amount: String(order.totalInr),
     quantity: String(
@@ -311,6 +324,7 @@ export async function trackDelhiveryShipment(
       Accept: "application/json",
     },
     cache: "no-store",
+    signal: AbortSignal.timeout(5000),
   });
 
   if (!res.ok) {

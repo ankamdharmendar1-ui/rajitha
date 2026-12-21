@@ -36,6 +36,30 @@ interface DemoPaymentModalData {
   customerPhone: string;
 }
 
+async function ensureRazorpayScript(): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+  if (window.Razorpay) return true;
+  return new Promise((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+    );
+    if (existing) {
+      existing.addEventListener("load", () => resolve(Boolean(window.Razorpay)), {
+        once: true,
+      });
+      existing.addEventListener("error", () => resolve(false), { once: true });
+      setTimeout(() => resolve(Boolean(window.Razorpay)), 3500);
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.Razorpay));
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
 export default function CheckoutPage() {
   const router = useRouter();
   const { items, subtotalInr, totalWeightGrams, clearCart } = useCart();
@@ -139,11 +163,21 @@ export default function CheckoutPage() {
     setSubmitting(true);
     setErrorMsg(null);
     try {
-      const res = await fetch("/api/checkout/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      let res: Response | null = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          res = await fetch("/api/checkout/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          break;
+        } catch (netErr) {
+          if (attempt === 1) throw netErr;
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+      if (!res) throw new Error("Network error");
       const data = await res.json();
       if (!res.ok || !data.verified) {
         setErrorMsg(data.error || "Payment verification failed.");
@@ -181,7 +215,9 @@ export default function CheckoutPage() {
         )}`
       );
     } catch {
-      setErrorMsg("Error verifying payment. Please contact support.");
+      setErrorMsg(
+        `Network error verifying payment for Order ${payload.orderId}. If amount was debited, your order will be processed automatically.`
+      );
       setSubmitting(false);
     }
   }
@@ -194,6 +230,12 @@ export default function CheckoutPage() {
     setErrorMsg(null);
 
     try {
+      const cleanPhone = form.phone
+        .replace(/\D/g, "")
+        .replace(/^91(?=[6-9][0-9]{9}$)/, "")
+        .replace(/^0(?=[6-9][0-9]{9}$)/, "");
+      const cleanPin = form.pincode.replace(/\s+/g, "").trim();
+
       const res = await fetch("/api/checkout/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -202,14 +244,26 @@ export default function CheckoutPage() {
             productId: i.product.id,
             quantity: i.quantity,
           })),
-          customer: form,
+          customer: {
+            ...form,
+            phone: cleanPhone,
+            pincode: cleanPin,
+          },
           paymentMethod: "razorpay",
         }),
       });
 
       const data = await res.json();
       if (!res.ok) {
-        setErrorMsg(data.error || "Checkout failed. Please check your details.");
+        const firstFieldErr =
+          data.details && typeof data.details === "object"
+            ? (Object.values(data.details).flat()[0] as string | undefined)
+            : undefined;
+        setErrorMsg(
+          firstFieldErr ||
+            data.error ||
+            "Checkout failed. Please check your details."
+        );
         setSubmitting(false);
         return;
       }
@@ -223,13 +277,14 @@ export default function CheckoutPage() {
           amountPaise: data.amountPaise,
           customerName: form.name,
           customerEmail: form.email,
-          customerPhone: form.phone,
+          customerPhone: cleanPhone,
         });
         return;
       }
 
-      // Live Razorpay Checkout Modal
-      if (!window.Razorpay) {
+      // Live Razorpay Checkout Modal (ensure script loaded on slow mobile networks)
+      const rzpReady = await ensureRazorpayScript();
+      if (!rzpReady || !window.Razorpay) {
         setErrorMsg(
           "Razorpay Checkout script failed to load. Please refresh and try again."
         );
@@ -372,7 +427,7 @@ export default function CheckoutPage() {
                   required
                   type="tel"
                   inputMode="numeric"
-                  maxLength={10}
+                  maxLength={14}
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="9876543210"

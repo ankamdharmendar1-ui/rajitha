@@ -7,7 +7,11 @@ import {
   updateOrder,
   type OrderRecord,
 } from "@/lib/orders";
-import { verifyRazorpayPaymentSignature } from "@/lib/razorpay";
+import {
+  fetchRazorpayOrderNotes,
+  markRazorpayOrderFulfilled,
+  verifyRazorpayPaymentSignature,
+} from "@/lib/razorpay";
 import {
   checkRateLimit,
   VerifyPaymentSchema,
@@ -55,13 +59,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Idempotency: if already paid and manifested, return existing info
+    // Idempotency: check local state AND Razorpay notes so webhook/verify never double-manifest
     if (existing.paymentStatus === "paid" && existing.shipment) {
       return NextResponse.json({
         verified: true,
         orderId: existing.orderId,
         waybill: existing.shipment.waybill,
         status: existing.shipment.status,
+      });
+    }
+
+    const rzpNotes = await fetchRazorpayOrderNotes(razorpay_order_id);
+    if (rzpNotes?.fulfilled === "true" && rzpNotes.delhiveryWaybill) {
+      return NextResponse.json({
+        verified: true,
+        orderId: existing.orderId,
+        waybill: rzpNotes.delhiveryWaybill,
+        status: "Manifested",
       });
     }
 
@@ -117,6 +131,8 @@ export async function POST(req: NextRequest) {
     } catch (sheetErr) {
       console.error("Google Sheet webhook error:", sheetErr);
     }
+
+    await markRazorpayOrderFulfilled(razorpay_order_id, shipment.waybill);
 
     return NextResponse.json({
       verified: true,

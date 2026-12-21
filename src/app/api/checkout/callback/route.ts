@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import { getOrderById, updateOrder } from "@/lib/orders";
-import { verifyRazorpayPaymentSignature } from "@/lib/razorpay";
+import {
+  fetchRazorpayOrderNotes,
+  markRazorpayOrderFulfilled,
+  verifyRazorpayPaymentSignature,
+} from "@/lib/razorpay";
 import { sendOrderToGoogleSheet } from "@/lib/sheet-webhook";
 
 /**
@@ -45,6 +49,16 @@ export async function POST(req: NextRequest) {
         `${origin}/track?orderId=${encodeURIComponent(
           order.orderId
         )}&waybill=${encodeURIComponent(order.shipment.waybill)}`,
+        303
+      );
+    }
+
+    const rzpNotes = await fetchRazorpayOrderNotes(razorpay_order_id);
+    if (rzpNotes?.fulfilled === "true" && rzpNotes.delhiveryWaybill) {
+      return NextResponse.redirect(
+        `${origin}/track?orderId=${encodeURIComponent(
+          order.orderId
+        )}&waybill=${encodeURIComponent(rzpNotes.delhiveryWaybill)}`,
         303
       );
     }
@@ -101,6 +115,8 @@ export async function POST(req: NextRequest) {
     } catch (sheetErr) {
       console.error("Google Sheet webhook error:", sheetErr);
     }
+
+    await markRazorpayOrderFulfilled(razorpay_order_id, shipment.waybill);
 
     return NextResponse.redirect(
       `${origin}/track?orderId=${encodeURIComponent(
