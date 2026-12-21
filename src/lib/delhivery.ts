@@ -1,21 +1,20 @@
 import crypto from "node:crypto";
 import type { OrderRecord, ShipmentInfo, TrackingScan } from "./orders";
 
-const DELHIVERY_BASE_URL =
-  process.env.DELHIVERY_BASE_URL?.trim() || "https://track.delhivery.com";
-const DELHIVERY_ORIGIN_PIN =
-  process.env.DELHIVERY_ORIGIN_PIN?.trim() || "500092";
-const DELHIVERY_PICKUP_LOCATION =
-  process.env.DELHIVERY_PICKUP_LOCATION?.trim() || "RAJITHA VEGETABLES B2C";
-const DELHIVERY_PICKUP_ADD =
-  process.env.DELHIVERY_PICKUP_ADD?.trim() ||
-  "H No 7-1-117C, Arvinda Enclave Street No. 6, Rajitha Vegetables, Chengicherla";
-const DELHIVERY_PICKUP_CITY =
-  process.env.DELHIVERY_PICKUP_CITY?.trim() || "Hyderabad";
-const DELHIVERY_PICKUP_STATE =
-  process.env.DELHIVERY_PICKUP_STATE?.trim() || "Telangana";
-const DELHIVERY_PICKUP_PHONE =
-  process.env.DELHIVERY_PICKUP_PHONE?.trim() || "9121560613";
+function getDelhiveryConfig() {
+  return {
+    baseUrl: process.env.DELHIVERY_BASE_URL?.trim() || "https://track.delhivery.com",
+    originPin: process.env.DELHIVERY_ORIGIN_PIN?.trim() || "500092",
+    pickupLocation:
+      process.env.DELHIVERY_PICKUP_LOCATION?.trim() || "RAJITHA VEGETABLES B2C",
+    pickupAdd:
+      process.env.DELHIVERY_PICKUP_ADD?.trim() ||
+      "H No 7-1-117C, Arvinda Enclave Street No. 6, Rajitha Vegetables, Chengicherla",
+    pickupCity: process.env.DELHIVERY_PICKUP_CITY?.trim() || "Hyderabad",
+    pickupState: process.env.DELHIVERY_PICKUP_STATE?.trim() || "Telangana",
+    pickupPhone: process.env.DELHIVERY_PICKUP_PHONE?.trim() || "9121560613",
+  };
+}
 
 export function isDelhiveryLiveConfigured(): boolean {
   return Boolean(process.env.DELHIVERY_API_TOKEN?.trim());
@@ -71,8 +70,9 @@ export async function checkPincodeServiceability(
     };
   }
 
+  const cfg = getDelhiveryConfig();
   const token = process.env.DELHIVERY_API_TOKEN!.trim();
-  const url = `${DELHIVERY_BASE_URL}/c/api/pin-codes/json/?filter_codes=${encodeURIComponent(
+  const url = `${cfg.baseUrl}/c/api/pin-codes/json/?filter_codes=${encodeURIComponent(
     pincode
   )}`;
 
@@ -146,6 +146,8 @@ export async function createDelhiveryShipment(
   const estimatedDelivery = computeEstimatedDate(days);
   const nowIso = new Date().toISOString();
 
+  const cfg = getDelhiveryConfig();
+
   if (!isDelhiveryLiveConfigured()) {
     const waybill = `DLV${Date.now().toString().slice(-6)}${crypto
       .randomInt(1000, 9999)
@@ -154,7 +156,7 @@ export async function createDelhiveryShipment(
     const initialScans: TrackingScan[] = [
       {
         status: "Manifested",
-        location: `${DELHIVERY_PICKUP_LOCATION} (${DELHIVERY_ORIGIN_PIN})`,
+        location: `${cfg.pickupLocation} (${cfg.originPin})`,
         timestamp: nowIso,
         instructions:
           "Shipment manifested with Delhivery One. Awaiting courier pickup.",
@@ -167,7 +169,7 @@ export async function createDelhiveryShipment(
       waybill,
       status: "Manifested",
       estimatedDelivery,
-      originPin: DELHIVERY_ORIGIN_PIN,
+      originPin: cfg.originPin,
       destinationPin: order.customer.pincode,
       trackingUrl: `https://www.delhivery.com/track/package/${waybill}`,
       scans: initialScans,
@@ -201,26 +203,26 @@ export async function createDelhiveryShipment(
     shipment_width: dims.width,
     shipment_height: dims.height,
     shipping_mode: "Surface",
-    return_pin: DELHIVERY_ORIGIN_PIN,
-    return_city: DELHIVERY_PICKUP_CITY,
-    return_state: DELHIVERY_PICKUP_STATE,
+    return_pin: cfg.originPin,
+    return_city: cfg.pickupCity,
+    return_state: cfg.pickupState,
     return_country: "India",
-    return_add: DELHIVERY_PICKUP_ADD,
-    return_phone: DELHIVERY_PICKUP_PHONE,
+    return_add: cfg.pickupAdd,
+    return_phone: cfg.pickupPhone,
     seller_name: "Rajitha's Kitchen",
-    seller_add: `${DELHIVERY_PICKUP_ADD}, ${DELHIVERY_PICKUP_CITY}, ${DELHIVERY_PICKUP_STATE}, India ${DELHIVERY_ORIGIN_PIN}`,
+    seller_add: `${cfg.pickupAdd}, ${cfg.pickupCity}, ${cfg.pickupState}, India ${cfg.originPin}`,
   };
 
   const payload: Record<string, unknown> = {
     shipments: [shipmentPayload],
     pickup_location: {
-      name: DELHIVERY_PICKUP_LOCATION,
-      add: DELHIVERY_PICKUP_ADD,
-      city: DELHIVERY_PICKUP_CITY,
-      state: DELHIVERY_PICKUP_STATE,
-      pin: DELHIVERY_ORIGIN_PIN,
+      name: cfg.pickupLocation,
+      add: cfg.pickupAdd,
+      city: cfg.pickupCity,
+      state: cfg.pickupState,
+      pin: cfg.originPin,
       country: "India",
-      phone: DELHIVERY_PICKUP_PHONE,
+      phone: cfg.pickupPhone,
     },
   };
 
@@ -229,7 +231,7 @@ export async function createDelhiveryShipment(
     data: JSON.stringify(payload),
   });
 
-  const res = await fetch(`${DELHIVERY_BASE_URL}/api/cmu/create.json`, {
+  const res = await fetch(`${cfg.baseUrl}/api/cmu/create.json`, {
     method: "POST",
     headers: {
       Authorization: `Token ${token}`,
@@ -239,7 +241,8 @@ export async function createDelhiveryShipment(
     body: formBody.toString(),
   });
 
-  const result = (await res.json()) as {
+  const rawText = await res.text();
+  let result: {
     success?: boolean;
     packages?: Array<{
       waybill?: string;
@@ -248,13 +251,18 @@ export async function createDelhiveryShipment(
     }>;
     rmk?: string;
   };
+  try {
+    result = JSON.parse(rawText);
+  } catch {
+    throw new Error(`Delhivery HTTP ${res.status}: ${rawText.slice(0, 120)}`);
+  }
 
   const pkg = result.packages?.[0];
   if (!res.ok || !result.success || !pkg?.waybill) {
     throw new Error(
       result.rmk ||
         pkg?.remarks?.join(", ") ||
-        "Delhivery One shipment creation failed"
+        `Delhivery HTTP ${res.status} shipment creation failed`
     );
   }
 
@@ -264,13 +272,13 @@ export async function createDelhiveryShipment(
     waybill: pkg.waybill,
     status: "Manifested",
     estimatedDelivery,
-    originPin: DELHIVERY_ORIGIN_PIN,
+    originPin: cfg.originPin,
     destinationPin: order.customer.pincode,
     trackingUrl: `https://www.delhivery.com/track/package/${pkg.waybill}`,
     scans: [
       {
         status: pkg.status || "Manifested",
-        location: `${DELHIVERY_PICKUP_LOCATION} (${DELHIVERY_ORIGIN_PIN})`,
+        location: `${cfg.pickupLocation} (${cfg.originPin})`,
         timestamp: nowIso,
         instructions: "Order manifested on Delhivery One.",
       },
@@ -290,8 +298,9 @@ export async function trackDelhiveryShipment(
     return storedShipment;
   }
 
+  const cfg = getDelhiveryConfig();
   const token = process.env.DELHIVERY_API_TOKEN!.trim();
-  const url = `${DELHIVERY_BASE_URL}/api/v1/packages/json/?waybill=${encodeURIComponent(
+  const url = `${cfg.baseUrl}/api/v1/packages/json/?waybill=${encodeURIComponent(
     waybill
   )}`;
 
@@ -358,7 +367,7 @@ export async function trackDelhiveryShipment(
     waybill,
     status: normalizedStatus,
     estimatedDelivery: storedShipment?.estimatedDelivery || "In Transit",
-    originPin: storedShipment?.originPin || DELHIVERY_ORIGIN_PIN,
+    originPin: storedShipment?.originPin || cfg.originPin,
     destinationPin: storedShipment?.destinationPin || "",
     trackingUrl: `https://www.delhivery.com/track/package/${waybill}`,
     scans,

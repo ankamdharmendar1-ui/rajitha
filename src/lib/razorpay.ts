@@ -21,6 +21,7 @@ export async function createRazorpayOrder(params: {
   amountInr: number;
   receiptOrderId: string;
   customerEmail: string;
+  notes?: Record<string, string>;
 }): Promise<{
   razorpayOrderId: string;
   amountPaise: number;
@@ -56,6 +57,7 @@ export async function createRazorpayOrder(params: {
     notes: {
       storeOrderId: params.receiptOrderId,
       customerEmail: params.customerEmail,
+      ...(params.notes ?? {}),
     },
   });
 
@@ -66,6 +68,30 @@ export async function createRazorpayOrder(params: {
     mode: "live",
     keyId: getRazorpayPublicKey(),
   };
+}
+
+export async function fetchRazorpayOrderNotes(
+  razorpayOrderId: string
+): Promise<Record<string, string> | null> {
+  if (!isRazorpayLiveConfigured() || !razorpayOrderId) return null;
+  const keyId = process.env.RAZORPAY_KEY_ID!.trim();
+  const keySecret = process.env.RAZORPAY_KEY_SECRET!.trim();
+  const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+
+  const res = await fetch(
+    `https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpayOrderId)}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Basic ${auth}`,
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    }
+  );
+  if (!res.ok) return null;
+  const data = (await res.json()) as { notes?: Record<string, string> };
+  return data.notes ?? null;
 }
 
 export function verifyRazorpayPaymentSignature(params: {

@@ -1,8 +1,86 @@
 import { NextRequest, NextResponse } from "next/server";
+import { calculateParcelDimensionsCm, getProductById } from "@/lib/catalog";
 import { createDelhiveryShipment } from "@/lib/delhivery";
-import { getOrderByRazorpayOrderId, updateOrder } from "@/lib/orders";
+import {
+  getOrderByRazorpayOrderId,
+  saveOrder,
+  updateOrder,
+  type OrderItem,
+  type OrderRecord,
+} from "@/lib/orders";
+import { fetchRazorpayOrderNotes } from "@/lib/razorpay";
 import { verifyHmacSha256 } from "@/lib/security";
 import { sendOrderToGoogleSheet } from "@/lib/sheet-webhook";
+
+async function recoverOrderFromRazorpay(
+  razorpayOrderId: string
+): Promise<OrderRecord | null> {
+  const notes = await fetchRazorpayOrderNotes(razorpayOrderId);
+  if (!notes?.storeOrderId || !notes.customerName || !notes.pincode) {
+    return null;
+  }
+
+  const orderItems: OrderItem[] = [];
+  for (const part of (notes.itemsCompact || "").split(",")) {
+    const [productId, qtyStr] = part.split(":");
+    const product = productId ? getProductById(productId) : undefined;
+    const quantity = Math.max(1, Number(qtyStr) || 1);
+    if (product) {
+      orderItems.push({
+        productId: product.id,
+        sku: product.sku,
+        name: product.name,
+        priceInr: product.priceInr,
+        quantity,
+        weightGrams: product.weightGrams,
+      });
+    }
+  }
+
+  const [subStr, shipStr, totStr, wtStr] = (notes.totals || "").split("|");
+  const subtotalInr =
+    Number(subStr) ||
+    orderItems.reduce((s, i) => s + i.priceInr * i.quantity, 0);
+  const shippingInr = Number(shipStr) || 0;
+  const totalInr = Number(totStr) || subtotalInr + shippingInr;
+  const totalWeightGrams =
+    Number(wtStr) ||
+    orderItems.reduce((s, i) => s + i.weightGrams * i.quantity, 0) ||
+    250;
+
+  const now = new Date().toISOString();
+  const recovered: OrderRecord = {
+    orderId: notes.storeOrderId,
+    createdAt: now,
+    updatedAt: now,
+    items: orderItems,
+    subtotalInr,
+    shippingInr,
+    totalInr,
+    totalWeightGrams,
+    dimensionsCm: calculateParcelDimensionsCm(totalWeightGrams),
+    paymentMethod: "razorpay",
+    paymentStatus: "pending",
+    integrationMode: "live",
+    razorpayOrderId,
+    customer: {
+      name: notes.customerName,
+      email:
+        notes.customerEmail && notes.customerEmail !== "Not provided"
+          ? notes.customerEmail
+          : "",
+      phone: notes.customerPhone || "",
+      addressLine1: notes.address1 || "",
+      addressLine2: notes.address2 || "",
+      city: notes.city || "",
+      state: notes.state || "",
+      pincode: notes.pincode,
+    },
+  };
+
+  await saveOrder(recovered);
+  return recovered;
+}
 
 export async function POST(req: NextRequest) {
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET?.trim();
@@ -42,7 +120,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    const order = await getOrderByRazorpayOrderId(razorpayOrderId);
+    const order =
+      (await getOrderByRazorpayOrderId(razorpayOrderId)) ??
+      (await recoverOrderFromRazorpay(razorpayOrderId));
     if (!order) {
       return NextResponse.json({ received: true });
     }

@@ -81,11 +81,27 @@ export async function POST(req: NextRequest) {
 
     const now = new Date().toISOString();
 
-    // 4. Create Razorpay Order
+    // 4. Create Razorpay Order (include compact backup in notes for webhook recovery)
+    const itemsCompact = orderItems
+      .map((i) => `${i.productId}:${i.quantity}`)
+      .join(",")
+      .slice(0, 250);
+
     const rzpOrder = await createRazorpayOrder({
       amountInr: totalInr,
       receiptOrderId: orderId,
       customerEmail: customer.email || "Not provided",
+      notes: {
+        customerName: customer.name.slice(0, 250),
+        customerPhone: customer.phone.slice(0, 32),
+        address1: customer.addressLine1.slice(0, 250),
+        address2: customer.addressLine2.slice(0, 250),
+        city: customer.city.slice(0, 100),
+        state: customer.state.slice(0, 100),
+        pincode: customer.pincode.slice(0, 16),
+        itemsCompact,
+        totals: `${subtotalInr}|${shippingInr}|${totalInr}|${totalWeightGrams}`,
+      },
     });
 
     const pendingOrder: OrderRecord = {
