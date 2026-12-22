@@ -31,9 +31,9 @@ const FEATURED_COLLECTIONS = [
     id: "podi",
     category: "Karam Podi" as const,
     title: "Karam Podi",
-    subtitle: "Authentic Andhra Spice",
+    subtitle: "Authentic Karam Podi",
     logoSrc: "/products/karvepaaku-podi.jpg",
-    badge: "Free Delivery TS/AP",
+    badge: "Free Delivery TG/AP",
   },
   {
     id: "laddu",
@@ -430,7 +430,7 @@ function ProductCard({
           {isFreeDelivery && (
             <p className="mb-1 inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-emerald-700">
               <Truck className="h-3 w-3 shrink-0" />
-              Free Shipping
+              Free Shipping (TG &amp; AP)
             </p>
           )}
           <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5">

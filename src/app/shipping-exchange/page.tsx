@@ -36,7 +36,7 @@ export default function ShippingExchangePage() {
           </h2>
           <p className="mt-2">
             We offer <strong>Free Surface Delivery</strong> across{" "}
-            <strong>Telangana &amp; Andhra Pradesh</strong> on all Garam Podi
+            <strong>Telangana &amp; Andhra Pradesh</strong> on all Karam Podi
             &amp; Ginger Garlic Paste orders (orders containing only Dhaniya or
             Turmeric Powder carry a ₹45 delivery fee in TS &amp; AP). Delivery
             to <strong>Karnataka &amp; Tamil Nadu</strong> is ₹50, and{" "}

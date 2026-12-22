@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const routes = [
     { path: "/", changeFrequency: "weekly" as const, priority: 1 },
+    { path: "/about", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/checkout", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/track", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/terms", changeFrequency: "yearly" as const, priority: 0.5 },
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.5,
     },
+    { path: "/disclaimer", changeFrequency: "yearly" as const, priority: 0.5 },
     { path: "/contact", changeFrequency: "yearly" as const, priority: 0.6 },
   ];
 

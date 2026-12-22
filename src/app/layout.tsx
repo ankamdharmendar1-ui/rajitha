@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Rajitha's Kitchen",
   },
   description:
-    "Shop authentic homemade Karvepaaku Karam Podi, Idli Karam Podi, pure Ginger Garlic Paste, Dhaniya Powder & Turmeric Powder from Rajitha's Kitchen (Rajitha Kitchen), Hyderabad. Free pan-India delivery.",
+    "Shop authentic homemade Karvepaaku Karam Podi, Idli Karam Podi, pure Ginger Garlic Paste, Dhaniya Powder & Turmeric Powder from Rajitha's Kitchen (Rajitha Kitchen), Hyderabad. Free delivery in Telangana & AP.",
   keywords: [
     "Rajitha Kitchen",
     "Rajitha's Kitchen",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rajitha's Kitchen (Rajitha Kitchen) | Homemade Podi & Pastes",
     description:
-      "100% homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & fresh Spice Powders from Rajitha's Kitchen, Hyderabad. Free pan-India delivery.",
+      "100% homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & fresh Spice Powders from Rajitha's Kitchen, Hyderabad. Free delivery in Telangana & AP.",
     url: SITE_URL,
     siteName: "Rajitha's Kitchen",
     locale: "en_IN",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rajitha's Kitchen (Rajitha Kitchen) | Homemade Podi & Pastes",
     description:
-      "Fresh homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & Spice Powders. Free delivery across India.",
+      "Fresh homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & Spice Powders. Free delivery in Telangana & AP.",
     images: ["/products/karvepaaku-podi.jpg"],
   },
 };
@@ -95,9 +95,11 @@ const structuredData = {
       email: "contact@rajithakitchen.store",
       telephone: "+919121560613",
       description:
-        "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free pan-India delivery.",
+        "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free delivery across Telangana & Andhra Pradesh (₹50 in Karnataka & Tamil Nadu, ₹100 across the rest of India).",
       address: {
         "@type": "PostalAddress",
+        streetAddress:
+          "H No 7-1-117C, Arvinda Enclave Street No. 6, Rajitha Vegetables, Chengicherla",
         addressLocality: "Hyderabad",
         addressRegion: "Telangana",
         postalCode: "500092",
@@ -163,6 +165,9 @@ export default function RootLayout({
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
               <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-3">
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium tracking-wide uppercase text-[11px] text-emerald-100">
+                  <Link href="/about" className="hover:text-white transition-colors">
+                    About Us
+                  </Link>
                   <Link href="/terms" className="hover:text-white transition-colors">
                     Terms &amp; Conditions
                   </Link>
@@ -181,24 +186,37 @@ export default function RootLayout({
                   >
                     Shipping &amp; Exchange
                   </Link>
+                  <Link href="/disclaimer" className="hover:text-white transition-colors">
+                    Disclaimer
+                  </Link>
                   <Link href="/contact" className="hover:text-white transition-colors">
                     Contact Us
                   </Link>
                 </div>
-                <a
-                  href="mailto:contact@rajithakitchen.store"
-                  className="font-medium text-emerald-200 hover:text-white hover:underline"
-                >
-                  contact@rajithakitchen.store
-                </a>
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-emerald-200">
+                  <a
+                    href="tel:+919121560613"
+                    className="font-medium hover:text-white hover:underline"
+                  >
+                    +91 9121560613
+                  </a>
+                  <span aria-hidden="true">•</span>
+                  <a
+                    href="mailto:contact@rajithakitchen.store"
+                    className="font-medium hover:text-white hover:underline"
+                  >
+                    contact@rajithakitchen.store
+                  </a>
+                </div>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-emerald-900 pt-5 text-emerald-200/80">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-emerald-900 pt-5 text-emerald-200/80 text-center sm:text-left">
                 <p>
                   © {new Date().getFullYear()} Rajitha&apos;s Kitchen. Payments
                   secured by Razorpay • Delhivery Surface Shipping.
                 </p>
                 <p className="text-emerald-100 font-medium">
-                  FSSAI Lic. No.: 23626010000212 • Hyderabad – 500092
+                  H No 7-1-117C, Arvinda Enclave Street No. 6, Chengicherla,
+                  Hyderabad, Telangana – 500092 • FSSAI: 23626010000212
                 </p>
               </div>
             </div>
