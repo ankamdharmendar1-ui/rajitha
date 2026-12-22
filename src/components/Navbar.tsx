@@ -8,7 +8,7 @@ export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-emerald-100 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-emerald-100 bg-white">
       <div className="bg-emerald-950 py-1.5 overflow-hidden text-[10px] sm:text-[11px] font-medium tracking-[0.14em] uppercase text-emerald-50">
         <div className="flex w-max whitespace-nowrap animate-marquee-ltr">
           {[0, 1, 2, 3].map((i) => (

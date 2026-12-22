@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import type { Product } from "@/lib/catalog";
+import { trackStoreEvent } from "@/lib/track-client";
 
 export function ProductAddButton({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -12,12 +13,14 @@ export function ProductAddButton({ product }: { product: Product }) {
   const [justAdded, setJustAdded] = useState(false);
 
   function handleAdd() {
+    trackStoreEvent("add_to_cart", product.name);
     addItem(product, 1);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1200);
   }
 
   function handleBuyNow() {
+    trackStoreEvent("buy_now", product.name);
     addItem(product, 1, false);
     router.push("/checkout");
   }

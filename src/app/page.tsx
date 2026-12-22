@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
 import { PRODUCTS, type Product } from "@/lib/catalog";
+import { trackStoreEvent } from "@/lib/track-client";
 
 type SelectedCollection =
   | "All"
@@ -75,6 +76,10 @@ export default function HomePage() {
     useState<SelectedCollection>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
+  useEffect(() => {
+    trackStoreEvent("page_view", "home");
+  }, []);
+
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
       selectedCategory === "All" ||
@@ -103,9 +108,11 @@ export default function HomePage() {
                 <button
                   key={col.id}
                   type="button"
-                  onClick={() =>
-                    setSelectedCategory(isSelected ? "All" : col.category)
-                  }
+                  onClick={() => {
+                    const next = isSelected ? "All" : col.category;
+                    setSelectedCategory(next);
+                    trackStoreEvent("category_click", col.title);
+                  }}
                   className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
                 >
                   <div
@@ -152,10 +159,10 @@ export default function HomePage() {
       {/* Small Horizontal Left-to-Right Kitchen Videos */}
       <section
         aria-label="Rajitha's Kitchen preparation videos"
-        className="border-b border-emerald-100 bg-white py-3 sm:py-4 overflow-hidden"
+        className="border-b border-emerald-100 bg-white py-3 sm:py-4 overflow-hidden touch-pan-y"
       >
-        <div className="relative w-full overflow-x-auto no-scrollbar">
-          <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+        <div className="relative w-full overflow-hidden">
+          <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused]">
             {[...KITCHEN_VIDEOS, ...KITCHEN_VIDEOS].map((video, idx) => (
               <KitchenVideoCard
                 key={`kitchen-video-${idx}`}
@@ -253,8 +260,8 @@ export default function HomePage() {
           </span>
         </div>
 
-        <div className="relative w-full overflow-x-auto no-scrollbar">
-          <div className="flex w-max items-center gap-3 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused] active:[animation-play-state:paused]">
+        <div className="relative w-full overflow-hidden touch-pan-y">
+          <div className="flex w-max items-center gap-3 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused]">
             {[...CUSTOMER_REVIEW_IMAGES, ...CUSTOMER_REVIEW_IMAGES].map(
               (review, idx) => (
                 <div
@@ -331,7 +338,7 @@ function KitchenVideoCard({ src, label }: { src: string; label: string }) {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-label={label}
         className="h-full w-full object-cover"
       />
@@ -375,6 +382,7 @@ function ProductCard({
 
         <Link
           href={`/products/${product.slug}`}
+          onClick={() => trackStoreEvent("product_click", product.name)}
           className="block h-full w-full"
         >
           <img
@@ -444,7 +452,10 @@ function ProductCard({
         {/* High-Converting CTA */}
         <button
           type="button"
-          onClick={handleAddClick}
+          onClick={() => {
+            trackStoreEvent("add_to_cart", product.name);
+            handleAddClick();
+          }}
           className={`mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg px-2.5 py-2.5 sm:px-3 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white transition-colors cursor-pointer active:scale-[0.98] ${
             justAdded
               ? "bg-emerald-600 hover:bg-emerald-700"

@@ -18,6 +18,7 @@ import {
   ALL_INDIA_STATES,
   getCitySuggestions,
 } from "@/lib/india-locations";
+import { trackStoreEvent } from "@/lib/track-client";
 
 declare global {
   interface Window {
@@ -226,6 +227,7 @@ export default function CheckoutPage() {
     e.preventDefault();
     if (items.length === 0) return;
 
+    trackStoreEvent("checkout_start", `${items.length} items`);
     setSubmitting(true);
     setErrorMsg(null);
 

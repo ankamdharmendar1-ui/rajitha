@@ -67,6 +67,8 @@ body {
 
 .animate-marquee-ltr {
   animation: marquee-ltr 40s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .no-scrollbar::-webkit-scrollbar {
