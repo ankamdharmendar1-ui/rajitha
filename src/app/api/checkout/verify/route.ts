@@ -59,6 +59,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Always verify Razorpay HMAC-SHA256 signature BEFORE checking fulfillment cache
+    const isValid = verifyRazorpayPaymentSignature({
+      razorpayOrderId: razorpay_order_id,
+      razorpayPaymentId: razorpay_payment_id,
+      razorpaySignature: razorpay_signature,
+      integrationMode: existing.integrationMode,
+    });
+
+    if (!isValid) {
+      await updateOrder(orderId, (current) => ({
+        ...current,
+        paymentStatus: "failed",
+      }));
+      return NextResponse.json(
+        { error: "Payment signature verification failed." },
+        { status: 400 }
+      );
+    }
+
     // Idempotency: check local state AND Razorpay notes so webhook/verify never double-manifest
     if (existing.paymentStatus === "paid" && existing.shipment) {
       return NextResponse.json({
@@ -77,24 +96,6 @@ export async function POST(req: NextRequest) {
         waybill: rzpNotes.delhiveryWaybill,
         status: "Manifested",
       });
-    }
-
-    const isValid = verifyRazorpayPaymentSignature({
-      razorpayOrderId: razorpay_order_id,
-      razorpayPaymentId: razorpay_payment_id,
-      razorpaySignature: razorpay_signature,
-      integrationMode: existing.integrationMode,
-    });
-
-    if (!isValid) {
-      await updateOrder(orderId, (current) => ({
-        ...current,
-        paymentStatus: "failed",
-      }));
-      return NextResponse.json(
-        { error: "Payment signature verification failed." },
-        { status: 400 }
-      );
     }
 
     // Manifest shipment on Delhivery One after verified payment

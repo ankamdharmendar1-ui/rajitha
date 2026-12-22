@@ -17,6 +17,20 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  if (orderId && !/^ORD-[A-Za-z0-9-]{4,32}$/.test(orderId)) {
+    return NextResponse.json(
+      { error: "Invalid Order ID format." },
+      { status: 400 }
+    );
+  }
+
+  if (waybill && !/^[A-Za-z0-9_-]{4,40}$/.test(waybill)) {
+    return NextResponse.json(
+      { error: "Invalid Tracking ID / AWB format." },
+      { status: 400 }
+    );
+  }
+
   const order = orderId
     ? await getOrderById(orderId)
     : waybill

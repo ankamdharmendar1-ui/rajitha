@@ -44,25 +44,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (order.paymentStatus === "paid" && order.shipment) {
-      return NextResponse.redirect(
-        `${origin}/track?orderId=${encodeURIComponent(
-          order.orderId
-        )}&waybill=${encodeURIComponent(order.shipment.waybill)}`,
-        303
-      );
-    }
-
-    const rzpNotes = await fetchRazorpayOrderNotes(razorpay_order_id);
-    if (rzpNotes?.fulfilled === "true" && rzpNotes.delhiveryWaybill) {
-      return NextResponse.redirect(
-        `${origin}/track?orderId=${encodeURIComponent(
-          order.orderId
-        )}&waybill=${encodeURIComponent(rzpNotes.delhiveryWaybill)}`,
-        303
-      );
-    }
-
+    // Always verify Razorpay signature BEFORE returning cached fulfillment
     const isValid = verifyRazorpayPaymentSignature({
       razorpayOrderId: razorpay_order_id,
       razorpayPaymentId: razorpay_payment_id,
@@ -79,6 +61,25 @@ export async function POST(req: NextRequest) {
         `${origin}/checkout?error=${encodeURIComponent(
           "Payment signature verification failed."
         )}`,
+        303
+      );
+    }
+
+    if (order.paymentStatus === "paid" && order.shipment) {
+      return NextResponse.redirect(
+        `${origin}/track?orderId=${encodeURIComponent(
+          order.orderId
+        )}&waybill=${encodeURIComponent(order.shipment.waybill)}`,
+        303
+      );
+    }
+
+    const rzpNotes = await fetchRazorpayOrderNotes(razorpay_order_id);
+    if (rzpNotes?.fulfilled === "true" && rzpNotes.delhiveryWaybill) {
+      return NextResponse.redirect(
+        `${origin}/track?orderId=${encodeURIComponent(
+          order.orderId
+        )}&waybill=${encodeURIComponent(rzpNotes.delhiveryWaybill)}`,
         303
       );
     }

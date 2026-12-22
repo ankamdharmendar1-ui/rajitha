@@ -3,6 +3,7 @@ import { isAuthorizedAdminRequest } from "@/lib/admin-auth";
 import { getAnalyticsSnapshot } from "@/lib/analytics";
 import { PRODUCTS } from "@/lib/catalog";
 import { isRazorpayLiveConfigured } from "@/lib/razorpay";
+import { checkRateLimit } from "@/lib/security";
 
 interface RzpOrderEntity {
   id: string;
@@ -26,6 +27,9 @@ interface RzpPaymentEntity {
 }
 
 export async function GET(req: NextRequest) {
+  const rateLimited = checkRateLimit(req, "admin_metrics", 20, 60_000);
+  if (rateLimited) return rateLimited;
+
   const keyParam = req.nextUrl.searchParams.get("key");
   const authorized = await isAuthorizedAdminRequest(keyParam);
   if (!authorized) {
@@ -166,29 +170,36 @@ export async function GET(req: NextRequest) {
     };
   });
 
-  return NextResponse.json({
-    razorpayConnected,
-    kpis: {
-      totalRevenueInr,
-      paidOrdersCount: paidOrders.length,
-      totalAttemptsCount: orders.length,
-      avgOrderValueInr,
-      manifestedCount,
-      pageViews: analytics.pageViews,
-      totalProductClicks: analytics.totalProductClicks,
-      totalClicks: analytics.totalClicks,
-      addToCartCount: analytics.addToCartCount,
-      buyNowCount: analytics.buyNowCount,
-      checkoutStartCount: analytics.checkoutStartCount,
+  return NextResponse.json(
+    {
+      razorpayConnected,
+      kpis: {
+        totalRevenueInr,
+        paidOrdersCount: paidOrders.length,
+        totalAttemptsCount: orders.length,
+        avgOrderValueInr,
+        manifestedCount,
+        pageViews: analytics.pageViews,
+        totalProductClicks: analytics.totalProductClicks,
+        totalClicks: analytics.totalClicks,
+        addToCartCount: analytics.addToCartCount,
+        buyNowCount: analytics.buyNowCount,
+        checkoutStartCount: analytics.checkoutStartCount,
+      },
+      dailySales: Array.from(dailyMap.values()),
+      topProducts,
+      methodCounts,
+      stateCounts,
+      categoryClicks: analytics.categoryClicks,
+      productClicks: analytics.productClicks,
+      recentEvents: analytics.recentEvents.slice(0, 15),
+      recentOrders,
+      generatedAt: new Date().toISOString(),
     },
-    dailySales: Array.from(dailyMap.values()),
-    topProducts,
-    methodCounts,
-    stateCounts,
-    categoryClicks: analytics.categoryClicks,
-    productClicks: analytics.productClicks,
-    recentEvents: analytics.recentEvents.slice(0, 15),
-    recentOrders,
-    generatedAt: new Date().toISOString(),
-  });
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate, private",
+      },
+    }
+  );
 }

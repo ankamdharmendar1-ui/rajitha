@@ -51,6 +51,7 @@ export async function sendOrderToGoogleSheet(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(8000),
   });
 
   const responseText = await res.text();
