@@ -104,6 +104,11 @@ export async function markRazorpayOrderFulfilled(
     const keySecret = process.env.RAZORPAY_KEY_SECRET!.trim();
     const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
 
+    // Fetch existing notes so PATCH merges cleanly without wiping customer/items notes
+    const existingNotes = (await fetchRazorpayOrderNotes(razorpayOrderId)) ?? {};
+    const isRealWaybill =
+      Boolean(waybill) && !waybill.startsWith("MANUAL_CHECK");
+
     await fetch(
       `https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpayOrderId)}`,
       {
@@ -115,7 +120,8 @@ export async function markRazorpayOrderFulfilled(
         },
         body: JSON.stringify({
           notes: {
-            fulfilled: "true",
+            ...existingNotes,
+            fulfilled: isRealWaybill ? "true" : "manual_check",
             delhiveryWaybill: waybill.slice(0, 200),
           },
         }),

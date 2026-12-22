@@ -411,6 +411,7 @@ function ProductCard({
         <h2 className="mt-1 text-xs sm:text-[15px] font-bold leading-snug text-slate-900 line-clamp-2">
           <Link
             href={`/products/${product.slug}`}
+            onClick={() => trackStoreEvent("product_click", product.name)}
             className="hover:text-blue-700 transition-colors"
           >
             {product.name}

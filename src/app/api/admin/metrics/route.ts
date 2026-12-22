@@ -91,17 +91,24 @@ export async function GET(req: NextRequest) {
     methodCounts[m] = (methodCounts[m] ?? 0) + 1;
   }
 
-  // Daily revenue (last 7 days)
+  // Daily revenue (last 7 days in IST / Asia/Kolkata)
   const dailyMap = new Map<string, { date: string; revenue: number; orders: number }>();
   for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const key = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
+    const key = d.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      timeZone: "Asia/Kolkata",
+    });
     dailyMap.set(key, { date: key, revenue: 0, orders: 0 });
   }
   for (const o of paidOrders) {
     const d = new Date(o.created_at * 1000);
-    const key = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    const key = d.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      timeZone: "Asia/Kolkata",
+    });
     const entry = dailyMap.get(key);
     if (entry) {
       entry.revenue += Math.round((o.amount_paid || o.amount) / 100);
@@ -167,7 +174,8 @@ export async function GET(req: NextRequest) {
       totalAttemptsCount: orders.length,
       avgOrderValueInr,
       manifestedCount,
-      totalPageViews: analytics.totalPageViews,
+      pageViews: analytics.pageViews,
+      totalProductClicks: analytics.totalProductClicks,
       totalClicks: analytics.totalClicks,
       addToCartCount: analytics.addToCartCount,
       buyNowCount: analytics.buyNowCount,

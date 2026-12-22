@@ -119,10 +119,17 @@ export async function POST(req: NextRequest) {
             order_id?: string;
           };
         };
+        order?: {
+          entity?: {
+            id?: string;
+          };
+        };
       };
     };
 
-    const razorpayOrderId = event.payload?.payment?.entity?.order_id;
+    const razorpayOrderId =
+      event.payload?.payment?.entity?.order_id ||
+      event.payload?.order?.entity?.id;
     const razorpayPaymentId = event.payload?.payment?.entity?.id;
     if (!razorpayOrderId) {
       return NextResponse.json({ received: true });

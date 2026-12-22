@@ -2,7 +2,7 @@
 
 import { ShoppingCart, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import type { Product } from "@/lib/catalog";
 import { trackStoreEvent } from "@/lib/track-client";
@@ -11,6 +11,10 @@ export function ProductAddButton({ product }: { product: Product }) {
   const { addItem } = useCart();
   const router = useRouter();
   const [justAdded, setJustAdded] = useState(false);
+
+  useEffect(() => {
+    trackStoreEvent("product_click", product.name);
+  }, [product.name]);
 
   function handleAdd() {
     trackStoreEvent("add_to_cart", product.name);
