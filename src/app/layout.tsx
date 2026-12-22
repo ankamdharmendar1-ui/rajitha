@@ -98,8 +98,7 @@ const structuredData = {
         "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free delivery across Telangana & Andhra Pradesh (₹50 in Karnataka & Tamil Nadu, ₹100 across the rest of India).",
       address: {
         "@type": "PostalAddress",
-        streetAddress:
-          "H No 7-1-117C, Arvinda Enclave Street No. 6, Rajitha Vegetables, Chengicherla",
+        streetAddress: "Chengicherla",
         addressLocality: "Hyderabad",
         addressRegion: "Telangana",
         postalCode: "500092",
@@ -215,8 +214,7 @@ export default function RootLayout({
                   secured by Razorpay • Delhivery Surface Shipping.
                 </p>
                 <p className="text-emerald-100 font-medium">
-                  H No 7-1-117C, Arvinda Enclave Street No. 6, Chengicherla,
-                  Hyderabad, Telangana – 500092 • FSSAI: 23626010000212
+                  Chengicherla, Hyderabad, Telangana 500092 • FSSAI: 23626010000212
                 </p>
               </div>
             </div>

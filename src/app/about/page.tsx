@@ -47,9 +47,8 @@ export default function AboutPage() {
           </div>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             We operate in compliance with Indian food safety standards under{" "}
-            <strong>FSSAI Lic. No.: 23626010000212</strong> from our registered
-            facility at H No 7-1-117C, Arvinda Enclave Street No. 6,
-            Chengicherla, Hyderabad – 500092.
+            <strong>FSSAI Lic. No.: 23626010000212</strong> from our kitchen in
+            Chengicherla, Hyderabad, Telangana 500092.
           </p>
         </div>
 

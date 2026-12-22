@@ -58,9 +58,7 @@ export default function ContactPage() {
           <p className="mt-2 text-sm leading-relaxed text-slate-700">
             <strong>Rajitha&apos;s Kitchen (Rajitha Vegetables)</strong>
             <br />
-            H No 7-1-117C, Arvinda Enclave Street No. 6, Chengicherla
-            <br />
-            Hyderabad, Telangana – 500092, India
+            Chengicherla, Hyderabad, Telangana 500092, India
             <br />
             <span className="mt-1 inline-block font-medium text-slate-800">
               FSSAI Lic. No.: 23626010000212
