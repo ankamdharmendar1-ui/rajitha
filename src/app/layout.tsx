@@ -141,37 +141,81 @@ const structuredData = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Rajitha's Kitchen Homemade Products",
-        itemListElement: PRODUCTS.map((product) => ({
-          "@type": "Offer",
-          price: product.priceInr,
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/products/${product.slug}`,
-          itemOffered: {
-            "@type": "Product",
-            name: product.seoTitle,
-            sku: product.sku,
-            category: product.category,
-            description: product.description,
-            image: `${SITE_URL}${product.imageUrl}`,
-            brand: {
-              "@type": "Brand",
-              name: "Rajitha's Kitchen",
+        itemListElement: PRODUCTS.map((product) => {
+          const shippingDetails = {
+            "@type": "OfferShippingDetails",
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: product.badge === "Free Delivery" ? 0 : 45,
+              currency: "INR",
             },
-            offers: {
-              "@type": "Offer",
-              url: `${SITE_URL}/products/${product.slug}`,
-              priceCurrency: "INR",
-              price: product.priceInr,
-              availability: "https://schema.org/InStock",
-              itemCondition: "https://schema.org/NewCondition",
-              seller: {
-                "@type": "Organization",
-                name: "Rajitha's Kitchen",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 1,
+                maxValue: 2,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 2,
+                maxValue: 6,
+                unitCode: "DAY",
               },
             },
-          },
-        })),
+          };
+          const hasMerchantReturnPolicy = {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "IN",
+            returnPolicyCategory:
+              "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 2,
+            returnMethod: "https://schema.org/ReturnByMail",
+            returnFees: "https://schema.org/FreeReturn",
+          };
+          return {
+            "@type": "Offer",
+            price: product.priceInr,
+            priceCurrency: "INR",
+            priceValidUntil: "2027-12-31",
+            availability: "https://schema.org/InStock",
+            url: `${SITE_URL}/products/${product.slug}`,
+            shippingDetails,
+            hasMerchantReturnPolicy,
+            itemOffered: {
+              "@type": "Product",
+              name: product.seoTitle,
+              sku: product.sku,
+              category: product.category,
+              description: product.description,
+              image: `${SITE_URL}${product.imageUrl}`,
+              brand: {
+                "@type": "Brand",
+                name: "Rajitha's Kitchen",
+              },
+              offers: {
+                "@type": "Offer",
+                url: `${SITE_URL}/products/${product.slug}`,
+                priceCurrency: "INR",
+                price: product.priceInr,
+                priceValidUntil: "2027-12-31",
+                availability: "https://schema.org/InStock",
+                itemCondition: "https://schema.org/NewCondition",
+                seller: {
+                  "@type": "Organization",
+                  name: "Rajitha's Kitchen",
+                },
+                shippingDetails,
+                hasMerchantReturnPolicy,
+              },
+            },
+          };
+        }),
       },
     },
     {
