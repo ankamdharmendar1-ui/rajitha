@@ -1,5 +1,21 @@
 import crypto from "node:crypto";
+import { calculateParcelDimensionsCm } from "./catalog";
 import type { OrderRecord, ShipmentInfo, TrackingScan } from "./orders";
+
+/**
+ * Adds packaging weight for Delhivery One manifestation:
+ * - 1 or 2 total items: +200g total box weight
+ * - 3 or more total items: +200g per item
+ */
+function calculateDelhiveryGrossWeightGrams(
+  netWeightGrams: number,
+  totalQuantity: number
+): number {
+  const baseWeight = Math.max(100, netWeightGrams);
+  const qty = Math.max(1, totalQuantity);
+  const packingWeightGrams = qty <= 2 ? 200 : qty * 200;
+  return baseWeight + packingWeightGrams;
+}
 
 function sanitizeDelhiveryText(value: string, maxLen = 200): string {
   return value
@@ -236,7 +252,15 @@ export async function createDelhiveryShipment(
     console.warn("Delhivery duplicate ref_id check skipped:", dupErr);
   }
 
-  const dims = order.dimensionsCm ?? { length: 16, width: 12, height: 6 };
+  const totalQuantity = order.items.reduce(
+    (acc, item) => acc + item.quantity,
+    0
+  );
+  const grossWeightGrams = calculateDelhiveryGrossWeightGrams(
+    order.totalWeightGrams,
+    totalQuantity
+  );
+  const dims = calculateParcelDimensionsCm(grossWeightGrams);
   const shipmentPayload: Record<string, string | number> = {
     name: sanitizeDelhiveryText(order.customer.name, 80),
     add: sanitizeDelhiveryText(
@@ -256,11 +280,9 @@ export async function createDelhiveryShipment(
     ),
     cod_amount: order.paymentMethod === "cod" ? String(order.totalInr) : "0",
     total_amount: String(order.totalInr),
-    quantity: String(
-      order.items.reduce((acc, item) => acc + item.quantity, 0)
-    ),
+    quantity: String(totalQuantity),
     pieces: 1,
-    weight: Math.max(100, order.totalWeightGrams),
+    weight: grossWeightGrams,
     shipment_length: dims.length,
     shipment_width: dims.width,
     shipment_height: dims.height,
