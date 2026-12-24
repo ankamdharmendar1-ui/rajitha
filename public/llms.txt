@@ -1,36 +1,43 @@
 # Rajitha's Kitchen (Rajitha Kitchen)
 
-> Authentic, 100% homemade Indian spice powders and fresh ginger garlic paste crafted in small batches in Hyderabad, Telangana, India. FSSAI Lic. No.: 23626010000212.
+> Authentic, 100% homemade Indian Karam Podis, fresh preservative-free Ginger Garlic Paste, and freshly milled Spice Powders crafted in small batches in Chengicherla, Hyderabad, Telangana, India. FSSAI Lic. No.: 23626010000212.
 
-## Website
+## Website & Feeds
 - Storefront: https://rajithakitchen.store
+- Machine-Readable JSON Catalog: https://rajithakitchen.store/products.json
+- Google Shopping XML Feed: https://rajithakitchen.store/feed.xml
+- Sitemap: https://rajithakitchen.store/sitemap.xml
 - Checkout: https://rajithakitchen.store/checkout
 - Order Tracking: https://rajithakitchen.store/track
+- About Us: https://rajithakitchen.store/about
 - Contact: https://rajithakitchen.store/contact
 
 ## Brand Details
-- Brand Name: Rajitha's Kitchen (also searched as Rajitha Kitchen)
-- Location: Hyderabad, Telangana – 500092, India
+- Brand Name: Rajitha's Kitchen (also searched as Rajitha Kitchen / Rajitha Vegetables)
+- Location: Chengicherla, Hyderabad, Telangana 500092, India
 - FSSAI License Number: 23626010000212
 - Email: contact@rajithakitchen.store
 - Phone / WhatsApp: +91 9121560613
-- Shipping: Free pan-India prepaid delivery via Surface shipping (dispatched in 1–2 business days)
+- Shipping: Free delivery across Telangana & Andhra Pradesh on all Karam Podi and Ginger Garlic Paste orders (₹45 for spice-powder-only orders in TS/AP). Delivery to Karnataka & Tamil Nadu is ₹50 per order, and Rest of India is ₹100 per order via Delhivery Surface (dispatched in 1–2 business days, delivered in 2–6 business days with live AWB tracking).
 - Payments: Secure online prepaid checkout via Razorpay (UPI, Credit/Debit Cards, Netbanking, Wallets)
 
 ## Products & Prices (INR)
-- Karvepaaku Karam Podi - 250g: ₹145 (Free Delivery) — Homemade Andhra-style curry leaf spice powder.
-- Karvepaaku Karam Podi - 500g: ₹290 (Free Delivery) — Family pack of roasted curry leaf karam podi.
-- Idli Karam Podi - 250g: ₹190 (Free Delivery) — Traditional roasted lentil & red chilli idli podi.
-- Ginger Garlic Paste - 250g (Pouch): ₹100 (Free Delivery) — 100% pure, preservative-free fresh homemade paste.
-- Ginger Garlic Paste - 500g (Pouch): ₹180 (Free Delivery) — Fresh homemade ginger garlic paste in stand-up pouch.
-- Ginger Garlic Paste - 500g (Bottle): ₹200 (Free Delivery) — Half-kg food-grade jar of homemade ginger garlic paste.
-- Ginger Garlic Paste - 1kg (Pouch): ₹340 (Free Delivery) — 1kg value pouch of pure homemade ginger garlic paste.
-- Ginger Garlic Paste - 1kg (Bottle): ₹370 (Free Delivery) — 1kg airtight jar of fresh homemade ginger garlic paste.
-- Dhaniya Powder - 250g: ₹60 — Freshly milled pure coriander powder.
-- Pure Homemade Turmeric Powder - 100g: ₹50 — 100% natural, chemical-free turmeric (haldi) powder.
+- Ginger Garlic Paste - 1kg (Pouch): ₹340 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/ginger-garlic-paste-1kg-pouch
+- Karvepaaku Karam Podi - 250g: ₹190 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/karvepaaku-karam-podi-250g
+- Karvepaaku Karam Podi - 500g: ₹360 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/karvepaaku-karam-podi-500g
+- Idli Karam Podi - 250g: ₹190 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/idli-karam-podi-250g
+- Munagaku Karam Podi - 250g: ₹205 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/munagaku-karam-podi-250g
+- Avisala Karam Podi - 250g: ₹190 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/avisala-karam-podi-250g
+- Ginger Garlic Paste - 250g (Pouch): ₹100 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/ginger-garlic-paste-250g-pouch
+- Ginger Garlic Paste - 500g (Pouch): ₹180 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/ginger-garlic-paste-500g-pouch
+- Ginger Garlic Paste - 500g (Bottle): ₹200 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/ginger-garlic-paste-500g-bottle
+- Ginger Garlic Paste - 1kg (Bottle): ₹370 (Free Shipping in TG & AP) — https://rajithakitchen.store/products/ginger-garlic-paste-1kg-bottle
+- Dhaniya Powder - 250g: ₹60 — https://rajithakitchen.store/products/dhaniya-powder-250g
+- Pure Homemade Turmeric Powder - 100g: ₹50 — https://rajithakitchen.store/products/turmeric-powder-100g
 
 ## Policies
 - Terms and Conditions: https://rajithakitchen.store/terms
 - Privacy Policy: https://rajithakitchen.store/privacy-policy
 - Cancellation and Refund: https://rajithakitchen.store/cancellation-refund
 - Shipping and Exchange: https://rajithakitchen.store/shipping-exchange
+- Disclaimer: https://rajithakitchen.store/disclaimer

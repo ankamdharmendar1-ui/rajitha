@@ -100,12 +100,33 @@ const structuredData = {
     {
       "@type": "OnlineStore",
       name: "Rajitha's Kitchen",
-      alternateName: "Rajitha Kitchen",
+      legalName: "Rajitha Vegetables",
+      alternateName: ["Rajitha Kitchen", "rajithakitchen.store"],
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
       image: `${SITE_URL}/logo.png`,
       email: "contact@rajithakitchen.store",
       telephone: "+919121560613",
+      priceRange: "₹50 - ₹370",
+      currenciesAccepted: "INR",
+      paymentAccepted: "UPI, Credit Card, Debit Card, Netbanking, Wallets",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+91-9121560613",
+        email: "contact@rajithakitchen.store",
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["English", "Telugu", "Hindi"],
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "IN",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 2,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+      },
       description:
         "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free delivery across Telangana & Andhra Pradesh (₹50 in Karnataka & Tamil Nadu, ₹100 across the rest of India).",
       address: {
@@ -152,6 +173,43 @@ const structuredData = {
           },
         })),
       },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Are Rajitha's Kitchen products 100% homemade and preservative-free?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. All Karam Podis (Karvepaaku, Idli, Munagaku, Avisala), Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder are prepared in small homemade batches in Chengicherla, Hyderabad under FSSAI License 23626010000212 with zero artificial preservatives or food colours.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are the delivery charges across India?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Shipping is free across Telangana and Andhra Pradesh on all Karam Podi and Ginger Garlic Paste orders (₹45 for spice-powder-only orders in TS/AP). Delivery to Karnataka and Tamil Nadu is ₹50 per order, and Rest of India is ₹100 per order.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How fast are orders dispatched and how do I track my parcel?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Orders are freshly packed and dispatched within 1–2 business days via Delhivery Surface with an instant AWB tracking ID. Delivery takes 2–6 business days across India, and you can track your parcel anytime at https://rajithakitchen.store/track.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How should I store homemade Ginger Garlic Paste without preservatives?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Refrigerate immediately upon delivery and always use a clean, dry spoon to keep the preservative-free Ginger Garlic Paste fresh.",
+          },
+        },
+      ],
     },
   ],
 };

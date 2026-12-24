@@ -73,8 +73,15 @@ export default async function ProductDetailPage({
         "@type": "Product",
         name: product.seoTitle,
         sku: product.sku,
+        mpn: product.sku,
+        url: `${SITE_URL}/products/${product.slug}`,
         category: product.category,
         description: product.description,
+        weight: {
+          "@type": "QuantitativeValue",
+          value: product.weightGrams,
+          unitCode: "GRM",
+        },
         image: {
           "@type": "ImageObject",
           url: `${SITE_URL}${product.imageUrl}`,
@@ -89,11 +96,51 @@ export default async function ProductDetailPage({
           url: `${SITE_URL}/products/${product.slug}`,
           priceCurrency: "INR",
           price: product.priceInr,
-          availability: "https://schema.org/InStock",
+          priceValidUntil: "2027-12-31",
+          availability: product.inStock
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
           itemCondition: "https://schema.org/NewCondition",
           seller: {
             "@type": "Organization",
             name: "Rajitha's Kitchen",
+            url: SITE_URL,
+          },
+          shippingDetails: {
+            "@type": "OfferShippingDetails",
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: isFreeDelivery ? 0 : 45,
+              currency: "INR",
+            },
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+            },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: {
+                "@type": "QuantitativeValue",
+                minValue: 1,
+                maxValue: 2,
+                unitCode: "DAY",
+              },
+              transitTime: {
+                "@type": "QuantitativeValue",
+                minValue: 2,
+                maxValue: 6,
+                unitCode: "DAY",
+              },
+            },
+          },
+          hasMerchantReturnPolicy: {
+            "@type": "MerchantReturnPolicy",
+            applicableCountry: "IN",
+            returnPolicyCategory:
+              "https://schema.org/MerchantReturnFiniteReturnWindow",
+            merchantReturnDays: 2,
+            returnMethod: "https://schema.org/ReturnByMail",
+            returnFees: "https://schema.org/FreeReturn",
           },
         },
       },
