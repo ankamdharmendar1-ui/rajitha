@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createDelhiveryShipment } from "@/lib/delhivery";
 import { getOrderById, updateOrder } from "@/lib/orders";
 import {
-  fetchRazorpayOrderNotes,
+  acquireRazorpayFulfillmentLock,
   markRazorpayOrderFulfilled,
   verifyRazorpayPaymentSignature,
 } from "@/lib/razorpay";
@@ -74,12 +74,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rzpNotes = await fetchRazorpayOrderNotes(razorpay_order_id);
-    if (rzpNotes?.fulfilled === "true" && rzpNotes.delhiveryWaybill) {
+    const lock = await acquireRazorpayFulfillmentLock(razorpay_order_id);
+    if (!lock.acquired) {
       return NextResponse.redirect(
         `${origin}/track?orderId=${encodeURIComponent(
           order.orderId
-        )}&waybill=${encodeURIComponent(rzpNotes.delhiveryWaybill)}`,
+        )}&waybill=${encodeURIComponent(
+          lock.existingWaybill ?? order.shipment?.waybill ?? ""
+        )}`,
         303
       );
     }

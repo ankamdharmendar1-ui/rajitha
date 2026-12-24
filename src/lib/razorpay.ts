@@ -132,6 +132,93 @@ export async function markRazorpayOrderFulfilled(
   }
 }
 
+export interface FulfillmentLockResult {
+  acquired: boolean;
+  existingWaybill?: string;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Distributed idempotency lock across Cloudflare Worker isolates using Razorpay Order Notes.
+ * Prevents /api/checkout/verify, /api/checkout/callback, and /api/webhooks/razorpay
+ * from simultaneously creating duplicate Delhivery shipments for the same order.
+ */
+export async function acquireRazorpayFulfillmentLock(
+  razorpayOrderId: string
+): Promise<FulfillmentLockResult> {
+  if (!isRazorpayLiveConfigured() || !razorpayOrderId) {
+    return { acquired: true };
+  }
+
+  try {
+    const notes = (await fetchRazorpayOrderNotes(razorpayOrderId)) ?? {};
+    if (notes.fulfilled === "true" && notes.delhiveryWaybill) {
+      return { acquired: false, existingWaybill: notes.delhiveryWaybill };
+    }
+
+    const claimAgeMs = Date.now() - Number(notes.claimTs || 0);
+    if (notes.fulfilled === "claiming" && claimAgeMs >= 0 && claimAgeMs < 25_000) {
+      // Another worker is actively manifesting on Delhivery; wait and read its result
+      await sleep(2500);
+      const refreshed = (await fetchRazorpayOrderNotes(razorpayOrderId)) ?? {};
+      if (refreshed.fulfilled === "true" && refreshed.delhiveryWaybill) {
+        return { acquired: false, existingWaybill: refreshed.delhiveryWaybill };
+      }
+      if (refreshed.fulfilled === "claiming") {
+        return { acquired: false, existingWaybill: refreshed.delhiveryWaybill };
+      }
+    }
+
+    const keyId = process.env.RAZORPAY_KEY_ID!.trim();
+    const keySecret = process.env.RAZORPAY_KEY_SECRET!.trim();
+    const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+    const claimId = crypto.randomBytes(8).toString("hex");
+
+    await fetch(
+      `https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpayOrderId)}`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Basic ${auth}`,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          notes: {
+            ...notes,
+            fulfilled: "claiming",
+            claimId,
+            claimTs: String(Date.now()),
+          },
+        }),
+      }
+    );
+
+    // Brief pause to detect concurrent PATCH overwrites from another isolate
+    await sleep(250);
+    const verifyNotes = (await fetchRazorpayOrderNotes(razorpayOrderId)) ?? {};
+    if (verifyNotes.fulfilled === "true" && verifyNotes.delhiveryWaybill) {
+      return { acquired: false, existingWaybill: verifyNotes.delhiveryWaybill };
+    }
+    if (verifyNotes.claimId && verifyNotes.claimId !== claimId) {
+      await sleep(2500);
+      const afterWait = (await fetchRazorpayOrderNotes(razorpayOrderId)) ?? {};
+      return {
+        acquired: false,
+        existingWaybill: afterWait.delhiveryWaybill,
+      };
+    }
+
+    return { acquired: true };
+  } catch (err) {
+    console.error("Failed to acquire Razorpay fulfillment lock:", err);
+    return { acquired: true };
+  }
+}
+
 export function verifyRazorpayPaymentSignature(params: {
   razorpayOrderId: string;
   razorpayPaymentId: string;

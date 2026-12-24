@@ -187,6 +187,55 @@ export async function createDelhiveryShipment(
   }
 
   const token = process.env.DELHIVERY_API_TOKEN!.trim();
+
+  // Safety guard: check Delhivery by ref_ids (orderId) before creating a new AWB
+  try {
+    const checkRes = await fetch(
+      `${cfg.baseUrl}/api/v1/packages/json/?ref_ids=${encodeURIComponent(
+        order.orderId
+      )}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Token ${token}`,
+          Accept: "application/json",
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000),
+      }
+    );
+    if (checkRes.ok) {
+      const existingData = (await checkRes.json()) as {
+        ShipmentData?: Array<{
+          Shipment?: {
+            AWB?: string;
+            Status?: { Status?: string };
+          };
+        }>;
+      };
+      const existingShipment = existingData.ShipmentData?.find((item) => {
+        const st = (item.Shipment?.Status?.Status || "").toLowerCase();
+        return Boolean(item.Shipment?.AWB) && !st.includes("cancel");
+      })?.Shipment;
+
+      if (existingShipment?.AWB) {
+        return {
+          provider: "Delhivery One",
+          mode: "live",
+          waybill: existingShipment.AWB,
+          status: "Manifested",
+          estimatedDelivery,
+          originPin: cfg.originPin,
+          destinationPin: order.customer.pincode,
+          trackingUrl: `https://www.delhivery.com/track/package/${existingShipment.AWB}`,
+          scans: [],
+        };
+      }
+    }
+  } catch (dupErr) {
+    console.warn("Delhivery duplicate ref_id check skipped:", dupErr);
+  }
+
   const dims = order.dimensionsCm ?? { length: 16, width: 12, height: 6 };
   const shipmentPayload: Record<string, string | number> = {
     name: sanitizeDelhiveryText(order.customer.name, 80),

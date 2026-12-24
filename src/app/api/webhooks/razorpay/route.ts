@@ -9,6 +9,7 @@ import {
   type OrderRecord,
 } from "@/lib/orders";
 import {
+  acquireRazorpayFulfillmentLock,
   fetchRazorpayOrderNotes,
   markRazorpayOrderFulfilled,
 } from "@/lib/razorpay";
@@ -152,6 +153,10 @@ export async function POST(req: NextRequest) {
       (event.event === "payment.captured" || event.event === "order.paid") &&
       !alreadyFulfilled
     ) {
+      const lock = await acquireRazorpayFulfillmentLock(razorpayOrderId);
+      if (!lock.acquired) {
+        return NextResponse.json({ received: true });
+      }
       let shipment = order.shipment;
       if (!shipment) {
         try {

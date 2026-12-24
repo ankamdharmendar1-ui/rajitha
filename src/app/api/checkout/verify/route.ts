@@ -8,7 +8,7 @@ import {
   type OrderRecord,
 } from "@/lib/orders";
 import {
-  fetchRazorpayOrderNotes,
+  acquireRazorpayFulfillmentLock,
   markRazorpayOrderFulfilled,
   verifyRazorpayPaymentSignature,
 } from "@/lib/razorpay";
@@ -88,12 +88,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const rzpNotes = await fetchRazorpayOrderNotes(razorpay_order_id);
-    if (rzpNotes?.fulfilled === "true" && rzpNotes.delhiveryWaybill) {
+    const lock = await acquireRazorpayFulfillmentLock(razorpay_order_id);
+    if (!lock.acquired) {
       return NextResponse.json({
         verified: true,
         orderId: existing.orderId,
-        waybill: rzpNotes.delhiveryWaybill,
+        waybill: lock.existingWaybill ?? existing.shipment?.waybill ?? "Manifested",
         status: "Manifested",
       });
     }
