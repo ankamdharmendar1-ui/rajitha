@@ -1,11 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { PackageCheck, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useCart } from "./CartProvider";
 
 export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 border-b border-emerald-100 bg-white">
@@ -20,7 +31,13 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 overflow-hidden transition-all duration-200 md:h-16 md:opacity-100 md:pointer-events-auto ${
+          isScrolled
+            ? "h-0 opacity-0 pointer-events-none"
+            : "h-14 sm:h-16 opacity-100"
+        }`}
+      >
         <div className="flex items-center gap-7">
           <Link href="/" className="flex items-center gap-2.5">
             <img
