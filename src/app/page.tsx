@@ -355,13 +355,6 @@ function ProductCard({
 }) {
   const [justAdded, setJustAdded] = useState(false);
   const isFreeDelivery = product.badge === "Free Delivery";
-  const savingsInr = product.compareAtInr
-    ? product.compareAtInr - product.priceInr
-    : 0;
-  const discountPct =
-    product.compareAtInr && savingsInr > 0
-      ? Math.round((savingsInr / product.compareAtInr) * 100)
-      : null;
 
   function handleAddClick() {
     onAdd();
@@ -437,16 +430,6 @@ function ProductCard({
             <span className="text-base sm:text-xl font-extrabold text-slate-900">
               {product.priceInr.toLocaleString("en-IN")}
             </span>
-            {product.compareAtInr && (
-              <span className="text-[10px] sm:text-xs text-slate-400 line-through">
-                {product.compareAtInr.toLocaleString("en-IN")}
-              </span>
-            )}
-            {discountPct && savingsInr > 0 && (
-              <span className="text-[10px] sm:text-xs font-bold text-red-700">
-                Save {savingsInr} ({discountPct}% OFF)
-              </span>
-            )}
           </div>
         </div>
 

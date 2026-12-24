@@ -60,13 +60,6 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const isFreeDelivery = product.badge === "Free Delivery";
-  const savingsInr = product.compareAtInr
-    ? product.compareAtInr - product.priceInr
-    : 0;
-  const discountPct =
-    product.compareAtInr && savingsInr > 0
-      ? Math.round((savingsInr / product.compareAtInr) * 100)
-      : null;
 
   const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
   const seoProfile = getProductSeoProfile(product.id);
@@ -239,16 +232,6 @@ export default async function ProductDetailPage({
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               {product.priceInr.toLocaleString("en-IN")}
             </span>
-            {product.compareAtInr && (
-              <span className="text-sm sm:text-base text-slate-400 line-through">
-                MRP {product.compareAtInr.toLocaleString("en-IN")}
-              </span>
-            )}
-            {discountPct && savingsInr > 0 && (
-              <span className="text-xs sm:text-sm font-bold text-red-700">
-                Save {savingsInr} ({discountPct}% OFF)
-              </span>
-            )}
           </div>
           <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500">
             Inclusive of all taxes • Dispatched fresh from Hyderabad
