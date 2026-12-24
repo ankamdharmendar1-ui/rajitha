@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ShieldCheck, Truck } from "lucide-react";
 import { ProductAddButton } from "@/components/ProductAddButton";
 import { getProductBySlug, PRODUCTS } from "@/lib/catalog";
+import { getProductSeoProfile } from "@/lib/product-seo";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://rajithakitchen.store";
@@ -23,11 +24,14 @@ export async function generateMetadata({
     return { title: "Product Not Found" };
   }
 
+  const seoProfile = getProductSeoProfile(product.id);
+
   return {
     title: {
       absolute: product.seoTitle,
     },
     description: `${product.description} Order online at ₹${product.priceInr} from Rajitha's Kitchen, Hyderabad. FSSAI certified (23626010000212).`,
+    keywords: seoProfile?.keywords,
     alternates: {
       canonical: `/products/${product.slug}`,
     },
@@ -65,6 +69,7 @@ export default async function ProductDetailPage({
       : null;
 
   const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
+  const seoProfile = getProductSeoProfile(product.id);
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -77,6 +82,7 @@ export default async function ProductDetailPage({
         url: `${SITE_URL}/products/${product.slug}`,
         category: product.category,
         description: product.description,
+        ...(seoProfile ? { keywords: seoProfile.keywords.join(", ") } : {}),
         weight: {
           "@type": "QuantitativeValue",
           value: product.weightGrams,
@@ -161,6 +167,21 @@ export default async function ProductDetailPage({
           },
         ],
       },
+      ...(seoProfile && seoProfile.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: seoProfile.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -263,6 +284,68 @@ export default async function ProductDetailPage({
           </div>
         </div>
       </div>
+
+      {/* Product Trust Details, Ingredients & FAQs */}
+      {seoProfile && (
+        <section className="mt-10 border-t border-slate-200 pt-8 space-y-6">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <h2 className="text-sm font-bold text-slate-900">Ingredients</h2>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                {seoProfile.ingredients}
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <h2 className="text-sm font-bold text-slate-900">
+                How to Serve &amp; Use
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                {seoProfile.howToUse}
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <h2 className="text-sm font-bold text-slate-900">
+                Storage &amp; Shelf Life
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                {seoProfile.shelfLifeAndStorage}
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4">
+            <p className="text-xs font-semibold text-emerald-900">
+              Also searched as:{" "}
+              <span className="font-normal text-slate-700">
+                {seoProfile.alsoKnownAs.join(" • ")}
+              </span>
+            </p>
+          </div>
+
+          {seoProfile.faqs.length > 0 && (
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                Frequently Asked Questions
+              </h2>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {seoProfile.faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="rounded-xl border border-slate-200 bg-white p-4"
+                  >
+                    <h3 className="text-xs sm:text-sm font-semibold text-slate-900">
+                      {faq.question}
+                    </h3>
+                    <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* More Products */}
       <section className="mt-12 border-t border-slate-200 pt-8">

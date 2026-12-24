@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { PRODUCTS } from "@/lib/catalog";
+import { getProductSeoProfile } from "@/lib/product-seo";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://rajithakitchen.store";
@@ -36,23 +37,31 @@ export async function GET() {
       },
     },
     productCount: PRODUCTS.length,
-    products: PRODUCTS.map((p) => ({
-      id: p.id,
-      sku: p.sku,
-      slug: p.slug,
-      name: p.name,
-      seoTitle: p.seoTitle,
-      category: p.category,
-      description: p.description,
-      priceInr: p.priceInr,
-      compareAtInr: p.compareAtInr ?? null,
-      currency: "INR",
-      weightGrams: p.weightGrams,
-      inStock: p.inStock,
-      freeShippingEligibleInTgAp: p.badge === "Free Delivery",
-      url: `${SITE_URL}/products/${p.slug}`,
-      imageUrl: `${SITE_URL}${p.imageUrl}`,
-    })),
+    products: PRODUCTS.map((p) => {
+      const seo = getProductSeoProfile(p.id);
+      return {
+        id: p.id,
+        sku: p.sku,
+        slug: p.slug,
+        name: p.name,
+        seoTitle: p.seoTitle,
+        category: p.category,
+        description: p.description,
+        priceInr: p.priceInr,
+        compareAtInr: p.compareAtInr ?? null,
+        currency: "INR",
+        weightGrams: p.weightGrams,
+        inStock: p.inStock,
+        freeShippingEligibleInTgAp: p.badge === "Free Delivery",
+        url: `${SITE_URL}/products/${p.slug}`,
+        imageUrl: `${SITE_URL}${p.imageUrl}`,
+        alsoKnownAs: seo?.alsoKnownAs ?? [],
+        keywords: seo?.keywords ?? [],
+        ingredients: seo?.ingredients ?? null,
+        howToUse: seo?.howToUse ?? null,
+        shelfLifeAndStorage: seo?.shelfLifeAndStorage ?? null,
+      };
+    }),
   };
 
   return NextResponse.json(payload, {
