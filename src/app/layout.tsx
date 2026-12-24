@@ -76,6 +76,16 @@ export const metadata: Metadata = {
       "Fresh homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & Spice Powders. Free delivery in Telangana & AP.",
     images: ["/products/karvepaaku-podi.jpg"],
   },
+  icons: {
+    icon: [
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 const structuredData = {
@@ -92,6 +102,8 @@ const structuredData = {
       name: "Rajitha's Kitchen",
       alternateName: "Rajitha Kitchen",
       url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/logo.png`,
       email: "contact@rajithakitchen.store",
       telephone: "+919121560613",
       description:

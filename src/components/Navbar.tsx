@@ -24,9 +24,9 @@ export function Navbar() {
         <div className="flex items-center gap-7">
           <Link href="/" className="flex items-center gap-2.5">
             <img
-              src="/logo.jpg"
+              src="/logo.png"
               alt="Rajitha's Kitchen Logo"
-              className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover object-top border border-emerald-200"
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover border border-emerald-200"
             />
             <div className="flex items-center gap-2">
               <span className="text-base sm:text-lg font-black tracking-tight text-emerald-950 uppercase">
