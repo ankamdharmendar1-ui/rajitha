@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash2,
+  X,
+} from "lucide-react";
 import { calculateShippingInr } from "@/lib/catalog";
 import { useCart } from "./CartProvider";
 
@@ -90,7 +98,8 @@ export function CartDrawer() {
               </p>
             </div>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <>
+              <ul className="divide-y divide-slate-100">
               {items.map(({ product, quantity }) => (
                 <li key={product.id} className="flex gap-4 py-4">
                   <img
@@ -150,6 +159,13 @@ export function CartDrawer() {
                 </li>
               ))}
             </ul>
+              {estimatedPrepaidShipping === 0 && (
+                <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>Free Shipping (Telangana &amp; AP)</span>
+                </div>
+              )}
+            </>
           )}
         </div>
 
