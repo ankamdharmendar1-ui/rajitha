@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { calculateShippingInr } from "@/lib/catalog";
 import { useCart } from "./CartProvider";
@@ -16,6 +17,35 @@ export function CartDrawer() {
     totalWeightGrams,
   } = useCart();
 
+  const pushedCartStateRef = useRef(false);
+
+  useEffect(() => {
+    if (!isCartOpen) return;
+
+    if (!pushedCartStateRef.current) {
+      window.history.pushState({ rkCartOpen: true }, "");
+      pushedCartStateRef.current = true;
+    }
+
+    const handlePopState = () => {
+      pushedCartStateRef.current = false;
+      setIsCartOpen(false);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [isCartOpen, setIsCartOpen]);
+
+  function handleCloseCart() {
+    if (pushedCartStateRef.current) {
+      window.history.back();
+      return;
+    }
+    setIsCartOpen(false);
+  }
+
   if (!isCartOpen) return null;
 
   const estimatedPrepaidShipping = calculateShippingInr(
@@ -23,8 +53,14 @@ export function CartDrawer() {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
-      <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+    <div
+      onClick={handleCloseCart}
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+      >
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-5 w-5 text-slate-900" />
@@ -32,7 +68,7 @@ export function CartDrawer() {
           </div>
           <button
             type="button"
-            onClick={() => setIsCartOpen(false)}
+            onClick={handleCloseCart}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
             aria-label="Close cart"
           >
@@ -153,7 +189,10 @@ export function CartDrawer() {
 
             <Link
               href="/checkout"
-              onClick={() => setIsCartOpen(false)}
+              onClick={() => {
+                pushedCartStateRef.current = false;
+                setIsCartOpen(false);
+              }}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 transition-colors"
             >
               Proceed to Checkout
