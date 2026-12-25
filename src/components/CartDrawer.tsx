@@ -30,24 +30,32 @@ export function CartDrawer() {
   useEffect(() => {
     if (!isCartOpen) return;
 
-    if (!pushedCartStateRef.current) {
-      window.history.pushState({ rkCartOpen: true }, "");
+    if (!pushedCartStateRef.current && window.location.hash !== "#cart") {
+      window.history.pushState(
+        { ...(window.history.state ?? {}), rkCartOpen: true },
+        "",
+        `${window.location.pathname}${window.location.search}#cart`
+      );
       pushedCartStateRef.current = true;
     }
 
-    const handlePopState = () => {
-      pushedCartStateRef.current = false;
-      setIsCartOpen(false);
+    const closeFromHistory = () => {
+      if (window.location.hash !== "#cart") {
+        pushedCartStateRef.current = false;
+        setIsCartOpen(false);
+      }
     };
 
-    window.addEventListener("popstate", handlePopState);
+    window.addEventListener("popstate", closeFromHistory);
+    window.addEventListener("hashchange", closeFromHistory);
     return () => {
-      window.removeEventListener("popstate", handlePopState);
+      window.removeEventListener("popstate", closeFromHistory);
+      window.removeEventListener("hashchange", closeFromHistory);
     };
   }, [isCartOpen, setIsCartOpen]);
 
   function handleCloseCart() {
-    if (pushedCartStateRef.current) {
+    if (pushedCartStateRef.current || window.location.hash === "#cart") {
       window.history.back();
       return;
     }
