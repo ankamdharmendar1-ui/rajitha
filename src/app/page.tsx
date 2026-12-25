@@ -411,14 +411,7 @@ function ProductCard({
           </Link>
         </h2>
 
-        {/* Single-Line Homemade Trust Pill */}
-        <div className="mt-1.5">
-          <span className="inline-flex max-w-full items-center rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[9px] sm:text-[11px] font-medium text-emerald-800 whitespace-nowrap truncate">
-            ✓ 100% Homemade • No Preservatives
-          </span>
-        </div>
-
-        {/* Free Shipping line above Price + Price + MRP + Save */}
+        {/* Free Shipping line above Price */}
         <div className="mt-auto pt-2.5">
           {isFreeDelivery && (
             <p className="mb-1 inline-flex max-w-full items-center gap-1 text-[9.5px] sm:text-xs font-bold text-emerald-700 whitespace-nowrap truncate">
