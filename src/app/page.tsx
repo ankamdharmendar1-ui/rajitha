@@ -421,9 +421,9 @@ function ProductCard({
         {/* Free Shipping line above Price + Price + MRP + Save */}
         <div className="mt-auto pt-2.5">
           {isFreeDelivery && (
-            <p className="mb-1 inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-emerald-700">
+            <p className="mb-1 inline-flex max-w-full items-center gap-1 text-[9.5px] sm:text-xs font-bold text-emerald-700 whitespace-nowrap truncate">
               <Truck className="h-3 w-3 shrink-0" />
-              Free Shipping (TG &amp; AP)
+              <span>Free Shipping • TG/AP</span>
             </p>
           )}
           <div className="flex flex-wrap items-baseline gap-1 sm:gap-1.5">
