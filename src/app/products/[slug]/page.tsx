@@ -60,6 +60,13 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const isFreeDelivery = product.badge === "Free Delivery";
+  const packType = product.name.toLowerCase().includes("bottle")
+    ? "Bottle"
+    : "Pouch";
+  const weightLabel =
+    product.weightGrams >= 1000
+      ? `${product.weightGrams / 1000} kg`
+      : `${product.weightGrams}g`;
 
   const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
   const seoProfile = getProductSeoProfile(product.id);
@@ -193,13 +200,22 @@ export default async function ProductDetailPage({
         Back to all Rajitha&apos;s Kitchen products
       </Link>
 
-      <div className="mt-2.5 sm:mt-5 grid grid-cols-1 gap-3.5 md:gap-8 md:grid-cols-2">
+      <div className="mt-3 sm:mt-5 grid grid-cols-1 gap-4 md:gap-8 md:grid-cols-2 md:items-start">
         {/* Product Image */}
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="relative mx-auto w-full max-w-[250px] sm:max-w-[300px] md:max-w-none aspect-[4/5] overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/30 shadow-xs">
+          <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] sm:text-xs font-extrabold text-slate-900 border border-neutral-200 shadow-xs">
+            {weightLabel}
+          </span>
+          <span
+            title="100% Vegetarian"
+            className="absolute right-2.5 top-2.5 z-10 flex h-5 w-5 items-center justify-center rounded-xs border-2 border-emerald-700 bg-white/95 shadow-xs"
+          >
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-700" />
+          </span>
           <img
             src={product.imageUrl}
             alt={product.seoTitle}
-            className="h-56 sm:h-72 md:h-auto md:aspect-[4/5] w-full object-contain md:object-cover object-center bg-slate-50/40"
+            className="h-full w-full object-cover object-center"
           />
         </div>
 
@@ -208,11 +224,6 @@ export default async function ProductDetailPage({
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-emerald-700">
               {product.category} • 100% Homemade
-            </span>
-            <span className="rounded-md bg-white px-2.5 py-0.5 text-xs font-extrabold text-black border border-neutral-300 shadow-2xs">
-              {product.weightGrams >= 1000
-                ? `${product.weightGrams / 1000} kg`
-                : `${product.weightGrams}g`}
             </span>
           </div>
 
@@ -228,21 +239,24 @@ export default async function ProductDetailPage({
             <span className="text-[11px] sm:text-xs text-slate-500">SKU: {product.sku}</span>
           </div>
 
-          <div className="mt-2 sm:mt-4 flex flex-wrap items-baseline gap-2">
+          <div className="mt-2.5 sm:mt-4 flex items-center gap-2.5">
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               {product.priceInr.toLocaleString("en-IN")}
             </span>
+            <span className="rounded-full bg-slate-100 border border-slate-200 px-3 py-0.5 text-xs font-semibold text-slate-700">
+              {packType} • {weightLabel}
+            </span>
           </div>
-          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500">
+          <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
             Inclusive of all taxes • Dispatched fresh from Hyderabad
           </p>
 
-          <div className="mt-3 sm:mt-5">
+          <div className="mt-3.5 sm:mt-5">
             <ProductAddButton product={product} />
           </div>
 
-          <div className="mt-3 sm:mt-5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium text-amber-950 flex items-center gap-2">
-            <Truck className="h-4 w-4 text-amber-700 shrink-0" />
+          <div className="mt-3.5 sm:mt-5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium text-emerald-950 flex items-center gap-2.5">
+            <Truck className="h-4 w-4 text-emerald-700 shrink-0" />
             <span>
               {isFreeDelivery
                 ? "Free Delivery to Telangana & Andhra Pradesh • Instant Delhivery AWB Tracking"
