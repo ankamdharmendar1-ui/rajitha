@@ -33,7 +33,7 @@ const FEATURED_COLLECTIONS = [
     title: "Karam Podi",
     subtitle: "Authentic Karam Podi",
     logoSrc: "/products/karvepaaku-podi.jpg",
-    badge: "Free Delivery TG/AP",
+    badge: "Free TG/AP",
   },
   {
     id: "laddu",
@@ -96,12 +96,12 @@ export default function HomePage() {
   return (
     <div>
       {/* Three Round Collection Logos */}
-      <section className="border-b border-emerald-100 bg-gradient-to-b from-emerald-50/60 to-white">
-        <div className="mx-auto max-w-4xl px-4 py-4 sm:px-6 sm:py-6">
+      <section className="border-b border-emerald-100 bg-gradient-to-b from-emerald-50/70 to-white">
+        <div className="mx-auto max-w-4xl px-3 sm:px-6 py-3.5 sm:py-6">
           <h1 className="sr-only">
             Rajitha&apos;s Kitchen — Homemade Ginger Garlic Paste, Karam Podi &amp; Millet Laddus
           </h1>
-          <div className="grid grid-cols-3 gap-3 sm:gap-8">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-8">
             {FEATURED_COLLECTIONS.map((col) => {
               const isSelected = selectedCategory === col.category;
               return (
@@ -134,7 +134,7 @@ export default function HomePage() {
                   </div>
 
                   <span
-                    className={`mt-2 rounded-full px-2 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider ${
+                    className={`mt-2 rounded-full px-2 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider whitespace-nowrap ${
                       isSelected
                         ? "bg-emerald-800 text-white"
                         : "bg-emerald-50 text-emerald-800 border border-emerald-200"
@@ -161,6 +161,12 @@ export default function HomePage() {
         aria-label="Rajitha's Kitchen preparation videos"
         className="border-b border-emerald-100 bg-white py-3 sm:py-4 overflow-hidden touch-pan-y"
       >
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 mb-2 flex items-center justify-between">
+          <p className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+            Freshly Made in Our Hyderabad Kitchen
+          </p>
+        </div>
         <div className="relative w-full overflow-hidden">
           <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused]">
             {[...KITCHEN_VIDEOS, ...KITCHEN_VIDEOS].map((video, idx) => (
@@ -175,16 +181,32 @@ export default function HomePage() {
       </section>
 
       {/* Products Section */}
-      <section className="mx-auto max-w-7xl px-3.5 py-5 sm:px-6 sm:py-8 lg:px-8">
-        <div className="hidden sm:flex justify-end mb-4">
-          <div className="relative w-72">
+      <section className="mx-auto max-w-7xl px-3.5 py-4 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mb-3.5 sm:mb-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm sm:text-lg font-extrabold tracking-tight text-emerald-950">
+              {selectedCategory === "All"
+                ? "All Homemade Products"
+                : selectedCategory}
+            </h2>
+            {selectedCategory !== "All" && (
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("All")}
+                className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+              >
+                Show All
+              </button>
+            )}
+          </div>
+          <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600/70" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search podis, pastes, spices..."
-              className="w-full rounded-lg border border-emerald-200 bg-white py-2 pl-9 pr-4 text-sm text-emerald-950 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none"
+              className="w-full rounded-xl border border-emerald-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm text-emerald-950 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none"
             />
           </div>
         </div>

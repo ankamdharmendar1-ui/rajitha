@@ -50,22 +50,22 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 overflow-hidden">
         <div
-          className={`flex items-center gap-7 overflow-hidden transition-all duration-300 ease-out md:max-w-none md:opacity-100 md:translate-x-0 md:pointer-events-auto ${
+          className={`flex items-center gap-7 overflow-hidden transition-all duration-300 ease-out md:flex-none md:max-w-none md:opacity-100 md:translate-x-0 md:pointer-events-auto ${
             isHeaderCollapsed
-              ? "max-w-0 opacity-0 -translate-x-3 pointer-events-none"
-              : "max-w-[70%] sm:max-w-none opacity-100 translate-x-0"
+              ? "max-w-0 flex-none opacity-0 -translate-x-3 pointer-events-none"
+              : "min-w-0 flex-1 md:flex-initial opacity-100 translate-x-0"
           }`}
         >
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <img
               src="/logo.png"
               alt="Rajitha's Kitchen Logo"
-              className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover border border-emerald-200"
+              className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 rounded-lg object-cover border border-emerald-200"
             />
-            <div className="flex items-center gap-2">
-              <span className="text-base sm:text-lg font-black tracking-tight text-emerald-950 uppercase whitespace-nowrap">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-[13px] sm:text-lg font-black tracking-tight text-emerald-950 uppercase whitespace-nowrap truncate">
                 Rajitha&apos;s Kitchen
               </span>
               <span className="hidden sm:inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-emerald-800 border border-emerald-200 whitespace-nowrap">
@@ -89,8 +89,8 @@ export function Navbar() {
         </div>
 
         <div
-          className={`flex items-center justify-end transition-all duration-300 ease-out md:w-auto md:gap-3 ${
-            isHeaderCollapsed ? "w-full gap-0" : "gap-2.5 sm:gap-3"
+          className={`flex items-center justify-end shrink-0 transition-all duration-300 ease-out md:w-auto md:gap-3 ${
+            isHeaderCollapsed ? "w-full gap-0" : "gap-1.5 sm:gap-3"
           }`}
         >
           <div className="hidden lg:flex items-center gap-4 text-[11px] font-medium text-emerald-900/70 mr-2">
@@ -106,10 +106,10 @@ export function Navbar() {
 
           <Link
             href="/track"
-            className={`md:hidden rounded-lg border border-emerald-200 text-[11px] font-semibold uppercase tracking-wider text-emerald-900 hover:bg-emerald-50 overflow-hidden transition-all duration-300 ease-out whitespace-nowrap ${
+            className={`md:hidden rounded-lg border border-emerald-200 text-[10px] font-semibold uppercase tracking-wider text-emerald-900 hover:bg-emerald-50 overflow-hidden transition-all duration-300 ease-out whitespace-nowrap ${
               isHeaderCollapsed
                 ? "max-w-0 px-0 py-0 border-0 opacity-0 pointer-events-none"
-                : "px-2.5 py-1.5 opacity-100"
+                : "px-2 py-1.5 opacity-100"
             }`}
           >
             Track
@@ -118,10 +118,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className={`relative inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-800 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-900 transition-all duration-300 ease-out cursor-pointer overflow-hidden whitespace-nowrap md:w-auto md:px-3.5 md:py-2 ${
+            className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-emerald-800 text-[11px] sm:text-sm font-semibold text-white hover:bg-emerald-900 transition-all duration-300 ease-out cursor-pointer overflow-hidden whitespace-nowrap md:w-auto md:px-3.5 md:py-2 ${
               isHeaderCollapsed
                 ? "w-full py-2.5 px-4 shadow-xs"
-                : "px-3.5 py-2"
+                : "px-2.5 py-1.5 sm:px-3.5 sm:py-2"
             }`}
           >
             <ShoppingBag className="h-4 w-4 shrink-0" />
