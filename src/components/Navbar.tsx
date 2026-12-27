@@ -106,7 +106,7 @@ export function Navbar() {
 
           <Link
             href="/track"
-            className={`md:hidden rounded-lg border border-emerald-200 text-[10px] font-semibold uppercase tracking-wider text-emerald-900 hover:bg-emerald-50 overflow-hidden transition-all duration-300 ease-out whitespace-nowrap ${
+            className={`btn-spring md:hidden rounded-lg border border-emerald-200 text-[10px] font-semibold uppercase tracking-wider text-emerald-900 hover:bg-emerald-50 overflow-hidden whitespace-nowrap ${
               isHeaderCollapsed
                 ? "max-w-0 px-0 py-0 border-0 opacity-0 pointer-events-none"
                 : "px-2 py-1.5 opacity-100"
@@ -118,7 +118,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className={`relative inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-emerald-800 text-[11px] sm:text-sm font-semibold text-white hover:bg-emerald-900 transition-all duration-300 ease-out cursor-pointer overflow-hidden whitespace-nowrap md:w-auto md:px-3.5 md:py-2 ${
+            className={`btn-spring relative inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg bg-emerald-800 text-[11px] sm:text-sm font-semibold text-white hover:bg-emerald-900 cursor-pointer overflow-hidden whitespace-nowrap md:w-auto md:px-3.5 md:py-2 ${
               isHeaderCollapsed
                 ? "w-full py-2.5 px-4 shadow-xs"
                 : "px-2.5 py-1.5 sm:px-3.5 sm:py-2"

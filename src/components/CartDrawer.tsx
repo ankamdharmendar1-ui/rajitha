@@ -108,8 +108,12 @@ export function CartDrawer() {
           ) : (
             <>
               <ul className="divide-y divide-slate-100">
-              {items.map(({ product, quantity }) => (
-                <li key={product.id} className="flex gap-4 py-4">
+              {items.map(({ product, quantity }, idx) => (
+                <li
+                  key={product.id}
+                  style={{ animationDelay: `${Math.min(idx, 5) * 45}ms` }}
+                  className="animate-stagger-in flex gap-4 py-4"
+                >
                   <img
                     src={product.imageUrl}
                     alt={product.name}
@@ -135,7 +139,7 @@ export function CartDrawer() {
                           onClick={() =>
                             updateQuantity(product.id, quantity - 1)
                           }
-                          className="p-1.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                          className="btn-spring p-1.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="h-3.5 w-3.5" />
@@ -148,7 +152,7 @@ export function CartDrawer() {
                           onClick={() =>
                             updateQuantity(product.id, quantity + 1)
                           }
-                          className="p-1.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                          className="btn-spring p-1.5 text-slate-600 hover:bg-slate-50 cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="h-3.5 w-3.5" />
@@ -217,7 +221,7 @@ export function CartDrawer() {
                 pushedCartStateRef.current = false;
                 setIsCartOpen(false);
               }}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 transition-colors"
+              className="btn-spring mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800"
             >
               Proceed to Checkout
               <ArrowRight className="h-4 w-4" />

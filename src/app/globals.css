@@ -83,28 +83,46 @@ body {
 @keyframes rk-stagger-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translate3d(0, 16px, 0) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .animate-stagger-in {
-  animation: rk-stagger-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rk-stagger-in 0.46s cubic-bezier(0.22, 1.12, 0.36, 1) both;
   will-change: transform, opacity;
+}
+
+@keyframes rk-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-spring-pop {
+  animation: rk-pop 0.32s cubic-bezier(0.34, 1.65, 0.64, 1) both;
 }
 
 .btn-spring {
   transition:
-    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 340ms cubic-bezier(0.34, 1.65, 0.64, 1),
     background-color 180ms ease,
-    box-shadow 180ms ease;
+    box-shadow 200ms ease;
+  will-change: transform;
 }
 
 .btn-spring:active {
   transform: scale(0.96);
+  transition-duration: 80ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,7 +131,8 @@ body {
   .animate-sparkle-1,
   .animate-sparkle-2,
   .animate-marquee-ltr,
-  .animate-stagger-in {
+  .animate-stagger-in,
+  .animate-spring-pop {
     animation: none;
   }
   .btn-spring,

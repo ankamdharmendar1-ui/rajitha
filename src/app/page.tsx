@@ -113,8 +113,8 @@ export default function HomePage() {
                     setSelectedCategory(next);
                     trackStoreEvent("category_click", col.title);
                   }}
-                  style={{ animationDelay: `${idx * 55}ms` }}
-                  className="animate-stagger-in group flex flex-col items-center text-center cursor-pointer focus:outline-none active:scale-[0.96] transition-transform duration-200"
+                  style={{ animationDelay: `${idx * 65}ms` }}
+                  className="btn-spring animate-stagger-in group flex flex-col items-center text-center cursor-pointer focus:outline-none"
                 >
                   <div
                     className={`relative h-20 w-20 sm:h-28 sm:w-28 overflow-hidden rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ${
@@ -358,10 +358,32 @@ function ProductCard({
   onAdd: () => void;
 }) {
   const [justAdded, setJustAdded] = useState(false);
+  const [isVisible, setIsVisible] = useState(index < 4);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const isFreeDelivery = product.badge === "Free Delivery";
   const packType = product.name.toLowerCase().includes("bottle")
     ? "Bottle"
     : "Pouch";
+
+  useEffect(() => {
+    if (isVisible) return;
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   function handleAddClick() {
     onAdd();
@@ -369,10 +391,15 @@ function ProductCard({
     setTimeout(() => setJustAdded(false), 1200);
   }
 
+  const rowStaggerMs = (index % 2) * 65 + (index < 4 ? Math.floor(index / 2) * 55 : 0);
+
   return (
     <div
-      style={{ animationDelay: `${Math.min(index, 7) * 45}ms` }}
-      className="animate-stagger-in group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md"
+      ref={cardRef}
+      style={isVisible ? { animationDelay: `${rowStaggerMs}ms` } : undefined}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md ${
+        isVisible ? "animate-stagger-in" : "opacity-0 translate-y-4"
+      }`}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-emerald-50/30 border-b border-emerald-100">
         {/* Bold Weight Pill on Top-Left */}
@@ -443,7 +470,7 @@ function ProductCard({
           }}
           className={`btn-spring mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 sm:px-3 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white cursor-pointer ${
             justAdded
-              ? "bg-emerald-600 hover:bg-emerald-700"
+              ? "animate-spring-pop bg-emerald-600 hover:bg-emerald-700"
               : "bg-emerald-700 hover:bg-emerald-800"
           }`}
         >
