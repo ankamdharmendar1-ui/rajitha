@@ -143,10 +143,10 @@ export default function HomePage() {
                     {col.badge}
                   </span>
 
-                  <h2 className="mt-1 text-[11px] sm:text-sm font-extrabold tracking-tight text-emerald-950 leading-tight">
+                  <h2 className="mt-1.5 text-[10.5px] sm:text-sm font-semibold tracking-tight text-slate-900 leading-tight whitespace-nowrap">
                     {col.title}
                   </h2>
-                  <p className="mt-0.5 text-[9px] sm:text-xs text-emerald-800/70 line-clamp-1">
+                  <p className="mt-0.5 text-[9.5px] sm:text-xs font-medium text-emerald-700/80 whitespace-nowrap">
                     {col.subtitle}
                   </p>
                 </button>
@@ -161,12 +161,6 @@ export default function HomePage() {
         aria-label="Rajitha's Kitchen preparation videos"
         className="border-b border-emerald-100 bg-white py-3 sm:py-4 overflow-hidden touch-pan-y"
       >
-        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 mb-2 flex items-center justify-between">
-          <p className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] text-emerald-800">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-            Freshly Made in Our Hyderabad Kitchen
-          </p>
-        </div>
         <div className="relative w-full overflow-hidden">
           <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused]">
             {[...KITCHEN_VIDEOS, ...KITCHEN_VIDEOS].map((video, idx) => (
@@ -182,31 +176,15 @@ export default function HomePage() {
 
       {/* Products Section */}
       <section className="mx-auto max-w-7xl px-3.5 py-4 sm:px-6 sm:py-8 lg:px-8">
-        <div className="mb-3.5 sm:mb-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm sm:text-lg font-extrabold tracking-tight text-emerald-950">
-              {selectedCategory === "All"
-                ? "All Homemade Products"
-                : selectedCategory}
-            </h2>
-            {selectedCategory !== "All" && (
-              <button
-                type="button"
-                onClick={() => setSelectedCategory("All")}
-                className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
-              >
-                Show All
-              </button>
-            )}
-          </div>
-          <div className="relative w-full sm:w-72">
+        <div className="hidden sm:flex justify-end mb-4">
+          <div className="relative w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-600/70" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search podis, pastes, spices..."
-              className="w-full rounded-xl border border-emerald-200 bg-white py-2 pl-9 pr-4 text-xs sm:text-sm text-emerald-950 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none"
+              className="w-full rounded-lg border border-emerald-200 bg-white py-2 pl-9 pr-4 text-sm text-emerald-950 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none"
             />
           </div>
         </div>
