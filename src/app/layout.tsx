@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Rajitha's Kitchen",
   },
   description:
-    "Shop authentic homemade Karvepaaku Karam Podi, Idli Karam Podi, pure Ginger Garlic Paste, Dhaniya Powder & Turmeric Powder from Rajitha's Kitchen (Rajitha Kitchen), Hyderabad. Free delivery in Telangana & AP.",
+    "Shop authentic homemade Karvepaku Karam Podi, Idli Karam Podi, pure Ginger Garlic Paste, Dhaniya Powder & Turmeric Powder from Rajitha's Kitchen (Rajitha Kitchen), Hyderabad. Free delivery in Telangana & AP.",
   keywords: [
     "Rajitha Kitchen",
     "Rajitha's Kitchen",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "Rajitha's Kitchen store",
     "rajithakitchen.store",
     "homemade karam podi",
-    "karvepaaku karam podi",
+    "karvepaku karam podi",
     "curry leaf powder Hyderabad",
     "idli karam podi",
     "homemade ginger garlic paste",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rajitha's Kitchen (Rajitha Kitchen) | Homemade Podi & Pastes",
     description:
-      "100% homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & fresh Spice Powders from Rajitha's Kitchen, Hyderabad. Free delivery in Telangana & AP.",
+      "100% homemade Karvepaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & fresh Spice Powders from Rajitha's Kitchen, Hyderabad. Free delivery in Telangana & AP.",
     url: SITE_URL,
     siteName: "Rajitha's Kitchen",
     locale: "en_IN",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         url: "/products/karvepaaku-podi.jpg",
         width: 800,
         height: 800,
-        alt: "Rajitha's Kitchen Homemade Karvepaaku Karam Podi",
+        alt: "Rajitha's Kitchen Homemade Karvepaku Karam Podi",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rajitha's Kitchen (Rajitha Kitchen) | Homemade Podi & Pastes",
     description:
-      "Fresh homemade Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & Spice Powders. Free delivery in Telangana & AP.",
+      "Fresh homemade Karvepaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste & Spice Powders. Free delivery in Telangana & AP.",
     images: ["/products/karvepaaku-podi.jpg"],
   },
   icons: {
@@ -128,7 +128,7 @@ const structuredData = {
         returnFees: "https://schema.org/FreeReturn",
       },
       description:
-        "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free delivery across Telangana & Andhra Pradesh (₹50 in Karnataka & Tamil Nadu, ₹100 across the rest of India).",
+        "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free delivery across Telangana & Andhra Pradesh (₹50 in Karnataka & Tamil Nadu, ₹100 across the rest of India).",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Chengicherla",
@@ -226,7 +226,7 @@ const structuredData = {
           name: "Are Rajitha's Kitchen products 100% homemade and preservative-free?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. All Karam Podis (Karvepaaku, Idli, Munagaku, Avisala), Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder are prepared in small homemade batches in Chengicherla, Hyderabad under FSSAI License 23626010000212 with zero artificial preservatives or food colours.",
+            text: "Yes. All Karam Podis (Karvepaku, Idli, Munagaku, Avisala), Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder are prepared in small homemade batches in Chengicherla, Hyderabad under FSSAI License 23626010000212 with zero artificial preservatives or food colours.",
           },
         },
         {

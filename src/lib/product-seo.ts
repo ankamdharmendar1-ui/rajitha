@@ -72,35 +72,37 @@ export const PRODUCT_SEO_PROFILES: Record<string, ProductSeoProfile> = {
 
   rk_karvepaaku_250: {
     alsoKnownAs: [
+      "Karvepaaku Karam Podi",
       "Karivepaku Karam Podi",
       "Curry Leaf Powder",
       "Karuveppilai Podi",
-      "Andhra Karvepaaku Podi",
+      "Andhra Karvepaku Podi",
     ],
     keywords: [
+      "karvepaku karam podi 250g",
       "karvepaaku karam podi 250g",
       "karivepaku podi buy online",
       "curry leaf karam podi hyderabad",
       "homemade andhra karam podi",
       "karuveppilai podi online india",
-      "rajitha's kitchen karvepaaku podi",
+      "rajitha's kitchen karvepaku podi",
       "curry leaf powder for rice idli dosa",
       "no preservative karam podi",
     ],
     ingredients:
-      "Shade-dried fresh curry leaves (karvepaaku), roasted urad dal, chana dal, Guntur red chillies, coriander seeds, cumin, garlic, tamarind, and natural salt.",
+      "Shade-dried fresh curry leaves (karvepaku), roasted urad dal, chana dal, Guntur red chillies, coriander seeds, cumin, garlic, tamarind, and natural salt.",
     howToUse:
       "Mix 1–2 teaspoons with hot steamed rice and pure ghee/sesame oil, or serve alongside hot idli, dosa, pesarattu, and upma.",
     shelfLifeAndStorage:
       "Store in an airtight container in a cool, dry place away from moisture. Best consumed within 4 months of preparation.",
     faqs: [
       {
-        question: "How is Karvepaaku Karam Podi best enjoyed?",
+        question: "How is Karvepaku Karam Podi best enjoyed?",
         answer:
           "Toss 1 to 2 spoons with hot steamed rice and a drizzle of cow ghee or gingelly oil, or pair it as a side chutney powder with idli and dosa.",
       },
       {
-        question: "Is shipping free for Karvepaaku Karam Podi 250g?",
+        question: "Is shipping free for Karvepaku Karam Podi 250g?",
         answer:
           "Yes, shipping is free across Telangana and Andhra Pradesh. Delivery is ₹50 for Karnataka & Tamil Nadu and ₹100 for the rest of India.",
       },
@@ -109,34 +111,36 @@ export const PRODUCT_SEO_PROFILES: Record<string, ProductSeoProfile> = {
 
   rk_karvepaaku_500: {
     alsoKnownAs: [
+      "Karvepaaku Karam Podi 500g",
       "Karivepaku Karam Podi 500g Family Pack",
       "Curry Leaf Powder Half Kg",
       "Karuveppilai Podi 500g",
-      "Andhra Karvepaaku Podi",
+      "Andhra Karvepaku Podi",
     ],
     keywords: [
+      "karvepaku karam podi 500g",
       "karvepaaku karam podi 500g",
       "karivepaku podi half kg online",
       "curry leaf powder 500g",
       "homemade andhra karam podi family pack",
-      "karvepaaku podi price 500g",
+      "karvepaku podi price 500g",
       "rajitha's kitchen karam podi",
       "telugu karam podi online hyderabad",
     ],
     ingredients:
-      "Shade-dried fresh curry leaves (karvepaaku), slow-roasted urad dal, chana dal, sun-dried red chillies, coriander seeds, cumin, garlic, tamarind, and natural salt.",
+      "Shade-dried fresh curry leaves (karvepaku), slow-roasted urad dal, chana dal, sun-dried red chillies, coriander seeds, cumin, garlic, tamarind, and natural salt.",
     howToUse:
       "Great value 500g family pack for daily meals — mix with hot rice and ghee, sprinkle over dosa/uttapam, or stir into stir-fried vegetables.",
     shelfLifeAndStorage:
       "Keep tightly sealed in a cool, dry pantry away from humidity and direct sunlight. Always use a dry spoon. Stays aromatic for up to 4 months.",
     faqs: [
       {
-        question: "Who is the 500g pack of Karvepaaku Karam Podi ideal for?",
+        question: "Who is the 500g pack of Karvepaku Karam Podi ideal for?",
         answer:
           "The 500g family pack is ideal for regular household use or gifting, saving compared to two separate 250g packs while maintaining the same small-batch freshness.",
       },
       {
-        question: "Is Karvepaaku Karam Podi 500g made with artificial colours?",
+        question: "Is Karvepaku Karam Podi 500g made with artificial colours?",
         answer:
           "No. Its rich natural green-spice hue comes purely from fresh shade-dried curry leaves and slow-roasted lentils.",
       },
