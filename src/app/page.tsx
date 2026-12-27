@@ -24,7 +24,7 @@ const FEATURED_COLLECTIONS = [
     category: "Ginger Garlic Paste" as const,
     title: "Ginger Garlic Paste",
     subtitle: "Fresh Pouch & Jars",
-    logoSrc: "/products/ggp-500g-bottle.jpg",
+    logoSrc: "/products/ggp-1kg-bottle.jpg",
     badge: "Bestseller",
   },
   {
