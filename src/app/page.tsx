@@ -58,15 +58,9 @@ const CUSTOMER_REVIEW_IMAGES = [
 ] as const;
 
 const KITCHEN_VIDEOS = [
-  { src: "/videos/video-1.mp4", label: "Fresh Batch" },
-  { src: "/videos/video-2.mp4", label: "Homemade Prep" },
-  { src: "/videos/video-3.mp4", label: "Pure Spices" },
   { src: "/videos/video-4.mp4", label: "Small Batch" },
-  { src: "/videos/video-5.mp4", label: "Hygienic Packing" },
   { src: "/videos/video-6.mp4", label: "Rajitha's Kitchen" },
   { src: "/videos/video-7.mp4", label: "Kitchen Craft" },
-  { src: "/videos/video-8.mp4", label: "Pure Ingredients" },
-  { src: "/videos/video-9.mp4", label: "Fresh Grinding" },
   { src: "/videos/video-10.mp4", label: "Authentic Taste" },
 ] as const;
 
@@ -157,16 +151,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Small Horizontal Left-to-Right Kitchen Videos */}
+      {/* 4 Looping Kitchen Videos (no marquee duplication for zero-lag mobile scroll) */}
       <section
         aria-label="Rajitha's Kitchen preparation videos"
-        className="border-b border-emerald-100 bg-white py-3 sm:py-4 overflow-hidden touch-pan-y"
+        className="border-b border-emerald-100 bg-white py-3 sm:py-4"
       >
-        <div className="relative w-full overflow-hidden">
-          <div className="flex w-max items-center gap-2.5 sm:gap-4 px-4 animate-marquee-ltr hover:[animation-play-state:paused]">
-            {[...KITCHEN_VIDEOS, ...KITCHEN_VIDEOS].map((video, idx) => (
+        <div className="mx-auto max-w-4xl px-3 sm:px-6">
+          <div className="grid grid-cols-4 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-4">
+            {KITCHEN_VIDEOS.map((video) => (
               <KitchenVideoCard
-                key={`kitchen-video-${idx}`}
+                key={video.src}
                 src={video.src}
                 label={video.label}
               />
@@ -331,7 +325,7 @@ function KitchenVideoCard({ src, label }: { src: string; label: string }) {
           el.pause();
         }
       }}
-      className="relative w-24 sm:w-32 shrink-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16] cursor-pointer"
+      className="relative w-full sm:w-32 shrink-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16] cursor-pointer"
     >
       <video
         ref={videoRef}
