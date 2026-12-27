@@ -102,7 +102,7 @@ export default function HomePage() {
             Rajitha&apos;s Kitchen — Homemade Ginger Garlic Paste, Karam Podi &amp; Millet Laddus
           </h1>
           <div className="grid grid-cols-3 gap-2.5 sm:gap-8">
-            {FEATURED_COLLECTIONS.map((col) => {
+            {FEATURED_COLLECTIONS.map((col, idx) => {
               const isSelected = selectedCategory === col.category;
               return (
                 <button
@@ -113,7 +113,8 @@ export default function HomePage() {
                     setSelectedCategory(next);
                     trackStoreEvent("category_click", col.title);
                   }}
-                  className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
+                  style={{ animationDelay: `${idx * 55}ms` }}
+                  className="animate-stagger-in group flex flex-col items-center text-center cursor-pointer focus:outline-none active:scale-[0.96] transition-transform duration-200"
                 >
                   <div
                     className={`relative h-20 w-20 sm:h-28 sm:w-28 overflow-hidden rounded-full flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 ${
@@ -191,10 +192,11 @@ export default function HomePage() {
 
         {/* Product Grid */}
         <div className="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:gap-6 lg:grid-cols-4">
-          {filteredProducts.map((product) => (
+          {filteredProducts.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
+              index={index}
               onAdd={() => addItem(product, 1)}
             />
           ))}
@@ -348,9 +350,11 @@ function KitchenVideoCard({ src, label }: { src: string; label: string }) {
 
 function ProductCard({
   product,
+  index,
   onAdd,
 }: {
   product: Product;
+  index: number;
   onAdd: () => void;
 }) {
   const [justAdded, setJustAdded] = useState(false);
@@ -366,7 +370,10 @@ function ProductCard({
   }
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md">
+    <div
+      style={{ animationDelay: `${Math.min(index, 7) * 45}ms` }}
+      className="animate-stagger-in group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:shadow-md"
+    >
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-emerald-50/30 border-b border-emerald-100">
         {/* Bold Weight Pill on Top-Left */}
         <span className="absolute left-2 top-2 sm:left-2.5 sm:top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] sm:text-xs font-extrabold text-slate-900 border border-neutral-200 shadow-xs">
@@ -434,7 +441,7 @@ function ProductCard({
             trackStoreEvent("add_to_cart", product.name);
             handleAddClick();
           }}
-          className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 sm:px-3 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white transition-colors cursor-pointer active:scale-[0.98] ${
+          className={`btn-spring mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 sm:px-3 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-white cursor-pointer ${
             justAdded
               ? "bg-emerald-600 hover:bg-emerald-700"
               : "bg-emerald-700 hover:bg-emerald-800"
