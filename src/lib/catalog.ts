@@ -393,16 +393,16 @@ export function calculateShippingInr(
 }
 
 /**
- * Computes parcel box dimensions (in cm) by total parcel weight for Delhivery One:
- * - Under 1 kg (incl. <= 500g): 19 × 14 × 9 cm
- * - 1 kg to 1.5 kg: 14 × 14 × 20 cm
- * - Above 1.5 kg up to 2.25 kg (incl. 2 kg – 2.25 kg): 24 × 14 × 24 cm
+ * Computes parcel box dimensions (in cm) by total parcel gross weight for Delhivery One:
+ * - Under 900g (single 100g, 250g, or 500g orders incl. +200g packing): 19 × 14 × 9 cm
+ * - 900g to 1.5 kg (incl. 500g + 250g = 950g gross, and 1 kg orders): 14 × 14 × 20 cm
+ * - Above 1.5 kg up to 2.25 kg: 24 × 14 × 24 cm
  * - Above 2.25 kg: 24 × 14 × (24 + extra height) cm
  */
 export function calculateParcelDimensionsCm(
   totalWeightGrams: number
 ): ProductDimensionsCm {
-  if (totalWeightGrams < 1000) {
+  if (totalWeightGrams < 900) {
     return { length: 19, width: 14, height: 9 };
   }
   if (totalWeightGrams <= 1500) {
