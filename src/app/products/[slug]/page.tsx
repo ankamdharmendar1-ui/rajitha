@@ -30,7 +30,7 @@ export async function generateMetadata({
     title: {
       absolute: product.seoTitle,
     },
-    description: `${product.description} Order online at ₹${product.priceInr} from Rajitha's Kitchen, Hyderabad. FSSAI certified (23626010000212).`,
+    description: `${product.description}${seoProfile ? ` (${seoProfile.teluguToEnglish}).` : ""} Order online at ₹${product.priceInr} from Rajitha's Kitchen, Hyderabad. FSSAI certified (23626010000212).`,
     keywords: seoProfile?.keywords,
     alternates: {
       canonical: `/products/${product.slug}`,
@@ -82,7 +82,12 @@ export default async function ProductDetailPage({
         url: `${SITE_URL}/products/${product.slug}`,
         category: product.category,
         description: product.description,
-        ...(seoProfile ? { keywords: seoProfile.keywords.join(", ") } : {}),
+        ...(seoProfile
+          ? {
+              alternateName: seoProfile.alsoKnownAs,
+              keywords: seoProfile.keywords.join(", "),
+            }
+          : {}),
         weight: {
           "@type": "QuantitativeValue",
           value: product.weightGrams,
@@ -310,7 +315,13 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
-          <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4">
+          <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 space-y-1.5">
+            <p className="text-xs font-semibold text-emerald-900">
+              Telugu &amp; English:{" "}
+              <span className="font-medium text-slate-800">
+                {seoProfile.teluguToEnglish}
+              </span>
+            </p>
             <p className="text-xs font-semibold text-emerald-900">
               Also searched as:{" "}
               <span className="font-normal text-slate-700">

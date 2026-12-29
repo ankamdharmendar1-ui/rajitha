@@ -55,6 +55,7 @@ export async function GET() {
         freeShippingEligibleInTgAp: p.badge === "Free Delivery",
         url: `${SITE_URL}/products/${p.slug}`,
         imageUrl: `${SITE_URL}${p.imageUrl}`,
+        teluguToEnglish: seo?.teluguToEnglish ?? null,
         alsoKnownAs: seo?.alsoKnownAs ?? [],
         keywords: seo?.keywords ?? [],
         ingredients: seo?.ingredients ?? null,
