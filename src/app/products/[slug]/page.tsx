@@ -191,7 +191,7 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-10 lg:px-8">
+    <div className="mx-auto max-w-5xl px-3.5 py-2.5 sm:px-6 sm:py-8 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -199,18 +199,15 @@ export default async function ProductDetailPage({
 
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-blue-600"
+        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-emerald-700 transition-colors"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         Back to all Rajitha&apos;s Kitchen products
       </Link>
 
-      <div className="mt-3 sm:mt-5 grid grid-cols-1 gap-4 md:gap-8 md:grid-cols-2 md:items-start">
+      <div className="mt-2 sm:mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-[380px_1fr] lg:grid-cols-[430px_1fr] md:gap-8 lg:gap-10 md:items-start">
         {/* Product Image */}
-        <div className="relative mx-auto w-full max-w-[250px] sm:max-w-[300px] md:max-w-none aspect-[4/5] overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/30 shadow-xs">
-          <span className="absolute left-2.5 top-2.5 z-10 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] sm:text-xs font-extrabold text-slate-900 border border-neutral-200 shadow-xs">
-            {weightLabel}
-          </span>
+        <div className="relative mx-auto w-full max-w-[205px] sm:max-w-[260px] md:max-w-none aspect-square md:aspect-[4/4.3] md:sticky md:top-24 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/30 shadow-xs">
           <span
             title="100% Vegetarian"
             className="absolute right-2.5 top-2.5 z-10 flex h-5 w-5 items-center justify-center rounded-xs border-2 border-emerald-700 bg-white/95 shadow-xs"
@@ -225,26 +222,29 @@ export default async function ProductDetailPage({
         </div>
 
         {/* Product Details */}
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-emerald-700">
+        <div className="flex flex-col md:rounded-2xl md:border md:border-emerald-100 md:bg-white md:p-6 md:shadow-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-semibold text-emerald-700 uppercase tracking-wide">
               {product.category} • 100% Homemade
+            </span>
+            <span className="hidden sm:inline-block text-[11px] text-slate-400">
+              SKU: {product.sku}
             </span>
           </div>
 
-          <h1 className="mt-1 sm:mt-2 text-xl sm:text-3xl font-bold text-slate-900">
+          <h1 className="mt-1 sm:mt-1.5 text-lg sm:text-2xl lg:text-[26px] font-extrabold tracking-tight text-slate-900 leading-snug">
             {product.name}
           </h1>
 
-          <div className="mt-1 sm:mt-2 flex items-center gap-1.5 text-[11px] sm:text-sm text-slate-600">
+          <div className="mt-1 flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-600">
             <span className="font-semibold text-emerald-700">
               ✓ FSSAI Certified (23626010000212)
             </span>
-            <span className="text-slate-300">•</span>
-            <span className="text-[11px] sm:text-xs text-slate-500">SKU: {product.sku}</span>
+            <span className="sm:hidden text-slate-300">•</span>
+            <span className="sm:hidden text-[11px] text-slate-500">SKU: {product.sku}</span>
           </div>
 
-          <div className="mt-2.5 sm:mt-4 flex items-center gap-2.5">
+          <div className="mt-2 sm:mt-4 flex items-center gap-2.5">
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               {product.priceInr.toLocaleString("en-IN")}
             </span>
@@ -252,15 +252,15 @@ export default async function ProductDetailPage({
               {packType} • {weightLabel}
             </span>
           </div>
-          <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
+          <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-slate-500">
             Inclusive of all taxes • Dispatched fresh from Hyderabad
           </p>
 
-          <div className="mt-3.5 sm:mt-5">
+          <div className="mt-2.5 sm:mt-5">
             <ProductAddButton product={product} />
           </div>
 
-          <div className="mt-3.5 sm:mt-5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm font-medium text-emerald-950 flex items-center gap-2.5">
+          <div className="mt-3 sm:mt-4 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium text-emerald-950 flex items-center gap-2">
             <Truck className="h-4 w-4 text-emerald-700 shrink-0" />
             <span>
               {isFreeDelivery
@@ -269,18 +269,18 @@ export default async function ProductDetailPage({
             </span>
           </div>
 
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
+          <p className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed text-slate-700">
             {product.description}
           </p>
 
-          <div className="mt-3 sm:mt-4 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
+          <div className="mt-3 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" /> 100% Homemade
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" /> No Preservatives
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" /> FSSAI: 23626010000212
             </span>
           </div>
