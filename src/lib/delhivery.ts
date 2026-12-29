@@ -3,18 +3,11 @@ import { calculateParcelDimensionsCm } from "./catalog";
 import type { OrderRecord, ShipmentInfo, TrackingScan } from "./orders";
 
 /**
- * Adds packaging weight for Delhivery One manifestation:
- * - 1 or 2 total items: +200g total box weight
- * - 3 or more total items: +200g per item
+ * Adds +200g box/packaging weight per parcel for Delhivery One manifestation.
  */
-function calculateDelhiveryGrossWeightGrams(
-  netWeightGrams: number,
-  totalQuantity: number
-): number {
+function calculateDelhiveryGrossWeightGrams(netWeightGrams: number): number {
   const baseWeight = Math.max(100, netWeightGrams);
-  const qty = Math.max(1, totalQuantity);
-  const packingWeightGrams = qty <= 2 ? 200 : qty * 200;
-  return baseWeight + packingWeightGrams;
+  return baseWeight + 200;
 }
 
 function sanitizeDelhiveryText(value: string, maxLen = 200): string {
@@ -257,8 +250,7 @@ export async function createDelhiveryShipment(
     0
   );
   const grossWeightGrams = calculateDelhiveryGrossWeightGrams(
-    order.totalWeightGrams,
-    totalQuantity
+    order.totalWeightGrams
   );
   const dims = calculateParcelDimensionsCm(grossWeightGrams);
   const shipmentPayload: Record<string, string | number> = {
