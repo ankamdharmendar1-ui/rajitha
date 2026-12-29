@@ -325,7 +325,8 @@ export const PRODUCT_SEO_PROFILES: Record<string, ProductSeoProfile> = {
       "Chemical-Free Natural Turmeric",
     ],
     keywords: [
-      "homemade turmeric powder 100g",
+      "homemade turmeric powder 250g",
+      "pure turmeric powder 250g online",
       "pure turmeric powder buy online",
       "pure haldi powder buy online",
       "natural pasupu hyderabad",
@@ -347,9 +348,9 @@ export const PRODUCT_SEO_PROFILES: Record<string, ProductSeoProfile> = {
           "Yes. It is 100% natural, freshly ground turmeric root (pasupu) with zero artificial dyes or adulterants.",
       },
       {
-        question: "Can I order Turmeric Powder along with Karam Podi for free shipping in TS & AP?",
+        question: "Is shipping free for Turmeric Powder 250g?",
         answer:
-          "Yes! If you add any Karam Podi or Ginger Garlic Paste to your cart along with Turmeric Powder, delivery across Telangana & Andhra Pradesh becomes completely free.",
+          "Yes! Shipping is free across Telangana & Andhra Pradesh. Delivery is ₹50 for Karnataka & Tamil Nadu and ₹100 for the rest of India.",
       },
     ],
   },

@@ -248,18 +248,18 @@ export const PRODUCTS: Product[] = [
   {
     id: "rk_turmeric_100",
     slug: "turmeric-powder-100g",
-    sku: "RK-TUR-100",
-    name: "Pure Homemade Turmeric Powder - 100g",
+    sku: "RK-TUR-250",
+    name: "Pure Homemade Turmeric Powder - 250g",
     seoTitle:
-      "Rajitha's Kitchen Pure Homemade Turmeric Powder (Haldi Powder) - 100g | 100% Natural",
+      "Rajitha's Kitchen Pure Homemade Turmeric Powder (Haldi Powder) - 250g | 100% Natural",
     category: "Spice Powders",
-    priceInr: 60,
-    weightGrams: 100,
-    dimensionsCm: { length: 14, width: 10, height: 3 },
+    priceInr: 200,
+    weightGrams: 250,
+    dimensionsCm: { length: 16, width: 11, height: 4 },
     imageUrl: "/products/turmeric-100g.jpg",
     description:
       "100% natural, chemical-free homemade turmeric (haldi) powder with zero preservatives. Rich aroma and vibrant natural color.",
-    badge: "100% Natural",
+    badge: "Free Delivery",
     accentColor: "#d97706",
     inStock: true,
     rating: 4.9,
@@ -275,10 +275,7 @@ export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
 
-const PAID_DELIVERY_PRODUCT_IDS = new Set([
-  "rk_dhaniya_250",
-  "rk_turmeric_100",
-]);
+const PAID_DELIVERY_PRODUCT_IDS = new Set(["rk_dhaniya_250"]);
 
 export interface ShippingLocation {
   state?: string;
