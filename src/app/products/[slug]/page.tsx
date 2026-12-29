@@ -223,26 +223,9 @@ export default async function ProductDetailPage({
 
         {/* Product Details */}
         <div className="flex flex-col md:rounded-2xl md:border md:border-emerald-100 md:bg-white md:p-6 md:shadow-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] sm:text-xs font-semibold text-emerald-700 uppercase tracking-wide">
-              {product.category} • 100% Homemade
-            </span>
-            <span className="hidden sm:inline-block text-[11px] text-slate-400">
-              SKU: {product.sku}
-            </span>
-          </div>
-
-          <h1 className="mt-1 sm:mt-1.5 text-lg sm:text-2xl lg:text-[26px] font-extrabold tracking-tight text-slate-900 leading-snug">
+          <h1 className="text-lg sm:text-2xl lg:text-[26px] font-extrabold tracking-tight text-slate-900 leading-snug">
             {product.name}
           </h1>
-
-          <div className="mt-1 flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-600">
-            <span className="font-semibold text-emerald-700">
-              ✓ FSSAI Certified (23626010000212)
-            </span>
-            <span className="sm:hidden text-slate-300">•</span>
-            <span className="sm:hidden text-[11px] text-slate-500">SKU: {product.sku}</span>
-          </div>
 
           <div className="mt-2 sm:mt-4 flex items-center gap-2.5">
             <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
