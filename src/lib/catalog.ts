@@ -233,7 +233,7 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Pure Dhaniya Powder (Coriander Powder) - 250g | Freshly Milled",
     category: "Spice Powders",
-    priceInr: 60,
+    priceInr: 140,
     weightGrams: 250,
     dimensionsCm: { length: 16, width: 11, height: 4 },
     imageUrl: "/products/dhaniya-250g.jpg",
