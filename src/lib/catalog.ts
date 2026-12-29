@@ -253,7 +253,7 @@ export const PRODUCTS: Product[] = [
     seoTitle:
       "Rajitha's Kitchen Pure Homemade Turmeric Powder (Haldi Powder) - 100g | 100% Natural",
     category: "Spice Powders",
-    priceInr: 50,
+    priceInr: 60,
     weightGrams: 100,
     dimensionsCm: { length: 14, width: 10, height: 3 },
     imageUrl: "/products/turmeric-100g.jpg",

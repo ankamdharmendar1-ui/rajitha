@@ -107,7 +107,7 @@ const structuredData = {
       image: `${SITE_URL}/logo.png`,
       email: "contact@rajithakitchen.store",
       telephone: "+919121560613",
-      priceRange: "₹50 - ₹370",
+      priceRange: "₹60 - ₹420",
       currenciesAccepted: "INR",
       paymentAccepted: "UPI, Credit Card, Debit Card, Netbanking, Wallets",
       contactPoint: {
