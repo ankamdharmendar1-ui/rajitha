@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
       totalWeightGrams += product.weightGrams * item.quantity;
     }
 
-    const dimensionsCm = calculateParcelDimensionsCm(totalWeightGrams);
+    const dimensionsCm = calculateParcelDimensionsCm(totalWeightGrams + 200);
 
     // 2. Verify Delhivery One pincode serviceability (non-blocking if lookup API is slow/down)
     try {

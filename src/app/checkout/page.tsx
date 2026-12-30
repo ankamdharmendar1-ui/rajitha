@@ -299,9 +299,9 @@ export default function CheckoutPage() {
         prefill: {
           name: form.name,
           email: form.email.trim() || undefined,
-          contact: `+91${form.phone}`,
+          contact: `+91${cleanPhone}`,
         },
-        theme: { color: "#2563eb" },
+        theme: { color: "#047857" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;

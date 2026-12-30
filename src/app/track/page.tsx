@@ -87,8 +87,11 @@ function TrackContent() {
       const localMatch = recentOrders.find(
         (o) => o.orderId === clean || o.waybill === clean
       );
-      const effectiveWaybill =
+      const rawWaybill =
         fallbackWaybill || localMatch?.waybill || (clean.startsWith("ORD-") ? "" : clean);
+      const effectiveWaybill = rawWaybill.startsWith("MANUAL_CHECK")
+        ? ""
+        : rawWaybill;
 
       const params = new URLSearchParams();
       if (clean.startsWith("ORD-")) {
@@ -132,6 +135,7 @@ function TrackContent() {
   );
 
   useEffect(() => {
+    if (!initialOrderId && !initialWaybill) return;
     queueMicrotask(() => {
       if (initialOrderId) {
         fetchTracking(initialOrderId, initialWaybill);
@@ -139,7 +143,8 @@ function TrackContent() {
         fetchTracking(initialWaybill, initialWaybill);
       }
     });
-  }, [initialOrderId, initialWaybill, fetchTracking]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialOrderId, initialWaybill]);
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();

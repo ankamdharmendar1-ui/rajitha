@@ -64,8 +64,18 @@ export interface OrderRecord {
 const DATA_DIR = path.join(process.cwd(), "data");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
 
-// In-memory fallback for stateless/edge runtimes (e.g. Cloudflare Workers)
+// In-memory fallback for stateless/edge runtimes (e.g. Cloudflare Workers), capped to prevent unbounded growth
+const MAX_MEMORY_ORDERS = 500;
 const memoryOrders: Record<string, OrderRecord> = {};
+
+function pruneMemoryOrders(): void {
+  const keys = Object.keys(memoryOrders);
+  if (keys.length <= MAX_MEMORY_ORDERS) return;
+  const excess = keys.length - MAX_MEMORY_ORDERS;
+  for (let i = 0; i < excess; i++) {
+    delete memoryOrders[keys[i]];
+  }
+}
 
 async function readAllOrders(): Promise<Record<string, OrderRecord>> {
   try {
@@ -79,6 +89,7 @@ async function readAllOrders(): Promise<Record<string, OrderRecord>> {
 
 async function writeAllOrders(orders: Record<string, OrderRecord>): Promise<void> {
   Object.assign(memoryOrders, orders);
+  pruneMemoryOrders();
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
     const tmpFile = `${ORDERS_FILE}.tmp`;

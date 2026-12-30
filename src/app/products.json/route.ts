@@ -24,7 +24,7 @@ export async function GET() {
       paymentMethods: ["UPI", "Cards", "Netbanking", "Wallets (Razorpay)"],
       shippingPolicy: {
         telanganaAndAndhraPradesh:
-          "Free on all Karam Podi & Ginger Garlic Paste orders; ₹45 for spice-powder-only orders",
+          "Free on all Karam Podi, Ginger Garlic Paste & Turmeric Powder orders; ₹45 for Dhaniya-Powder-only orders",
         karnatakaAndTamilNadu: "₹50 flat per order",
         restOfIndia: "₹100 flat per order",
         dispatchTimeDays: "1-2 business days",

@@ -209,8 +209,8 @@ export function CartDrawer() {
               </p>
               {estimatedPrepaidShipping > 0 && (
                 <p className="text-xs text-slate-500">
-                  Add any Podi or Ginger Garlic Paste to waive the ₹45 spice
-                  powder fee in TS &amp; AP.
+                  Add any Podi, Ginger Garlic Paste, or Turmeric Powder to waive
+                  the ₹45 Dhaniya Powder delivery fee in TS &amp; AP.
                 </p>
               )}
             </div>
