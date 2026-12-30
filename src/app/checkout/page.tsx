@@ -398,7 +398,6 @@ export default function CheckoutPage() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Aarav Sharma"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -411,7 +410,6 @@ export default function CheckoutPage() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="aarav@example.com (optional)"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -427,7 +425,6 @@ export default function CheckoutPage() {
                   maxLength={14}
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="9876543210"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -443,7 +440,6 @@ export default function CheckoutPage() {
                   onChange={(e) =>
                     setForm({ ...form, addressLine1: e.target.value })
                   }
-                  placeholder="Flat 402, Greenview Residency, MG Road"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -459,7 +455,6 @@ export default function CheckoutPage() {
                   onChange={(e) =>
                     setForm({ ...form, addressLine2: e.target.value })
                   }
-                  placeholder="Near Metro Station"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -492,7 +487,6 @@ export default function CheckoutPage() {
                   type="text"
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  placeholder="Enter your city, town, or village"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
               </div>
@@ -510,7 +504,6 @@ export default function CheckoutPage() {
                   onChange={(e) =>
                     setForm({ ...form, pincode: e.target.value })
                   }
-                  placeholder="560001"
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-slate-900 focus:outline-none"
                 />
                 {serviceability.loading && (
