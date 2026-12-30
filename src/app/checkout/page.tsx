@@ -533,47 +533,15 @@ export default function CheckoutPage() {
           </div>
 
           {/* Mobile Order Summary (shown above Pay button) */}
-          <div className="lg:hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
-            <ul className="mt-4 divide-y divide-slate-100">
-              {items.map(({ product, quantity }) => (
-                <li
-                  key={product.id}
-                  className="flex items-center justify-between py-3 text-sm"
-                >
-                  <div>
-                    <p className="font-medium text-slate-900">{product.name}</p>
-                    <p className="text-xs text-slate-500">
-                      Qty {quantity} • {product.weightGrams * quantity}g
-                    </p>
-                  </div>
-                  <span className="font-semibold text-slate-900">
-                    ₹{(product.priceInr * quantity).toLocaleString("en-IN")}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
-              <div className="flex justify-between text-slate-600">
-                <span>Subtotal</span>
-                <span>₹{subtotalInr.toLocaleString("en-IN")}</span>
-              </div>
-              <div className="flex justify-between text-slate-600">
-                <span>Shipping ({totalWeightGrams}g)</span>
-                <span
-                  className={`font-semibold ${
-                    shippingInr === 0 ? "text-emerald-700" : "text-slate-900"
-                  }`}
-                >
-                  {shippingInr === 0 ? "FREE" : `₹${shippingInr}`}
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500">{shippingZoneNote}</p>
-              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
-                <span>Total Payable</span>
-                <span>₹{totalInr.toLocaleString("en-IN")}</span>
-              </div>
-            </div>
+          <div className="lg:hidden">
+            <OrderSummaryCard
+              items={items}
+              subtotalInr={subtotalInr}
+              shippingInr={shippingInr}
+              totalInr={totalInr}
+              totalWeightGrams={totalWeightGrams}
+              shippingZoneNote={shippingZoneNote}
+            />
           </div>
 
           {errorMsg && (
@@ -586,7 +554,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting || serviceability.serviceable === false}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
+            className="btn-spring flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white shadow-xs hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
           >
             <Lock className="h-4 w-4" />
             {submitting
@@ -634,51 +602,17 @@ export default function CheckoutPage() {
 
         {/* Right: Desktop Order Summary */}
         <div className="hidden lg:block lg:col-span-5">
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
-            <ul className="mt-4 divide-y divide-slate-100">
-              {items.map(({ product, quantity }) => (
-                <li
-                  key={product.id}
-                  className="flex items-center justify-between py-3 text-sm"
-                >
-                  <div>
-                    <p className="font-medium text-slate-900">{product.name}</p>
-                    <p className="text-xs text-slate-500">
-                      Qty {quantity} • {product.weightGrams * quantity}g
-                    </p>
-                  </div>
-                  <span className="font-semibold text-slate-900">
-                    ₹{(product.priceInr * quantity).toLocaleString("en-IN")}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
-              <div className="flex justify-between text-slate-600">
-                <span>Subtotal</span>
-                <span>₹{subtotalInr.toLocaleString("en-IN")}</span>
-              </div>
-              <div className="flex justify-between text-slate-600">
-                <span>Shipping ({totalWeightGrams}g)</span>
-                <span
-                  className={`font-semibold ${
-                    shippingInr === 0 ? "text-emerald-700" : "text-slate-900"
-                  }`}
-                >
-                  {shippingInr === 0 ? "FREE" : `₹${shippingInr}`}
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500">{shippingZoneNote}</p>
-              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
-                <span>Total Payable</span>
-                <span>₹{totalInr.toLocaleString("en-IN")}</span>
-              </div>
-            </div>
-
-            <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-600">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+          <div className="sticky top-24 space-y-4">
+            <OrderSummaryCard
+              items={items}
+              subtotalInr={subtotalInr}
+              shippingInr={shippingInr}
+              totalInr={totalInr}
+              totalWeightGrams={totalWeightGrams}
+              shippingZoneNote={shippingZoneNote}
+            />
+            <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
               <p>
                 Prices are verified on our server. Razorpay payments require
                 HMAC-SHA256 signature verification before your order is
@@ -754,6 +688,99 @@ export default function CheckoutPage() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function OrderSummaryCard({
+  items,
+  subtotalInr,
+  shippingInr,
+  totalInr,
+  totalWeightGrams,
+  shippingZoneNote,
+}: {
+  items: Array<{
+    product: {
+      id: string;
+      name: string;
+      priceInr: number;
+      weightGrams: number;
+      imageUrl: string;
+    };
+    quantity: number;
+  }>;
+  subtotalInr: number;
+  shippingInr: number;
+  totalInr: number;
+  totalWeightGrams: number;
+  shippingZoneNote: string;
+}) {
+  const totalItemCount = items.reduce((sum, i) => sum + i.quantity, 0);
+
+  return (
+    <div className="rounded-2xl border border-emerald-200/80 bg-white p-4 sm:p-6 shadow-xs">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 className="text-base sm:text-lg font-bold text-slate-900">
+          Order Summary
+        </h2>
+        <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+          {totalItemCount} {totalItemCount === 1 ? "item" : "items"}
+        </span>
+      </div>
+
+      <ul className="divide-y divide-slate-100">
+        {items.map(({ product, quantity }) => (
+          <li
+            key={product.id}
+            className="flex items-center gap-3 py-3 text-sm"
+          >
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              className="h-12 w-12 shrink-0 rounded-xl border border-slate-200 bg-white object-cover"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-slate-900 text-xs sm:text-sm leading-snug line-clamp-2">
+                {product.name}
+              </p>
+              <p className="mt-0.5 text-[11px] sm:text-xs text-slate-500">
+                Qty {quantity} • {product.weightGrams * quantity}g
+              </p>
+            </div>
+            <span className="shrink-0 font-bold text-slate-900 text-sm">
+              ₹{(product.priceInr * quantity).toLocaleString("en-IN")}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="space-y-2 border-t border-slate-100 pt-3 text-xs sm:text-sm">
+        <div className="flex items-center justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span className="font-medium text-slate-900">
+            ₹{subtotalInr.toLocaleString("en-IN")}
+          </span>
+        </div>
+        <div className="flex items-center justify-between text-slate-600">
+          <span>Shipping ({totalWeightGrams}g)</span>
+          <span
+            className={`font-bold ${
+              shippingInr === 0 ? "text-emerald-700" : "text-slate-900"
+            }`}
+          >
+            {shippingInr === 0 ? "FREE" : `₹${shippingInr}`}
+          </span>
+        </div>
+        <p className="rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600 leading-relaxed">
+          {shippingZoneNote}
+        </p>
+      </div>
+
+      <div className="mt-3 flex items-center justify-between rounded-xl bg-emerald-50/80 border border-emerald-200 px-3.5 py-2.5 text-sm sm:text-base font-extrabold text-emerald-950">
+        <span>Total Payable</span>
+        <span>₹{totalInr.toLocaleString("en-IN")}</span>
+      </div>
     </div>
   );
 }
