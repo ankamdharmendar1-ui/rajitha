@@ -539,43 +539,6 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* Payment Method */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-            <h2 className="text-lg font-bold text-slate-900">
-              Payment Method
-            </h2>
-            <div className="mt-4">
-              <div className="flex flex-col items-start rounded-xl border border-blue-600 bg-blue-50/50 p-4 text-left ring-1 ring-blue-600">
-                <div className="flex w-full items-center justify-between">
-                  <span className="text-sm font-semibold text-slate-900">
-                    Razorpay Online
-                  </span>
-                  <CreditCard className="h-4 w-4 text-blue-600" />
-                </div>
-                <p className="mt-1 text-xs text-slate-600">
-                  UPI, Cards, Netbanking &amp; Wallets
-                </p>
-                <span
-                  className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                    shippingInr === 0
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-amber-100 text-amber-800"
-                  }`}
-                >
-                  {shippingInr === 0
-                    ? "✓ Free Delivery (Telangana & Andhra Pradesh)"
-                    : shippingInr === 45
-                    ? "₹45 Delivery Charge (Free with any Podi/Paste)"
-                    : `₹${shippingInr} Delivery Charge (${shippingZoneNote})`}
-                </span>
-                <p className="mt-1.5 text-[11px] text-slate-500">
-                  Free delivery is for Telangana &amp; Andhra Pradesh only • ₹50
-                  Karnataka &amp; Tamil Nadu • ₹100 other states
-                </p>
-              </div>
-            </div>
-          </div>
-
           {/* Mobile Order Summary (shown above Pay button) */}
           <div className="lg:hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 className="text-lg font-bold text-slate-900">Order Summary</h2>
@@ -637,6 +600,43 @@ export default function CheckoutPage() {
               ? "Processing..."
               : `Pay ₹${totalInr.toLocaleString("en-IN")} Securely`}
           </button>
+
+          {/* Payment Method */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <h2 className="text-lg font-bold text-slate-900">
+              Payment Method
+            </h2>
+            <div className="mt-4">
+              <div className="flex flex-col items-start rounded-xl border border-blue-600 bg-blue-50/50 p-4 text-left ring-1 ring-blue-600">
+                <div className="flex w-full items-center justify-between">
+                  <span className="text-sm font-semibold text-slate-900">
+                    Razorpay Online
+                  </span>
+                  <CreditCard className="h-4 w-4 text-blue-600" />
+                </div>
+                <p className="mt-1 text-xs text-slate-600">
+                  UPI, Cards, Netbanking &amp; Wallets
+                </p>
+                <span
+                  className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    shippingInr === 0
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  {shippingInr === 0
+                    ? "✓ Free Delivery (Telangana & Andhra Pradesh)"
+                    : shippingInr === 45
+                    ? "₹45 Delivery Charge (Free with any Podi/Paste)"
+                    : `₹${shippingInr} Delivery Charge (${shippingZoneNote})`}
+                </span>
+                <p className="mt-1.5 text-[11px] text-slate-500">
+                  Free delivery is for Telangana &amp; Andhra Pradesh only • ₹50
+                  Karnataka &amp; Tamil Nadu • ₹100 other states
+                </p>
+              </div>
+            </div>
+          </div>
         </form>
 
         {/* Right: Desktop Order Summary */}
