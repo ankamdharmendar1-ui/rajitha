@@ -62,6 +62,7 @@ const KITCHEN_VIDEOS = [
   { src: "/videos/video-4.mp4", label: "Small Batch" },
   { src: "/videos/video-6.mp4", label: "Rajitha's Kitchen" },
   { src: "/videos/video-7.mp4", label: "Kitchen Craft" },
+  { src: "/videos/video-8.mp4", label: "Pure Ingredients" },
   { src: "/videos/video-10.mp4", label: "Authentic Taste" },
 ] as const;
 
@@ -152,13 +153,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4 Looping Kitchen Videos (no marquee duplication for zero-lag mobile scroll) */}
+      {/* 5 Looping Kitchen Videos in Smooth Swipeable Strip (zero marquee lag) */}
       <section
         aria-label="Rajitha's Kitchen preparation videos"
         className="border-b border-emerald-100 bg-white py-3 sm:py-4"
       >
-        <div className="mx-auto max-w-4xl px-3 sm:px-6">
-          <div className="grid grid-cols-4 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-4">
+        <div className="mx-auto max-w-5xl px-3 sm:px-6">
+          <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory sm:justify-center sm:gap-4">
             {KITCHEN_VIDEOS.map((video) => (
               <KitchenVideoCard
                 key={video.src}
@@ -326,7 +327,7 @@ function KitchenVideoCard({ src, label }: { src: string; label: string }) {
           el.pause();
         }
       }}
-      className="relative w-full sm:w-32 shrink-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16] cursor-pointer"
+      className="relative w-[26%] min-w-[88px] sm:w-32 shrink-0 snap-start overflow-hidden rounded-xl border border-emerald-200 bg-emerald-950 shadow-xs aspect-[9/16] cursor-pointer"
     >
       <video
         ref={videoRef}
