@@ -98,7 +98,7 @@ const structuredData = {
       url: SITE_URL,
     },
     {
-      "@type": "OnlineStore",
+      "@type": ["OnlineStore", "Organization"],
       name: "Rajitha's Kitchen",
       legalName: "Rajitha Vegetables",
       alternateName: ["Rajitha Kitchen", "rajithakitchen.store"],
@@ -126,7 +126,87 @@ const structuredData = {
         merchantReturnDays: 2,
         returnMethod: "https://schema.org/ReturnByMail",
         returnFees: "https://schema.org/FreeReturn",
+        merchantReturnLink: `${SITE_URL}/cancellation-refund`,
       },
+      hasShippingService: [
+        {
+          "@type": "ShippingService",
+          name: "Free Surface Delivery (Telangana & Andhra Pradesh)",
+          fulfillmentType: "https://schema.org/FulfillmentTypeDelivery",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 2,
+            unitCode: "DAY",
+          },
+          shippingConditions: {
+            "@type": "ShippingConditions",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+              addressRegion: ["Telangana", "Andhra Pradesh"],
+            },
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: 0,
+              currency: "INR",
+            },
+            transitTime: {
+              "@type": "QuantitativeValue",
+              minValue: 2,
+              maxValue: 4,
+              unitCode: "DAY",
+            },
+          },
+        },
+        {
+          "@type": "ShippingService",
+          name: "Standard Surface Delivery (Karnataka & Tamil Nadu)",
+          fulfillmentType: "https://schema.org/FulfillmentTypeDelivery",
+          shippingConditions: {
+            "@type": "ShippingConditions",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+              addressRegion: ["Karnataka", "Tamil Nadu"],
+            },
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: 50,
+              currency: "INR",
+            },
+            transitTime: {
+              "@type": "QuantitativeValue",
+              minValue: 3,
+              maxValue: 5,
+              unitCode: "DAY",
+            },
+          },
+        },
+        {
+          "@type": "ShippingService",
+          name: "Pan-India Surface Delivery (Rest of India)",
+          fulfillmentType: "https://schema.org/FulfillmentTypeDelivery",
+          shippingConditions: {
+            "@type": "ShippingConditions",
+            shippingDestination: {
+              "@type": "DefinedRegion",
+              addressCountry: "IN",
+            },
+            shippingRate: {
+              "@type": "MonetaryAmount",
+              value: 100,
+              currency: "INR",
+            },
+            transitTime: {
+              "@type": "QuantitativeValue",
+              minValue: 3,
+              maxValue: 6,
+              unitCode: "DAY",
+            },
+          },
+        },
+      ],
       description:
         "Rajitha's Kitchen (Rajitha Kitchen) offers 100% homemade, preservative-free Karvepaku Karam Podi, Idli Karam Podi, Ginger Garlic Paste, Dhaniya Powder, and Turmeric Powder from Hyderabad with free delivery across Telangana & Andhra Pradesh (₹50 in Karnataka & Tamil Nadu, ₹100 across the rest of India).",
       address: {
