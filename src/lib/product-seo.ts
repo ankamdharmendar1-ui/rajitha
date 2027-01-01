@@ -309,9 +309,9 @@ export const PRODUCT_SEO_PROFILES: Record<string, ProductSeoProfile> = {
           "Yes. Only cleaned whole coriander seeds (dhaniyalu) are milled—zero husk fillers, zero artificial aroma, and zero anti-caking agents.",
       },
       {
-        question: "How is shipping charged on Dhaniya Powder?",
+        question: "Is shipping free for Dhaniya Powder 250g?",
         answer:
-          "Orders containing only spice powders carry ₹45 delivery in Telangana & AP (free when combined with any Karam Podi or Ginger Garlic Paste), ₹50 in KA/TN, and ₹100 in Rest of India.",
+          "Yes! Shipping is free across Telangana & Andhra Pradesh. Delivery is ₹50 for Karnataka & Tamil Nadu and ₹100 for the rest of India.",
       },
     ],
   },

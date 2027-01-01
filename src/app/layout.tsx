@@ -234,7 +234,7 @@ const structuredData = {
           name: "What are the delivery charges across India?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Shipping is free across Telangana and Andhra Pradesh on all Karam Podi, Ginger Garlic Paste, and Turmeric Powder orders (₹45 for Dhaniya-Powder-only orders in TS/AP). Delivery to Karnataka and Tamil Nadu is ₹50 per order, and Rest of India is ₹100 per order.",
+            text: "Shipping is free across Telangana and Andhra Pradesh on all orders. Delivery to Karnataka and Tamil Nadu is ₹50 per order, and Rest of India is ₹100 per order.",
           },
         },
         {

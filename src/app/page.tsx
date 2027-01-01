@@ -55,6 +55,7 @@ const CUSTOMER_REVIEW_IMAGES = [
   { src: "/reviews/review-7.jpg", alt: "Telugu customer WhatsApp review praising Ginger Garlic Paste" },
   { src: "/reviews/review-8.jpg", alt: "Customer review for Rajitha's Kitchen Ginger Garlic Paste" },
   { src: "/reviews/review-9.jpg", alt: "Repeat customer ordering 1kg Ginger Garlic Paste again" },
+  { src: "/reviews/review-10.png", alt: "Customer WhatsApp review praising Ginger Garlic Paste and Karam Podi" },
 ] as const;
 
 const KITCHEN_VIDEOS = [

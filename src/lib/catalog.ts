@@ -239,7 +239,7 @@ export const PRODUCTS: Product[] = [
     imageUrl: "/products/dhaniya-250g.jpg",
     description:
       "Freshly milled pure coriander (dhaniya) powder made from sun-dried whole coriander seeds for authentic aroma and flavor.",
-    badge: "Pure & Fresh",
+    badge: "Free Delivery",
     accentColor: "#65a30d",
     inStock: true,
     rating: 4.7,
@@ -275,7 +275,7 @@ export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
 
-const PAID_DELIVERY_PRODUCT_IDS = new Set(["rk_dhaniya_250"]);
+const PAID_DELIVERY_PRODUCT_IDS = new Set<string>([]);
 
 export interface ShippingLocation {
   state?: string;
@@ -330,7 +330,7 @@ export function getShippingZoneNote(location?: ShippingLocation): string {
 
 /**
  * Server-side & client-side shipping fee calculation:
- * - Telangana & Andhra Pradesh (PIN 50xxxx–53xxxx): Free (₹45 only if Dhaniya/Turmeric alone)
+ * - Telangana & Andhra Pradesh (PIN 50xxxx–53xxxx): Free delivery on all products
  * - Karnataka (PIN 56xxxx–59xxxx) & Tamil Nadu (PIN 60xxxx–64xxxx): ₹50
  * - Rest of India: ₹100
  */
